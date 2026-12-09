@@ -1,58 +1,58 @@
 {
-  "updated_at": "2026-12-09T14:50:34.334912+00:00",
+  "updated_at": "2026-12-09T16:32:12.695663+00:00",
   "macro": {
     "DXY": {
-      "price": 104.6,
-      "change_24h": -0.06
+      "price": 104.696,
+      "change_24h": -0.01
     },
     "US10Y": {
-      "price": 4.989,
-      "change_24h": -1.71
+      "price": 4.971,
+      "change_24h": -1.25
     },
     "VIX": {
-      "price": 21.39,
-      "change_24h": -10.8
+      "price": 21.25,
+      "change_24h": -8.64
     }
   },
   "headlines": [
     {
-      "title": "Fieldstone Bio Appoints Alice Dineen as Global Head of Mining Sales",
-      "published": "Wed, 09 Dec 2026 14:00:00 +0000",
+      "title": "Value per Security",
+      "published": "Wed, 09 Dec 2026 15:45:00 +0000",
       "source": "Macro/Market"
     },
     {
-      "title": "Pirate Gold Expands Moby Dick Copper-Gold Discovery; Magnetite-Porphyry Zone Continues to Deliver Broad Intervals",
-      "published": "Wed, 09 Dec 2026 13:55:00 +0000",
+      "title": "Canada Commodities: Oil Prices Higher as Fighting Continues in The Middle East",
+      "published": "Wed, 09 Dec 2026 15:02:16 +0000",
       "source": "Macro/Market"
     },
     {
-      "title": "Kirkland Lake Discoveries intersects new gold shoot at Mirado South",
-      "published": "Wed, 09 Dec 2026 13:45:00 +0000",
+      "title": "Before the bell: Markets price in Fed’s rate hike",
+      "published": "Wed, 09 Dec 2026 16:05:22 +0000",
       "source": "Macro/Market"
     },
     {
-      "title": "Born2trade's 2027 market outlook: S&P 500, Nasdaq 100, gold and USD/JPY",
-      "published": "Wed, 09 Dec 2026 13:02:00 +0000",
+      "title": "K33 Says Bitcoin May Have Hit Market Bottom After Plunging to $41,000",
+      "published": "Wed, 09 Dec 2026 16:03:00 +0000",
       "source": "Macro/Market"
     },
     {
-      "title": "Trilogy Metals Reports Copper Equivalent Grades of Up to 8.17% at Alaska Arctic Project",
-      "published": "Wed, 09 Dec 2026 13:28:12 +0000",
+      "title": "Bitcoin Retakes $50,000 as Glassnode Flags a Rare Cycle-Bottom Signal",
+      "published": "Wed, 09 Dec 2026 16:00:31 +0000",
       "source": "Macro/Market"
     },
     {
-      "title": "5 Things Investors Need to Know About Wednesday’s Markets",
-      "published": "Wed, 09 Dec 2026 13:25:18 +0000",
+      "title": "Bitcoin Has Bottomed, Says Morgan Creek CEO Mark Yusko",
+      "published": "Wed, 09 Dec 2026 15:54:00 +0000",
       "source": "Macro/Market"
     },
     {
-      "title": "Bitcoin races back toward $50,000, with Strategy, Coinbase, and Robinhood leading the stock market",
-      "published": "Wed, 09 Dec 2026 14:42:29 +0000",
+      "title": "Strategy Soars 9% as Bitcoin Races Toward $50,000: Saylor Calls Selloff a “Quantum Panic”",
+      "published": "Wed, 09 Dec 2026 15:48:10 +0000",
       "source": "Macro/Market"
     },
     {
-      "title": "Bitcoin ETFs erase total gains since inception amid crypto turbulence",
-      "published": "Wed, 09 Dec 2026 14:36:53 +0000",
+      "title": "Burry Says “Charlie Munger Was Right. In The End, Bitcoin Is Rat Poison,” After Crypto Stocks Crashed On AI And Quantum Fears. If You Think The Answer Is Betting On Cybersecurity Stocks Instead, Burry Has A Different Idea",
+      "published": "Wed, 09 Dec 2026 15:30:50 +0000",
       "source": "Macro/Market"
     },
     {
@@ -143,7 +143,7 @@
   ],
   "tech": {
     "XAUUSD": {
-      "price": 3810.8,
+      "price": 3807.5,
       "trend_h4": "BULLISH",
       "swing_high_h4": 3847.8,
       "swing_low_h4": 3653.9,
@@ -151,12 +151,10 @@
       "ote_705": 3711.1,
       "ote_786": 3695.39,
       "fvg_h1": "FVG Haussier H1 [3798.3 - 3798.8]",
-      "sl_ref": 3645.16,
+      "sl_ref": 3645.09,
       "tp1_ref": 3847.8,
       "tp2_ref": 3900.54,
       "sparkline": [
-        3805.7,
-        3802.9,
         3787.7,
         3810.6,
         3805.4,
@@ -194,24 +192,24 @@
         3802.1,
         3801.4,
         3803.9,
-        3810.8
+        3817.6,
+        3823.1,
+        3808.0
       ]
     },
     "NAS100": {
-      "price": 26793.2,
+      "price": 26846.0,
       "trend_h4": "BEARISH",
       "swing_high_h4": 27792.8,
       "swing_low_h4": 26373.5,
       "ote_618": 27250.6,
       "ote_705": 27374.1,
       "ote_786": 27489.0,
-      "fvg_h1": "FVG Baissier H1 [26500.8 - 26537.2]",
-      "sl_ref": 27850.4,
+      "fvg_h1": "FVG Haussier H1 [26504.2 - 26544.0]",
+      "sl_ref": 27849.9,
       "tp1_ref": 26373.5,
       "tp2_ref": 25987.5,
       "sparkline": [
-        26503.5,
-        26430.0,
         26460.5,
         26510.0,
         26630.5,
@@ -249,24 +247,24 @@
         26439.5,
         26553.2,
         26603.2,
-        26793.2
+        26870.0,
+        26865.2,
+        26846.0
       ]
     },
     "BTCUSD": {
-      "price": 50446.0,
-      "trend_h4": "BEARISH",
-      "swing_high_h4": 51369.0,
+      "price": 50799.0,
+      "trend_h4": "BULLISH",
+      "swing_high_h4": 50951.0,
       "swing_low_h4": 40876.0,
-      "ote_618": 47361.0,
-      "ote_705": 48274.0,
-      "ote_786": 49124.0,
-      "fvg_h1": "FVG Haussier H1 [47699.0 - 47962.0]",
-      "sl_ref": 51672.0,
-      "tp1_ref": 40876.0,
-      "tp2_ref": 38022.0,
+      "ote_618": 44725.0,
+      "ote_705": 43848.0,
+      "ote_786": 43032.0,
+      "fvg_h1": "FVG Haussier H1 [48764.0 - 49499.0]",
+      "sl_ref": 40572.0,
+      "tp1_ref": 50951.0,
+      "tp2_ref": 53692.0,
       "sparkline": [
-        47400.0,
-        46931.0,
         46858.0,
         46802.0,
         47026.0,
@@ -304,12 +302,15 @@
         48560.0,
         49613.0,
         49585.0,
-        50446.0
+        50572.0,
+        50565.0,
+        50799.0
       ]
     }
   },
   "ai_synthesis": {
-    "status": "error",
-    "summary": "Erreur synthèse IA (HTTP 404 sur gemini-2.0-flash) : This model models/gemini-2.0-flash is no longer available. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started)."
+    "status": "ok",
+    "model": "gemini-3.5-flash-lite",
+    "summary": "Voici une analyse macroéconomique et technique concise pour le **XAUUSD**, le **NAS100** et le **BTCUSD**.\n\n---\n\n### **Contexte Macroéconomique**\n* **Taux & Banques Centrales :** Le marché intègre une hausse des taux directeurs de la Fed (taux projeté à 4,25%). L’attention se porte également sur la publication imminente de l'inflation (CPI US), avec un CPI global attendu à 3,7% en glissement annuel.\n* **Indicateurs clés :** Un Dollar (DXY) stable à 104.70, des rendements obligataires à 10 ans (US10Y) en baisse à 4,97% (-1,25%), et une volatilité (VIX) en forte baisse à 21,25 (-8,64%), traduisant une détente relative de l'aversion au risque après les tensions géopolitiques au Moyen-Orient.\n\n---\n\n### **1. XAUUSD (Or)**\n* **Macro :** Malgré les anticipations de resserrement de la Fed, l'Or reste soutenu par les incertitudes géopolitiques (Moyen-Orient) et la baisse des rendements obligataires.\n* **Technique (H4) :** **BULLISH** (Prix actuel : ~3807.50 $)\n  * **Structure :** Le prix évolue au-dessus du FVG haussier H1 (`3798.3 - 3798.8`).\n  * **Stratégie :** Tendance haussière intacte vers le swing high à **3847.80 $** (TP1) puis **3900.54 $** (TP2). \n  * **Gestion du risque :** Stop-loss de référence sous le swing low majeur à **3645.09 $**.\n\n### **2. NAS100 (Nasdaq)**\n* **Macro :** Soumis à la pression des anticipations de taux restrictifs de la Fed et des craintes géopolitiques/tarifaires pesant sur l'appétit pour le risque.\n* **Technique (H4) :** **BEARISH** (Prix actuel : ~26846.0)\n  * **Structure :** Tendance baissière de fond malgré un récent rebond technique. Le marché teste la zone de retranchement sous les niveaux OTE.\n  * **Stratégie :** Vente sur rebond ou poursuite de la baisse en direction du support de référence à **26373.5** (TP1) puis **25987.5** (TP2).\n  * **Gestion du risque :** Stop-loss de référence invalidant la structure baissière au-dessus de **27849.9**.\n\n### **3. BTCUSD (Bitcoin)**\n* **Macro :** Le marché rebondit vivement après un récent test plancher (autour de 41k$-50k$), soutenu par des signaux on-chain de \"cycle-bottom\" (Glassnode) et des achats institutionnels, balayant les craintes de panique systémique.\n* **Technique (H4) :** **BULLISH** (Prix actuel : ~50799.0 $)\n  * **Structure :** Forte impulsion haussière validée par l'intégration d'un FVG haussier H1 (`48764.0 - 49499.0`).\n  * **Stratégie :** Consolidation haussière en cours avec un premier objectif au swing high de **50951.0 $** (TP1), suivi de **53692.0 $** (TP2).\n  * **Gestion du risque :** Stop-loss de référence placé sous le plancher de retournement à **40572.0 $**."
   }
 }
