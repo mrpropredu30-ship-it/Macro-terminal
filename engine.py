@@ -1,10 +1,11 @@
-import os
 import json
+import os
+from datetime import datetime, timezone
+
+import feedparser
+import pandas as pd
 import requests
 import yfinance as yf
-import pandas as pd
-import feedparser
-from datetime import datetime, timezone
 
 # --- CONFIGURATION ---
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
@@ -12,9 +13,9 @@ TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
 
 ASSETS = {
-    "XAUUSD": {"ticker": "GC=F", "name": "Or (XAU/USD)", "decimals": 2},
+    "XAUUSD": {"ticker": "GC=F", "name": "Or (XAUUSD)", "decimals": 2},
     "NAS100": {"ticker": "NQ=F", "name": "Nasdaq 100", "decimals": 1},
-    "BTCUSD": {"ticker": "BTC-USD", "name": "Bitcoin (BTC/USD)", "decimals": 0},
+    "BTCUSD": {"ticker": "BTC-USD", "name": "Bitcoin (BTCUSD)", "decimals": 0},
 }
 
 MACRO_TICKERS = {
@@ -22,6 +23,7 @@ MACRO_TICKERS = {
     "US10Y": "^TNX",
     "VIX": "^VIX",
 }
+
 
 def get_macro_context():
     macro = {}
@@ -38,6 +40,7 @@ def get_macro_context():
             macro[key] = {"price": 0, "change_24h": 0}
     return macro
 
+
 def get_news_and_calendar():
     headlines = []
     rss_urls = [
@@ -48,11 +51,11 @@ def get_news_and_calendar():
     for url in rss_urls:
         try:
             feed = feedparser.parse(url)
-            for entry in feed.entries[:6]:
+            for entry in feed.entries[:8]:
                 headlines.append({
                     "title": entry.title,
                     "published": entry.get("published", ""),
-                    "source": "Macro/Market"
+                    "source": "Macro/Market",
                 })
         except Exception:
             pass
@@ -62,18 +65,19 @@ def get_news_and_calendar():
         r = requests.get("https://nfs.faireconomy.media/ff_calendar_thisweek.json", timeout=10)
         if r.status_code == 200:
             for ev in r.json():
-                if ev.get("impact") == "High" and ev.get("country") in ["USD", "EUR"]:
+                if ev.get("impact") == "High" and ev.get("country") in ("USD", "EUR"):
                     high_impact_events.append({
                         "title": ev.get("title"),
                         "country": ev.get("country"),
                         "date": ev.get("date"),
                         "forecast": ev.get("forecast", ""),
-                        "previous": ev.get("previous", "")
+                        "previous": ev.get("previous", ""),
                     })
     except Exception:
         pass
 
     return headlines[:12], high_impact_events[:10]
+
 
 def analyze_technicals(ticker, decimals):
     df_h4 = yf.download(ticker, period="30d", interval="4h", progress=False)
@@ -95,7 +99,7 @@ def analyze_technicals(ticker, decimals):
     tr = pd.concat([
         df_h1["High"] - df_h1["Low"],
         (df_h1["High"] - df_h1["Close"].shift()).abs(),
-        (df_h1["Low"] - df_h1["Close"].shift()).abs()
+        (df_h1["Low"] - df_h1["Close"].shift()).abs(),
     ], axis=1).max(axis=1)
     atr_h1 = float(tr.rolling(14).mean().iloc[-1])
 
@@ -106,115 +110,4 @@ def analyze_technicals(ticker, decimals):
         ote_705 = swing_high - (rng * 0.705)
         ote_786 = swing_high - (rng * 0.786)
         sl_ref = swing_low - (atr_h1 * 0.5)
-        tp1_ref = swing_high
-        tp2_ref = swing_high + (rng * 0.272)
-    else:
-        trend_h4 = "BEARISH"
-        ote_618 = swing_low + (rng * 0.618)
-        ote_705 = swing_low + (rng * 0.705)
-        ote_786 = swing_low + (rng * 0.786)
-        sl_ref = swing_high + (atr_h1 * 0.5)
-        tp1_ref = swing_low
-        tp2_ref = swing_low - (rng * 0.272)
-
-    fvg_zone = "Aucun FVG récent"
-    for i in range(len(df_h1) - 3, 2, -1):
-        c1_high = float(df_h1["High"].iloc[i - 2])
-        c1_low = float(df_h1["Low"].iloc[i - 2])
-        c3_high = float(df_h1["High"].iloc[i])
-        c3_low = float(df_h1["Low"].iloc[i])
-        if c3_low > c1_high:
-            fvg_zone = f"FVG Haussier H1 [{round(c1_high, decimals)} - {round(c3_low, decimals)}]"
-            break
-        elif c3_high < c1_low:
-            fvg_zone = f"FVG Baissier H1 [{round(c3_high, decimals)} - {round(c1_low, decimals)}]"
-            break
-
-    sparkline = [round(float(x), decimals) for x in df_h1["Close"].tail(40).tolist()]
-
-    return {
-        "price": round(current_price, decimals),
-        "trend_h4": trend_h4,
-        "swing_high_h4": round(swing_high, decimals),
-        "swing_low_h4": round(swing_low, decimals),
-        "ote_618": round(ote_618, decimals),
-        "ote_705": round(ote_705, decimals),
-        "ote_786": round(ote_786, decimals),
-        "fvg_h1": fvg_zone,
-        "atr_h1": round(atr_h1, decimals),
-        "calc_sl": round(sl_ref, decimals),
-        "calc_tp1": round(tp1_ref, decimals),
-        "calc_tp2": round(tp2_ref, decimals),
-        "sparkline": sparkline
-           }
-
-
-def generate_ai_synthesis(macro, headlines, events, tech):
-    api_key = os.environ.get("CLE_API_GEMINI") or os.environ.get("GEMINI_API_KEY")
-    if not api_key:
-        return {
-            "status": "no_api_key",
-            "summary": "Clé API Gemini non configurée ; données techniques et macro publiées."
-        }
-    try:
-        prompt = (
-            "Analyse macro et technique concise en français pour XAUUSD, NAS100 et BTCUSD "
-            "à partir de ces données JSON : "
-            + json.dumps({"macro": macro, "headlines": headlines, "events": events, "tech": tech}, ensure_ascii=False)
-        )
-        url = (
-            "https://generativelanguage.googleapis.com/v1beta/models/"
-            f"gemini-2.5-flash:generateContent?key={api_key}"
-        )
-        payload = {"contents": [{"parts": [{"text": prompt}]}]}
-        resp = requests.post(url, json=payload, timeout=30)
-        resp.raise_for_status()
-        data = resp.json()
-        text = data["candidates"][0]["content"]["parts"][0]["text"]
-        return {"status": "ok", "summary": text}
-    except Exception as e:
-        return {"status": "error", "summary": f"Erreur synthèse IA : {e}"}
-
-
-def main():
-    macro = {}
-    headlines = []
-    events = []
-    tech = {}
-
-    if os.path.exists("data.json"):
-        try:
-            with open("data.json", "r", encoding="utf-8") as f:
-                existing = json.load(f)
-            macro = existing.get("macro", macro)
-            headlines = existing.get("headlines", headlines)
-            events = existing.get("events", events)
-            tech = existing.get("tech", tech)
-        except Exception:
-            pass
-
-    if "analyze_symbol" in globals() and callable(globals()["analyze_symbol"]):
-        for sym in ["XAUUSD", "NAS100", "BTCUSD"]:
-            try:
-                tech[sym] = globals()["analyze_symbol"](sym)
-            except Exception as e:
-                tech[sym] = {"error": str(e)}
-
-    synthesis = generate_ai_synthesis(macro, headlines, events, tech)
-
-    output = {
-        "updated_at": datetime.now(timezone.utc).isoformat(),
-        "macro": macro,
-        "headlines": headlines,
-        "events": events,
-        "tech": tech,
-        "ai_synthesis": synthesis,
-    }
-
-    with open("data.json", "w", encoding="utf-8") as f:
-        json.dump(output, f, ensure_ascii=False, indent=2)
-
-
-if __name__ == "__main__":
-    main()
-
+        tp1_ref = swing
