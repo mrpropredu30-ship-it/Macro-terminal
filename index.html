@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MACRO-TECH TERMINAL</title>
-  <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
     body { background-color: #090b10; color: #e2e8f0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     .card { background: #111520; border: 1px solid #1e2536; }
@@ -26,9 +26,9 @@
     <section class="card rounded-xl p-4">
       <div class="flex items-center justify-between mb-2">
         <span class="text-[11px] uppercase tracking-widest text-slate-400">Régime Macro Global</span>
-        <span id="regime-badge" class="px-2.5 py-0.5 rounded text-xs font-bold bg-slate-800 text-slate-200">--</span>
+        <span id="regime-badge" class="px-2.5 py-0.5 rounded text-xs font-bold bg-slate-800 text-slate-200">LIVE</span>
       </div>
-      <p id="macro-summary" class="text-sm text-slate-300 leading-relaxed mb-3">--</p>
+      <p id="macro-summary" class="text-xs sm:text-sm text-slate-300 leading-relaxed whitespace-pre-line mb-3">--</p>
       <div id="macro-tickers" class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-800/80 text-center"></div>
     </section>
 
@@ -49,6 +49,12 @@
   </main>
 
   <script>
+    const ASSET_NAMES = {
+      XAUUSD: "Or (XAUUSD)",
+      NAS100: "Nasdaq 100",
+      BTCUSD: "Bitcoin (BTCUSD)"
+    };
+
     function drawSparkline(points, isBull) {
       if (!points || points.length < 2) return '';
       const min = Math.min(...points), max = Math.max(...points);
@@ -66,45 +72,67 @@
     async function loadTerminal() {
       try {
         const res = await fetch('data.json?t=' + Date.now());
+        if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
 
-        document.getElementById('updated-at').textContent = data.updated_at;
-        document.getElementById('macro-summary').textContent = data.macro_summary;
+        document.getElementById('updated-at').textContent = data.updated_at || '--';
+
+        const ai = data.ai_synthesis || {};
+        document.getElementById('macro-summary').textContent = ai.summary || 'Aucune synthèse disponible.';
 
         const badge = document.getElementById('regime-badge');
-        badge.textContent = data.regime;
-        badge.className = 'px-2.5 py-0.5 rounded text-xs font-bold ' + (
-          data.regime_color === 'bullish' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' :
-          data.regime_color === 'bearish' ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30' :
-          'bg-amber-500/20 text-amber-300 border border-amber-500/30'
-        );
+        if (ai.status === 'ok') {
+          badge.textContent = 'IA ACTIVE';
+          badge.className = 'px-2.5 py-0.5 rounded text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+        } else {
+          badge.textContent = ai.status || 'INFO';
+          badge.className = 'px-2.5 py-0.5 rounded text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30';
+        }
 
         const mContainer = document.getElementById('macro-tickers');
-        mContainer.innerHTML = Object.entries(data.macro).map(([k, v]) => {
-          const pos = v.change_24h >= 0;
+        mContainer.innerHTML = Object.entries(data.macro || {}).map(([k, v]) => {
+          const chg = Number(v.change_24h || 0);
+          const pos = chg >= 0;
           return `
             <div class="bg-[#0b0e16] rounded-lg p-2">
               <div class="text-[10px] text-slate-400">${k}</div>
-              <div class="text-xs font-bold mono text-white">${v.price}</div>
-              <div class="text-[10px] mono ${pos ? 'text-emerald-400' : 'text-rose-400'}">${pos ? '+' : ''}${v.change_24h}%</div>
+              <div class="text-xs font-bold mono text-white">${v.price ?? '--'}</div>
+              <div class="text-[10px] mono ${pos ? 'text-emerald-400' : 'text-rose-400'}">${pos ? '+' : ''}${chg}%</div>
             </div>`;
         }).join('');
 
-        document.getElementById('squawk-list').innerHTML = (data.squawk || []).map(s => `
+        document.getElementById('squawk-list').innerHTML = (data.headlines || []).map(h => `
           <div class="flex items-start gap-2 bg-[#0b0e16] p-2 rounded-lg border border-slate-800/60">
-            <span class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-slate-800 text-amber-300 shrink-0">${s.tag}</span>
-            <span class="text-slate-200 leading-snug">${s.text}</span>
+            <span class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-slate-800 text-amber-300 shrink-0">${h.source || 'NEWS'}</span>
+            <div class="text-slate-200 leading-snug">
+              <div>${h.title || ''}</div>
+              ${h.published ? `<div class="text-[10px] text-slate-500 mt-0.5">${h.published}</div>` : ''}
+            </div>
           </div>
-        `).join('');
+        `).join('') || '<div class="text-slate-500">Aucune actualité récente.</div>';
 
         const aContainer = document.getElementById('assets-container');
-        aContainer.innerHTML = Object.entries(data.assets).map(([sym, a]) => {
-          const isBull = a.bias === 'BULLISH';
-          const isBear = a.bias === 'BEARISH';
-          const biasColor = isBull ? 'text-emerald-400 bg-emerald-500/15 border-emerald-500/30' :
-                            isBear ? 'text-rose-400 bg-rose-500/15 border-rose-500/30' :
-                                     'text-amber-300 bg-amber-500/15 border-amber-500/30';
-          const barColor = isBull ? 'bg-emerald-400' : isBear ? 'bg-rose-400' : 'bg-amber-400';
+        aContainer.innerHTML = Object.entries(data.tech || {}).map(([sym, a]) => {
+          if (!a || a.error) {
+            return `
+              <article class="card rounded-xl p-4">
+                <h2 class="text-base font-bold text-white">${sym}</h2>
+                <p class="text-xs text-rose-400 mt-1">${a && a.error ? a.error : 'Données indisponibles'}</p>
+              </article>`;
+          }
+
+          const isBull = a.trend_h4 === 'BULLISH';
+          const isBear = a.trend_h4 === 'BEARISH';
+          const biasColor = isBull
+            ? 'text-emerald-400 bg-emerald-500/15 border-emerald-500/30'
+            : isBear
+              ? 'text-rose-400 bg-rose-500/15 border-rose-500/30'
+              : 'text-amber-300 bg-amber-500/15 border-amber-500/30';
+
+          const direction = isBull ? 'ACHAT (OTE)' : isBear ? 'VENTE (OTE)' : 'NEUTRE';
+          const entryZone = (a.ote_786 !== undefined && a.ote_618 !== undefined)
+            ? `${Math.min(a.ote_786, a.ote_618)} - ${Math.max(a.ote_786, a.ote_618)}`
+            : '--';
 
           return `
             <article class="card rounded-xl p-4 space-y-3">
@@ -112,68 +140,62 @@
                 <div>
                   <div class="flex items-center gap-2">
                     <h2 class="text-base font-bold text-white">${sym}</h2>
-                    <span class="text-xs text-slate-400">${a.name || ''}</span>
+                    <span class="text-xs text-slate-400">${ASSET_NAMES[sym] || ''}</span>
                   </div>
-                  <div class="text-lg font-bold mono text-slate-100 mt-0.5">${a.price}</div>
+                  <div class="text-lg font-bold mono text-slate-100 mt-0.5">${a.price ?? '--'}</div>
                 </div>
                 <div class="text-right flex flex-col items-end gap-1">
                   <span class="px-2.5 py-1 rounded-md text-xs font-bold border ${biasColor}">
-                    ${isBull ? '↑' : isBear ? '↓' : '→'} ${a.bias} · ${a.conviction}%
+                    ${isBull ? '↑' : isBear ? '↓' : '→'} ${a.trend_h4 || 'RANGE'}
                   </span>
                   ${drawSparkline(a.sparkline, isBull)}
                 </div>
               </div>
 
-              <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
-                <div class="${barColor} h-full" style="width: ${a.conviction}%"></div>
-              </div>
-
-              <p class="text-xs text-slate-300 leading-relaxed">${a.analysis}</p>
-
               <div class="flex flex-wrap gap-1.5">
-                ${(a.drivers || []).map(d => `<span class="text-[11px] bg-slate-800/90 text-slate-300 px-2 py-0.5 rounded">${d}</span>`).join('')}
-                <span class="text-[11px] bg-indigo-950/80 text-indigo-300 border border-indigo-800/50 px-2 py-0.5 rounded">${a.fvg}</span>
+                <span class="text-[11px] bg-slate-800/90 text-slate-300 px-2 py-0.5 rounded mono">H4 High: ${a.swing_high_h4 ?? '--'}</span>
+                <span class="text-[11px] bg-slate-800/90 text-slate-300 px-2 py-0.5 rounded mono">H4 Low: ${a.swing_low_h4 ?? '--'}</span>
+                <span class="text-[11px] bg-indigo-950/80 text-indigo-300 border border-indigo-800/50 px-2 py-0.5 rounded">${a.fvg_h1 || 'Aucun FVG'}</span>
               </div>
 
               <div class="bg-[#0b0e16] border border-slate-800 rounded-lg p-3 space-y-2">
                 <div class="flex justify-between items-center">
                   <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Plan Technique (OTE / H4-H1)</span>
-                  <span class="text-xs font-bold text-sky-400">${a.setup.direction} (RR ${a.setup.rr})</span>
+                  <span class="text-xs font-bold text-sky-400">${direction}</span>
                 </div>
 
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs mono">
                   <div class="bg-[#111520] p-2 rounded border border-sky-500/20">
-                    <div class="text-[10px] text-sky-400">ZONE ENTRÉE / OTE</div>
-                    <div class="text-white font-semibold">${a.setup.entry_zone}</div>
+                    <div class="text-[10px] text-sky-400">ZONE OTE</div>
+                    <div class="text-white font-semibold">${entryZone}</div>
                   </div>
                   <div class="bg-[#111520] p-2 rounded">
                     <div class="text-[10px] text-rose-400">STOP LOSS</div>
-                    <div class="text-rose-300 font-semibold">${a.setup.stop_loss}</div>
+                    <div class="text-rose-300 font-semibold">${a.sl_ref ?? '--'}</div>
                   </div>
                   <div class="bg-[#111520] p-2 rounded">
                     <div class="text-[10px] text-emerald-400">TP 1</div>
-                    <div class="text-emerald-300 font-semibold">${a.setup.tp1}</div>
+                    <div class="text-emerald-300 font-semibold">${a.tp1_ref ?? '--'}</div>
                   </div>
                   <div class="bg-[#111520] p-2 rounded">
                     <div class="text-[10px] text-emerald-400">TP 2</div>
-                    <div class="text-emerald-300 font-semibold">${a.setup.tp2}</div>
+                    <div class="text-emerald-300 font-semibold">${a.tp2_ref ?? '--'}</div>
                   </div>
                 </div>
 
-                ${a.ote_705 ? `
                 <div class="flex flex-wrap justify-between text-[11px] mono text-slate-400 pt-1 border-t border-slate-800/70">
-                  <span>0.618 : <strong class="text-slate-200">${a.ote_618}</strong></span>
-                  <span>0.705 (Sweet) : <strong class="text-amber-300">${a.ote_705}</strong></span>
-                  <span>0.786 : <strong class="text-slate-200">${a.ote_786}</strong></span>
-                </div>` : ''}
+                  <span>0.618 : <strong class="text-slate-200">${a.ote_618 ?? '--'}</strong></span>
+                  <span>0.705 (Sweet) : <strong class="text-amber-300">${a.ote_705 ?? '--'}</strong></span>
+                  <span>0.786 : <strong class="text-slate-200">${a.ote_786 ?? '--'}</strong></span>
+                </div>
               </div>
             </article>
           `;
         }).join('');
 
-        document.getElementById('calendar-list').innerHTML = (data.calendar || []).map(ev => `
+        document.getElementById('calendar-list').innerHTML = (data.events || []).map(ev => `
           <div class="flex justify-between items-center py-1 border-b border-slate-800/50 last:border-0">
-            <div><span class="font-bold text-amber-400 mr-1.5">[${ev.country}]</span>${ev.title}</div>
+            <div><span class="font-bold text-amber-400 mr-1.5">[${ev.country || ''}]</span>${ev.title || ''}</div>
             <div class="mono text-[11px] text-slate-400">Prév: ${ev.forecast || '-'}</div>
           </div>
         `).join('') || '<div class="text-slate-500">Aucune annonce majeure imminente.</div>';
