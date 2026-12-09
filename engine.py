@@ -177,7 +177,7 @@ def find_liquidity_levels(df_htf, df_ltf, current_price, decimals):
         for lvl in sorted_lvls:
             if not out or abs(lvl - out[-1]) > tol:
                 out.append(lvl)
-            if len(out) >= 2:
+            if len(out) >= 3:
                 break
         return out
 
@@ -271,24 +271,46 @@ def compute_mtf_setup(sym, df_htf, df_ltf, htf_label, ltf_label, decimals, macro
     if not pd.notna(atr_ltf) or atr_ltf <= 0:
         atr_ltf = max((swing_high - swing_low) * 0.03, 10 ** (-decimals))
 
+    min_step = max(atr_ltf * 0.35, 10 ** (-decimals) * 3)
+
     if direction == "BULLISH":
         ob_low = ob["low"] if ob else round(current_price - atr_ltf * 1.5, decimals)
         ob_high = ob["high"] if ob else round(current_price - atr_ltf * 0.5, decimals)
         low_clean = round(min(ob_low, ob_high), decimals)
         high_clean = round(max(ob_low, ob_high), decimals)
-        entry_ref = high_clean
-        sl_ref = round(low_clean - atr_ltf * 1.2, decimals)
-        tp1_ref = liq_above[0] if liq_above else round(max(current_price, swing_high), decimals)
-        tp2_ref = liq_above[1] if len(liq_above) > 1 else round(tp1_ref + atr_ltf * 2.0, decimals)
+
+        # En achat, l'entrée doit rester sous les cibles TP1 et TP2
+        valid_above = [lvl for lvl in liq_above if lvl > current_price + min_step]
+        tp1_candidate = valid_above[0] if valid_above else round(max(current_price + atr_ltf * 1.5, swing_high), decimals)
+        tp2_candidate = valid_above[1] if len(valid_above) > 1 else round(tp1_candidate + atr_ltf * 1.5, decimals)
+
+        entry_ref = min(high_clean, round(tp1_candidate - min_step, decimals))
+        if entry_ref <= low_clean:
+            entry_ref = round(min(current_price, tp1_candidate - min_step), decimals)
+        entry_ref = round(entry_ref, decimals)
+
+        sl_ref = round(min(low_clean, entry_ref) - atr_ltf * 1.2, decimals)
+        tp1_ref = round(max(tp1_candidate, entry_ref + min_step), decimals)
+        tp2_ref = round(max(tp2_candidate, tp1_ref + min_step), decimals)
     else:
         ob_low = ob["low"] if ob else round(current_price + atr_ltf * 0.5, decimals)
         ob_high = ob["high"] if ob else round(current_price + atr_ltf * 1.5, decimals)
         low_clean = round(min(ob_low, ob_high), decimals)
         high_clean = round(max(ob_low, ob_high), decimals)
-        entry_ref = low_clean
-        sl_ref = round(high_clean + atr_ltf * 1.2, decimals)
-        tp1_ref = liq_below[0] if liq_below else round(min(current_price, swing_low), decimals)
-        tp2_ref = liq_below[1] if len(liq_below) > 1 else round(tp1_ref - atr_ltf * 2.0, decimals)
+
+        # En vente, l'entrée doit rester au-dessus des cibles TP1 et TP2
+        valid_below = [lvl for lvl in liq_below if lvl < current_price - min_step]
+        tp1_candidate = valid_below[0] if valid_below else round(min(current_price - atr_ltf * 1.5, swing_low), decimals)
+        tp2_candidate = valid_below[1] if len(valid_below) > 1 else round(tp1_candidate - atr_ltf * 1.5, decimals)
+
+        entry_ref = max(low_clean, round(tp1_candidate + min_step, decimals))
+        if entry_ref >= high_clean:
+            entry_ref = round(max(current_price, tp1_candidate + min_step), decimals)
+        entry_ref = round(entry_ref, decimals)
+
+        sl_ref = round(max(high_clean, entry_ref) + atr_ltf * 1.2, decimals)
+        tp1_ref = round(min(tp1_candidate, entry_ref - min_step), decimals)
+        tp2_ref = round(min(tp2_candidate, tp1_ref - min_step), decimals)
 
     confidence = score_setup(
         sym=sym,
