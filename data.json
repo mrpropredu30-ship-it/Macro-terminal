@@ -1,0 +1,315 @@
+{
+  "updated_at": "2026-12-09T09:43:02.716516+00:00",
+  "macro": {
+    "DXY": {
+      "price": 104.781,
+      "change_24h": 0.02
+    },
+    "US10Y": {
+      "price": 5.004,
+      "change_24h": -1.5
+    },
+    "VIX": {
+      "price": 23.0,
+      "change_24h": 0.7
+    }
+  },
+  "headlines": [
+    {
+      "title": "Rio Tinto plans $2.9bn investment to extend Kennecott to 2041",
+      "published": "Wed, 09 Dec 2026 08:33:16 +0000",
+      "source": "Macro/Market"
+    },
+    {
+      "title": "How Investors May Respond To NovaGold Resources (TSX:NG) Full Donlin Ownership",
+      "published": "Wed, 09 Dec 2026 06:15:42 +0000",
+      "source": "Macro/Market"
+    },
+    {
+      "title": "3 Australian Growth Stocks To Watch With Up To 68% Earnings Growth",
+      "published": "Wed, 09 Dec 2026 04:25:54 +0000",
+      "source": "Macro/Market"
+    },
+    {
+      "title": "Nvidia 10-Q filing deadline; Fed decision ahead - what’s moving markets",
+      "published": "Wed, 09 Dec 2026 09:31:55 +0000",
+      "source": "Macro/Market"
+    },
+    {
+      "title": "GameStop Quietly Sold Its Bitcoin Before the Crash, Filing Reveals",
+      "published": "Wed, 09 Dec 2026 09:26:56 +0000",
+      "source": "Macro/Market"
+    },
+    {
+      "title": "Stock market today: Dow, S&P 500, Nasdaq futures slump ahead of Fed interest rate decision",
+      "published": "Wed, 09 Dec 2026 09:17:41 +0000",
+      "source": "Macro/Market"
+    },
+    {
+      "title": "Arthur Hayes Is Quietly Buying Zcash, Calls It ‘High Beta Bitcoin’ And Plans To ‘Fire The Bazooka’ After Fed Signal",
+      "published": "Wed, 09 Dec 2026 08:45:56 +0000",
+      "source": "Macro/Market"
+    },
+    {
+      "title": "Metaplanet (TSE:3350) Makes Bitcoin Its Top Reserve Asset, Is The Premium Already Too High?",
+      "published": "Wed, 09 Dec 2026 08:14:43 +0000",
+      "source": "Macro/Market"
+    },
+    {
+      "title": "Deutsche Bank forecasts S&P 500 to hit 7000 by end of 2025",
+      "published": "2024-11-26 10:47:35",
+      "source": "Macro/Market"
+    },
+    {
+      "title": "Trump's tariffs, Fed minutes, Rumble's Bitcoin buy - what's moving markets",
+      "published": "2024-11-26 08:55:17",
+      "source": "Macro/Market"
+    },
+    {
+      "title": "Bitcoin price today: slips to $94k as risk appetite sours on Trump tariff threat",
+      "published": "2024-11-26 06:22:06",
+      "source": "Macro/Market"
+    },
+    {
+      "title": "2025 macro outlook for the US is 'murky at best' says Deutsche Bank",
+      "published": "2024-11-26 08:26:03",
+      "source": "Macro/Market"
+    }
+  ],
+  "events": [
+    {
+      "title": "ECB President-Designate Hernandez de Cos Speaks",
+      "country": "EUR",
+      "date": "2026-12-07T08:30:00-05:00",
+      "forecast": "",
+      "previous": ""
+    },
+    {
+      "title": "Federal Funds Rate",
+      "country": "USD",
+      "date": "2026-12-09T14:00:00-05:00",
+      "forecast": "4.25%",
+      "previous": "4.00%"
+    },
+    {
+      "title": "FOMC Economic Projections",
+      "country": "USD",
+      "date": "2026-12-09T14:00:00-05:00",
+      "forecast": "",
+      "previous": ""
+    },
+    {
+      "title": "FOMC Statement",
+      "country": "USD",
+      "date": "2026-12-09T14:00:00-05:00",
+      "forecast": "",
+      "previous": ""
+    },
+    {
+      "title": "FOMC Press Conference",
+      "country": "USD",
+      "date": "2026-12-09T14:30:00-05:00",
+      "forecast": "",
+      "previous": ""
+    },
+    {
+      "title": "Core CPI m/m",
+      "country": "USD",
+      "date": "2026-12-10T08:30:00-05:00",
+      "forecast": "0.2%",
+      "previous": "0.3%"
+    },
+    {
+      "title": "Core CPI y/y",
+      "country": "USD",
+      "date": "2026-12-10T08:30:00-05:00",
+      "forecast": "2.9%",
+      "previous": "2.6%"
+    },
+    {
+      "title": "CPI m/m",
+      "country": "USD",
+      "date": "2026-12-10T08:30:00-05:00",
+      "forecast": "-0.1%",
+      "previous": "0.4%"
+    },
+    {
+      "title": "CPI y/y",
+      "country": "USD",
+      "date": "2026-12-10T08:30:00-05:00",
+      "forecast": "3.7%",
+      "previous": "3.7%"
+    }
+  ],
+  "tech": {
+    "XAUUSD": {
+      "price": 3803.4,
+      "trend_h4": "BULLISH",
+      "swing_high_h4": 3847.8,
+      "swing_low_h4": 3653.9,
+      "ote_618": 3727.97,
+      "ote_705": 3711.1,
+      "ote_786": 3695.39,
+      "fvg_h1": "FVG Baissier H1 [3784.4 - 3801.0]",
+      "sl_ref": 3645.32,
+      "tp1_ref": 3847.8,
+      "tp2_ref": 3900.54,
+      "sparkline": [
+        3781.8,
+        3775.0,
+        3782.7,
+        3793.1,
+        3805.8,
+        3805.7,
+        3802.9,
+        3787.7,
+        3810.6,
+        3805.4,
+        3814.2,
+        3799.6,
+        3803.0,
+        3810.7,
+        3806.5,
+        3800.0,
+        3803.9,
+        3806.2,
+        3807.9,
+        3796.9,
+        3793.6,
+        3811.5,
+        3799.7,
+        3794.0,
+        3793.0,
+        3792.2,
+        3787.9,
+        3786.8,
+        3783.6,
+        3775.4,
+        3786.3,
+        3769.6,
+        3776.9,
+        3801.9,
+        3806.1,
+        3780.6,
+        3777.4,
+        3794.3,
+        3800.3,
+        3803.4
+      ]
+    },
+    "NAS100": {
+      "price": 26442.0,
+      "trend_h4": "BEARISH",
+      "swing_high_h4": 27792.8,
+      "swing_low_h4": 26373.5,
+      "ote_618": 27250.6,
+      "ote_705": 27374.1,
+      "ote_786": 27489.0,
+      "fvg_h1": "FVG Baissier H1 [26500.8 - 26537.2]",
+      "sl_ref": 27842.8,
+      "tp1_ref": 26373.5,
+      "tp2_ref": 25987.5,
+      "sparkline": [
+        26493.0,
+        26385.5,
+        26415.0,
+        26385.8,
+        26490.8,
+        26503.5,
+        26430.0,
+        26460.5,
+        26510.0,
+        26630.5,
+        26622.0,
+        26660.0,
+        26699.0,
+        26702.2,
+        26701.0,
+        26683.2,
+        26644.8,
+        26601.8,
+        26694.0,
+        26678.8,
+        26588.0,
+        26624.5,
+        26518.5,
+        26584.5,
+        26707.2,
+        26673.5,
+        26702.5,
+        26715.8,
+        26685.2,
+        26582.8,
+        26612.8,
+        26641.5,
+        26436.0,
+        26462.0,
+        26433.0,
+        26443.0,
+        26429.0,
+        26506.0,
+        26507.0,
+        26442.0
+      ]
+    },
+    "BTCUSD": {
+      "price": 48159.0,
+      "trend_h4": "BEARISH",
+      "swing_high_h4": 52516.0,
+      "swing_low_h4": 40876.0,
+      "ote_618": 48070.0,
+      "ote_705": 49082.0,
+      "ote_786": 50025.0,
+      "fvg_h1": "FVG Haussier H1 [47050.0 - 47355.0]",
+      "sl_ref": 52734.0,
+      "tp1_ref": 40876.0,
+      "tp2_ref": 37710.0,
+      "sparkline": [
+        47446.0,
+        47641.0,
+        47666.0,
+        47667.0,
+        47673.0,
+        47400.0,
+        46931.0,
+        46858.0,
+        46802.0,
+        47026.0,
+        47282.0,
+        47522.0,
+        47574.0,
+        47582.0,
+        47780.0,
+        47508.0,
+        47532.0,
+        47845.0,
+        47613.0,
+        47621.0,
+        46694.0,
+        46354.0,
+        46256.0,
+        46885.0,
+        47593.0,
+        47662.0,
+        47440.0,
+        47406.0,
+        47527.0,
+        47284.0,
+        47332.0,
+        47666.0,
+        47012.0,
+        47404.0,
+        47517.0,
+        47521.0,
+        47591.0,
+        48226.0,
+        48511.0,
+        48159.0
+      ]
+    }
+  },
+  "ai_synthesis": {
+    "status": "error",
+    "summary": "Erreur synthèse IA (HTTP 404)"
+  }
+}
