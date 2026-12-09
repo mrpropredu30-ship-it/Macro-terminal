@@ -1,58 +1,58 @@
 {
-  "updated_at": "2026-12-09T11:11:31.446024+00:00",
+  "updated_at": "2026-12-09T12:58:34.582812+00:00",
   "macro": {
     "DXY": {
-      "price": 104.76,
-      "change_24h": -0.09
+      "price": 104.687,
+      "change_24h": -0.14
     },
     "US10Y": {
       "price": 5.004,
       "change_24h": -1.5
     },
     "VIX": {
-      "price": 22.82,
-      "change_24h": -2.19
+      "price": 22.26,
+      "change_24h": -9.62
     }
   },
   "headlines": [
     {
-      "title": "Newcore Gold Drilling Intersects 1.25 g/t Gold over 33.0 Metres, Including 3.06 g/t Gold over 10.0 Metres, at the Enchi Gold Project, Ghana",
-      "published": "Wed, 09 Dec 2026 11:02:00 +0000",
+      "title": "Forge Resources Announces Intention to Spin-Out Yukon Alotta Gold-Copper Project with Signing of LOI",
+      "published": "Wed, 09 Dec 2026 12:30:00 +0000",
       "source": "Macro/Market"
     },
     {
-      "title": "Auriginal Drills 48.0 m of 2.32 g/t Gold and 134.0 m of 0.50 g/t Gold Outside the 1.39-Million-Ounce Roger Gold Resource",
-      "published": "Wed, 09 Dec 2026 11:00:00 +0000",
+      "title": "Sitka Gold Drills 141.0 Metres of 1.00 g/t Gold from Surface, Including 44.2 Metres of 2.09 g/t Gold, at the Rhosgobel Deposit, RC Gold Project, Yukon",
+      "published": "Wed, 09 Dec 2026 12:30:00 +0000",
       "source": "Macro/Market"
     },
     {
-      "title": "Banyan Intersects 1.02 g/t Gold Over 48.2 m; Extends High-Grade at Powerline, AurMac",
-      "published": "Wed, 09 Dec 2026 11:00:00 +0000",
+      "title": "Geomorphic AI Congratulates Daura Gold on High-Grade Gold Discovery at La Flora, Argentina - 26.35 Metres at 18.40 g/t Gold in First Drill Program",
+      "published": "Wed, 09 Dec 2026 12:30:00 +0000",
       "source": "Macro/Market"
     },
     {
-      "title": "Lundin Gold approves $300m Fruta del Norte expansion in Ecuador",
-      "published": "Wed, 09 Dec 2026 10:29:56 +0000",
+      "title": "Omineca Till Sampling Returns 136 Gold Grains, including 116 Pristine Grains, Pointing to a Nearby Lode Gold Source at the Wingdam Hard Rock Discovery",
+      "published": "Wed, 09 Dec 2026 12:30:00 +0000",
       "source": "Macro/Market"
     },
     {
-      "title": "Albright Metals targets low-cost gold production as antimony opportunities emerge",
-      "published": "Wed, 09 Dec 2026 10:25:41 +0000",
+      "title": "Gold price today, Wednesday, December 9, 2026: Gold prices open lower ahead of widely expected Fed decision",
+      "published": "Wed, 09 Dec 2026 12:19:59 +0000",
       "source": "Macro/Market"
     },
     {
-      "title": "Gold vs Silver: What's the Better Buy for 2027?",
-      "published": "Wed, 09 Dec 2026 10:25:01 +0000",
+      "title": "Why savers with $1-$3 million pay massive taxes in retirement — and how to dodge the dreaded ‘tax torpedo’ penalty",
+      "published": "Wed, 09 Dec 2026 12:15:00 +0000",
       "source": "Macro/Market"
     },
     {
-      "title": "Gold Prices Recover as Investors Await Federal Reserve Decision and 2027 Interest Rate Projections",
-      "published": "Wed, 09 Dec 2026 10:23:57 +0000",
+      "title": "Buy Gold Before The Fed Hike Or Wait?",
+      "published": "Wed, 09 Dec 2026 12:04:42 +0000",
       "source": "Macro/Market"
     },
     {
-      "title": "Robert Kiyosaki, Once A Big Bitcoin Bull, Says Dollar Is ‘Fake Money’ Again — But Cash Is ‘King’ For Now",
-      "published": "Wed, 09 Dec 2026 09:38:57 +0000",
+      "title": "Copper Road Reports 5.52 g/t Gold and 1.63% Copper, from Phase II Mapping & Sampling at the Ben Nevis Volcanic Complex Property",
+      "published": "Wed, 09 Dec 2026 12:00:00 +0000",
       "source": "Macro/Market"
     },
     {
@@ -143,7 +143,7 @@
   ],
   "tech": {
     "XAUUSD": {
-      "price": 3806.6,
+      "price": 3800.2,
       "trend_h4": "BULLISH",
       "swing_high_h4": 3847.8,
       "swing_low_h4": 3653.9,
@@ -151,11 +151,10 @@
       "ote_705": 3711.1,
       "ote_786": 3695.39,
       "fvg_h1": "FVG Haussier H1 [3798.3 - 3798.8]",
-      "sl_ref": 3645.39,
+      "sl_ref": 3645.15,
       "tp1_ref": 3847.8,
       "tp2_ref": 3900.54,
       "sparkline": [
-        3782.7,
         3793.1,
         3805.8,
         3805.7,
@@ -194,11 +193,12 @@
         3800.3,
         3806.7,
         3805.5,
-        3806.6
+        3802.1,
+        3799.8
       ]
     },
     "NAS100": {
-      "price": 26491.8,
+      "price": 26589.2,
       "trend_h4": "BEARISH",
       "swing_high_h4": 27792.8,
       "swing_low_h4": 26373.5,
@@ -206,11 +206,10 @@
       "ote_705": 27374.1,
       "ote_786": 27489.0,
       "fvg_h1": "FVG Baissier H1 [26500.8 - 26537.2]",
-      "sl_ref": 27840.3,
+      "sl_ref": 27846.7,
       "tp1_ref": 26373.5,
       "tp2_ref": 25987.5,
       "sparkline": [
-        26415.0,
         26385.8,
         26490.8,
         26503.5,
@@ -249,23 +248,23 @@
         26507.0,
         26430.8,
         26486.0,
-        26491.8
+        26439.5,
+        26589.2
       ]
     },
     "BTCUSD": {
-      "price": 48511.0,
+      "price": 49603.0,
       "trend_h4": "BEARISH",
-      "swing_high_h4": 52516.0,
+      "swing_high_h4": 51369.0,
       "swing_low_h4": 40876.0,
-      "ote_618": 48070.0,
-      "ote_705": 49082.0,
-      "ote_786": 50025.0,
+      "ote_618": 47361.0,
+      "ote_705": 48274.0,
+      "ote_786": 49124.0,
       "fvg_h1": "FVG Haussier H1 [47699.0 - 47962.0]",
-      "sl_ref": 52756.0,
+      "sl_ref": 51644.0,
       "tp1_ref": 40876.0,
-      "tp2_ref": 37710.0,
+      "tp2_ref": 38022.0,
       "sparkline": [
-        47666.0,
         47667.0,
         47673.0,
         47400.0,
@@ -304,13 +303,14 @@
         48511.0,
         48144.0,
         48542.0,
-        48511.0
+        48560.0,
+        49603.0
       ]
     }
   },
   "ai_synthesis": {
     "status": "ok",
     "model": "gemini-3.5-flash-lite",
-    "summary": "Voici une analyse macroéconomique et technique concise pour le **XAUUSD**, le **NAS100** et le **BTCUSD**.\n\n---\n\n### 🌍 **Contexte Macroéconomique Global**\n* **Taux & Banques Centrales :** Le marché digère la décision de la Fed (taux relevé à 4,25 %) et retient son souffle pour les publications de l'inflation (CPI) à venir. Les perspectives de taux pour 2027 dictent la direction des marchés.\n* **Indicateurs :** Un Dollar Index (DXY) stable autour de 104,76, des rendements obligataires US à 10 ans (US10Y) élevés à 5,00 % et un VIX en légère baisse (22,82) traduisent une aversion au risque modérée mais persistante, accentuée par les craintes géopolitiques et tarifaires.\n\n---\n\n### 🟡 **XAUUSD (Or)**\n* **Macro :** L'or bénéficie d'un soutien fondamental solide (projets miniers, incertitudes macroéconomiques et attentes autour des taux directeurs de la Fed).\n* **Technique (H4/H1) :**\n  * **Tendance :** Haussière (*BULLISH*).\n  * **Zones clés :** Le prix (3806,6 $) évolue au-dessus d'un FVG haussier H1 fraîchement testé [3798,3 - 3798,8].\n  * **Stratégie :** Biais acheteur en direction du swing high à 3847,8 $ (TP1) puis 3900,54 $ (TP2). Stop-loss de référence sous le swing low à 3645,39 $.\n\n---\n\n### 💻 **NAS100 (Nasdaq)**\n* **Macro :** Les pressions sur les actifs risqués (menaces tarifaires, taux obligataires élevés à 5 %) pèsent lourdement sur la tech.\n* **Technique (H4/H1) :**\n  * **Tendance :** Baissière (*BEARISH*).\n  * **Zones clés :** Actuellement à 26491,8 $, l'indice teste le bas de son range récent, sous un Fvg baissier H1 [26500,8 - 26537,2].\n  * **Stratégie :** Poursuite potentielle de la baisse vers le swing low de 26373,5 $ (TP1) et 25987,5 $ (TP2). Un rejet sur la zone de FVG/OTE renforcerait les positions vendeuses (SL de référence au-dessus de 27840,3 $).\n\n---\n\n### ₿ **BTCUSD (Bitcoin)**\n* **Macro :** Sentiment mitigé (« cash is king » pour certains, craintes réglementaires et tarifaires), provoquant des phases de consolidation heurtées.\n* **Technique (H4/H1) :**\n  * **Tendance :** Baissière (*BEARISH* de fond en H4), mais rebond court terme vers 48511 $.\n  * **Zones clés :** Le prix teste actuellement la zone OTE 618/705 (autour de 48070 $ - 49082 $) après être sorti d'un FVG haussier H1 [47699 - 47962].\n  * **Stratégie :** Attention au piège haussier dans une structure globale baissière. Une cassure nette des 49 080 $ (OTE 705) inverserait le momentum à court terme, tandis qu'un rejet pourrait ramener le BTC vers les supports majeurs de consolidation (TP1 : 40876 $). Stop-loss de sécurité au-delà de 52756 $."
+    "summary": "Voici une analyse macroéconomique et technique concise pour le **XAUUSD**, le **NAS100** et le **BTCUSD**.\n\n---\n\n### **Contexte Macroéconomique**\n* **Tensions & Climat :** Le marché navigue à l'approche de la décision de la **Fed sur les taux d'intérêt** (attente d'une hausse à 4.25 %) et de la publication cruciale de l'**inflation (CPI)** aux États-Unis. \n* **Indicateurs clés :** \n  * **DXY (104.68) :** Légère baisse (-0.14 %), dollar sous surveillance avant les annonces monétaires.\n  * **US10Y (5.00 %) :** Rendement obligataire élevé à 5 %, pesant sur les actifs risqués.\n  * **VIX (22.26) :** Volatilité en repli (-9.62 %) mais restant à un niveau d'aversion au risque modéré.\n\n---\n\n### **1. XAUUSD (Or)**\n* **Macro :** L'or subit une pression à l'ouverture en raison de l'attente de la décision de la Fed, mais conserve son attrait de long terme soutenu par un flux constant de découvertes et de projets miniers.\n* **Technique (H4) :** \n  * **Tendance :** Haussière (*BULLISH*).\n  * **Zones clés :** Le prix teste un **FVG haussier H1** autour de 3798 $. \n  * **Stratégie :** Viser le retour sur le swing high à **3847.8 $ (TP1)** puis **3900.5 $ (TP2)**. \n  * **Stop Loss (SL) :** Sous le support structurel de référence à **3645.1 $**.\n\n---\n\n### **2. NAS100 (Nasdaq 100)**\n* **Macro :** Le secteur technologique subit les pressions des taux d'intérêt élevés et des craintes géopolitiques/tarifaires, pesant sur l'appétit pour le risque.\n* **Technique (H4) :** \n  * **Tendance :** Baissière (*BEARISH*).\n  * **Zones clés :** Le prix (26589 $) se situe sous un **FVG baissier H1** [26500.8 - 26537.2].\n  * **Stratégie :** Poursuite de la baisse attendue vers le swing low de **26373.5 $ (TP1)**, puis **25987.5 $ (TP2)**.\n  * **Stop Loss (SL) :** Au-dessus du swing high majeur à **27846.7 $**.\n\n---\n\n### **3. BTCUSD (Bitcoin)**\n* **Macro :** Le marché crypto reste sensible au climat de risk-off global et aux menaces réglementaires/tarifaires, malgré des rachats institutionnels ponctuels.\n* **Technique (H4) :** \n  * **Tendance :** Baissière (*BEARISH*), malgré un rebond récent vers 49603 $.\n  * **Zones clés :** Le prix a réintégré des zones de retracement OTE (proche du niveau 78.6 % à 49124 $).\n  * **Stratégie :** Si la tendance baissière de fond reprend, les objectifs visent le test du swing low majeur à **40876.0 $ (TP1)** et **38022.0 $ (TP2)**.\n  * **Stop Loss (SL) :** Au-dessus de la résistance clé à **51644.0 $**."
   }
 }
