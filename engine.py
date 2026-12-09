@@ -159,29 +159,40 @@ def generate_ai_synthesis(macro, headlines, events, tech):
             "status": "no_api_key",
             "summary": "Clé API Gemini non configurée : données techniques et macro publiées.",
         }
-    try:
-        prompt = (
-            "Analyse macro et technique concise en français pour XAUUSD, NAS100 et BTCUSD : "
-            + json.dumps(
-                {"macro": macro, "headlines": headlines, "events": events, "tech": tech},
-                ensure_ascii=False,
+
+    prompt = (
+        "Analyse macro et technique concise en français pour XAUUSD, NAS100 et BTCUSD : "
+        + json.dumps(
+            {"macro": macro, "headlines": headlines, "events": events, "tech": tech},
+            ensure_ascii=False,
+        )
+    )
+    payload = {"contents": [{"parts": [{"text": prompt}]}]}
+
+    models = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"]
+    last_error = "Erreur synthèse IA lors de l'appel API"
+
+    for model_name in models:
+        try:
+            url = (
+                "https://generativelanguage.googleapis.com/v1beta/models/"
+                f"{model_name}:generateContent?key={api_key}"
             )
-        )
-        url = (
-            "https://generativelanguage.googleapis.com/v1beta/models/"
-            f"gemini-2.0-flash:generateContent?key={api_key}"
-        )
-        payload = {"contents": [{"parts": [{"text": prompt}]}]}
-        resp = requests.post(url, json=payload, timeout=30)
-        resp.raise_for_status()
-        data = resp.json()
-        text = data["candidates"][0]["content"]["parts"][0]["text"]
-        return {"status": "ok", "summary": text}
-    except requests.exceptions.HTTPError as e:
-        status_code = e.response.status_code if e.response is not None else "HTTP"
-        return {"status": "error", "summary": f"Erreur synthèse IA (HTTP {status_code})"}
-    except Exception:
-        return {"status": "error", "summary": "Erreur synthèse IA lors de l'appel API"}
+            resp = requests.post(url, json=payload, timeout=30)
+            if resp.status_code == 404:
+                last_error = "Erreur synthèse IA (HTTP 404)"
+                continue
+            resp.raise_for_status()
+            data = resp.json()
+            text = data["candidates"][0]["content"]["parts"][0]["text"]
+            return {"status": "ok", "model": model_name, "summary": text}
+        except requests.exceptions.HTTPError as e:
+            status_code = e.response.status_code if e.response is not None else "HTTP"
+            last_error = f"Erreur synthèse IA (HTTP {status_code})"
+        except Exception:
+            last_error = "Erreur synthèse IA lors de l'appel API"
+
+    return {"status": "error", "summary": last_error}
 
 
 def main():
