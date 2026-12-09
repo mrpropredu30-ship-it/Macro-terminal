@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-09T10:30:39.776779+00:00",
+  "updated_at": "2026-12-09T10:35:02.885800+00:00",
   "macro": {
     "DXY": {
-      "price": 104.737,
+      "price": 104.733,
       "change_24h": -0.14
     },
     "US10Y": {
@@ -16,6 +16,11 @@
   },
   "headlines": [
     {
+      "title": "Gold vs Silver: What's the Better Buy for 2027?",
+      "published": "Wed, 09 Dec 2026 10:25:01 +0000",
+      "source": "Macro/Market"
+    },
+    {
       "title": "Robert Kiyosaki, Once A Big Bitcoin Bull, Says Dollar Is ‘Fake Money’ Again — But Cash Is ‘King’ For Now",
       "published": "Wed, 09 Dec 2026 09:38:57 +0000",
       "source": "Macro/Market"
@@ -26,13 +31,8 @@
       "source": "Macro/Market"
     },
     {
-      "title": "How Investors May Respond To NovaGold Resources (TSX:NG) Full Donlin Ownership",
-      "published": "Wed, 09 Dec 2026 06:15:42 +0000",
-      "source": "Macro/Market"
-    },
-    {
-      "title": "3 Australian Growth Stocks To Watch With Up To 68% Earnings Growth",
-      "published": "Wed, 09 Dec 2026 04:25:54 +0000",
+      "title": "GameStop Sold Off Its Bitcoin Last Quarter, 10-Q Shows",
+      "published": "Wed, 09 Dec 2026 10:15:33 +0000",
       "source": "Macro/Market"
     },
     {
@@ -143,7 +143,7 @@
   ],
   "tech": {
     "XAUUSD": {
-      "price": 3803.7,
+      "price": 3804.3,
       "trend_h4": "BULLISH",
       "swing_high_h4": 3847.8,
       "swing_low_h4": 3653.9,
@@ -194,11 +194,11 @@
         3794.3,
         3800.3,
         3806.7,
-        3803.7
+        3804.3
       ]
     },
     "NAS100": {
-      "price": 26418.0,
+      "price": 26439.8,
       "trend_h4": "BEARISH",
       "swing_high_h4": 27792.8,
       "swing_low_h4": 26373.5,
@@ -206,7 +206,7 @@
       "ote_705": 27374.1,
       "ote_786": 27489.0,
       "fvg_h1": "FVG Baissier H1 [26500.8 - 26537.2]",
-      "sl_ref": 27839.9,
+      "sl_ref": 27840.2,
       "tp1_ref": 26373.5,
       "tp2_ref": 25987.5,
       "sparkline": [
@@ -249,11 +249,11 @@
         26506.0,
         26507.0,
         26430.8,
-        26418.0
+        26439.8
       ]
     },
     "BTCUSD": {
-      "price": 48658.0,
+      "price": 48756.0,
       "trend_h4": "BEARISH",
       "swing_high_h4": 52516.0,
       "swing_low_h4": 40876.0,
@@ -304,13 +304,13 @@
         48226.0,
         48511.0,
         48144.0,
-        48658.0
+        48756.0
       ]
     }
   },
   "ai_synthesis": {
     "status": "ok",
     "model": "gemini-3.5-flash-lite",
-    "summary": "Voici une analyse macro et technique concise pour le **XAUUSD**, le **NAS100** et le **BTCUSD**.\n\n---\n\n### **Contexte Macroéconomique**\n* **Tensions et Anticipations :** Les marchés évoluent dans un climat d'aversion au risque, pénalisés par la baisse des futures sur actions à l'approche de la **décision de la Fed** (taux directeur attendu en hausse à 4.25%) et des publications cruciales de l'inflation (CPI). \n* **Indicateurs clés :** Le Dollar ($DXY$ à 104.74) et le rendement à 10 ans ($US10Y$ à 5.00%) marquent une légère pause, tandis que la volatilité reste élevée ($VIX$ à 23.03). \n\n---\n\n### **1. XAUUSD (Or)**\n* **Macro :** L'incertitude macroéconomique et l'attentisme avant la Fed soutiennent le métal précieux malgré un dollar globalement résilient.\n* **Technique (H4 : Haussier) :**\n  * **Prix actuel :** ~3803.7 $\n  * **Analyse :** Le cours teste le bas d'un **FVG Baissier H1 [3784.4 - 3801.0]**. La tendance de fond reste haussière.\n  * **Stratégie / Niveaux :** Un rebond sur la zone de déséquilibre actuelle pourrait viser le dernier swing high (**TP1 : 3847.8 $**), puis **3900.54 $**. \n  * **Invalidation / Stop Loss :** Sous le swing low majeur ou la référence SL (**3645.37 $**).\n\n---\n\n### **2. NAS100 (Nasdaq)**\n* **Macro :** Fortement impacté par le sell-off généralisé des marchés actions à l'approche du FOMC et les craintes persistantes sur la trajectoire des taux.\n* **Technique (H4 : Baissier) :**\n  * **Prix actuel :** ~26418.0\n  * **Analyse :** L'indice évolue près de son support de swing low H4 (**26373.5**). Un **FVG Baissier H1 [26500.8 - 26537.2]** fait office de résistance immédiate.\n  * **Stratégie / Niveaux :** Si la pression vendeuse persiste, la cassure des 26373.5 ouvrirait la voie vers **TP2 : 25987.5**. Un retour correctif vers le FVG ou l'OTE pourrait offrir des opportunités de vente.\n  * **Invalidation / Stop Loss :** Au-dessus du swing high majeur (**27839.9**).\n\n---\n\n### **3. BTCUSD (Bitcoin)**\n* **Macro :** Le sentiment reste fragile sur les cryptomonnaies, alourdi par des prises de bénéfices institutionnelles (ex. ventes de trésorerie rapportées) et une aversion générale au risque.\n* **Technique (H4 : Baissier) :**\n  * **Prix actuel :** ~48658.0\n  * **Analyse :** Le BTC rebondit légèrement vers la zone de retracement **OTE 70.5% (49082.0)** après avoir validé un support proche du FVG Haussier H1. La tendance globale en H4 demeure toutefois orientée à la baisse.\n  * **Stratégie / Niveaux :** Une incapacité à franchir la zone des 49,000 $ - 50,000 $ (OTE 78.6% à 50025.0) relancerait la dynamique baissière en direction du swing low (**TP1 : 40876.0**).\n  * **Invalidation / Stop Loss :** Au-dessus de la référence SL (**52757.0**)."
+    "summary": "Voici une analyse macroéconomique et technique concise pour les actifs **XAUUSD**, **NAS100** et **BTCUSD**.\n\n---\n\n### **1. Contexte Macroéconomique Global**\n* **Tensions et Anticipations :** Les marchés évoluent dans l'attente cruciale de la décision de la Réserve fédérale (FOMC) et des taux directeurs (hausse anticipée à 4,25%), suivis de près par les chiffres de l'inflation (CPI). \n* **Indicateurs clés :** Le Dollar (DXY à 104,73) et le rendement obligataire à 10 ans (US10Y à 5,00 %) marquent une légère baisse, tandis que la volatilité reste présente (VIX à 23,03), traduisant une aversion au risque sur les marchés actions et crypto.\n\n---\n\n### **2. Analyses par Actif**\n\n#### **XAUUSD (Or)**\n* **Macro :** L'incertitude macroéconomique et la pression sur les actifs risqués soutiennent la valeur refuge de l'or, malgré un dollar toujours robuste.\n* **Technique (H4/H1) :**\n  * **Tendance H4 :** Haussière (*BULLISH*).\n  * **Zones clés :** Le prix (3804.30 $) teste un **FVG baissier en H1 [3784.4 - 3801.0]**. \n  * **Stratégie :** Consolidation haussière. Un maintien au-dessus du FVG viserait en priorité le récent *swing high* à **3847.80 $** (TP1), puis 3900.54 $ (TP2).\n\n#### **NAS100 (Nasdaq)**\n* **Macro :** Le secteur technologique subit des prises de bénéfices et une pression baissière à l'approche de la décision de la Fed et des publications de résultats (Nvidia).\n* **Technique (H4/H1) :**\n  * **Tendance H4 :** Baissière (*BEARISH*).\n  * **Zones clés :** Le prix (26439.80 $) évolue juste au-dessus de son support majeur (*swing low* H4) fixé à **26373.50 $**. Un FVG baissier H1 [26500.8 - 26537.2] fait office de résistance immédiate.\n  * **Stratégie :** Pression vendeuse. Une cassure nette des 26373.50 $ ouvrirait la voie vers 25987.50 $ (TP2).\n\n#### **BTCUSD (Bitcoin)**\n* **Macro :** Le marché crypto subit une dégradation du sentiment de risque, accentuée par des nouvelles de cessions institutionnelles (ventes de positions par GameStop) et les craintes de politiques tarifaires.\n* **Technique (H4/H1) :**\n  * **Tendance H4 :** Baissière (*BEARISH*).\n  * **Zones clés :** Le prix (48756.0 $) rebondit légèrement vers la zone de retracement OTE 70,5% (~49082.0 $), après avoir validé un FVG haussier H1. Le *swing low* majeur se situe à **40876.0 $**.\n  * **Stratégie :** Tendance de fond baissière. Un rejet sous la zone des 49000$-50000$ (OTE 70.5% - 78.6%) confirmerait la reprise de la baisse en direction de 40876.0 $ (TP1)."
   }
 }
