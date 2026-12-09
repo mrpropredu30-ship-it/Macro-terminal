@@ -82,6 +82,19 @@ def get_news_and_calendar():
     return headlines[:12], high_impact_events[:10]
 
 
+def get_trend_from_df(df, lookback=25):
+    if df is None or df.empty:
+        return "BULLISH"
+    recent = df.tail(lookback)
+    high_val = float(recent["High"].max())
+    low_val = float(recent["Low"].min())
+    idx_high = recent["High"].idxmax()
+    idx_low = recent["Low"].idxmin()
+    if high_val == low_val:
+        return "BULLISH"
+    return "BULLISH" if idx_low < idx_high else "BEARISH"
+
+
 def find_order_block(df, direction, decimals):
     """Détecte le dernier Order Block haussier ou baissier avant une impulsion."""
     if df is None or len(df) < 6:
@@ -174,8 +187,63 @@ def find_liquidity_levels(df_htf, df_ltf, current_price, decimals):
     return liq_above, liq_below
 
 
-def compute_mtf_setup(df_htf, df_ltf, htf_label, ltf_label, decimals):
-    """Calcule un setup Liquidité + Order Block sur paire HTF/LTF."""
+def score_setup(sym, bias, htf_trend, ltf_trend, price, ob_low, ob_high, sl_ref, tp1_ref, macro):
+    """Calcule un indice de confiance sur 100 spécifique à un setup HTF/LTF."""
+    score = 0
+
+    if htf_trend == ltf_trend == bias:
+        score += 30
+    elif htf_trend == bias or ltf_trend == bias:
+        score += 18
+    else:
+        score += 8
+
+    low_c = min(float(ob_low), float(ob_high))
+    high_c = max(float(ob_low), float(ob_high))
+    span = max(high_c - low_c, abs(price) * 0.0015, 1e-6)
+    buffer = span * 0.75
+
+    if low_c <= price <= high_c:
+        score += 30
+    elif (low_c - buffer) <= price <= (high_c + buffer):
+        score += 18
+    else:
+        score += 8
+
+    risk = abs(price - float(sl_ref))
+    reward = abs(float(tp1_ref) - price)
+    if risk > 0 and reward > 0:
+        rr = reward / risk
+        if rr >= 2.0:
+            score += 20
+        elif rr >= 1.2:
+            score += 14
+        elif rr >= 0.7:
+            score += 8
+        else:
+            score += 4
+
+    dxy_chg = float((macro or {}).get("DXY", {}).get("change_24h", 0) or 0)
+    if abs(dxy_chg) < 0.05:
+        score += 10
+    elif sym in ("XAUUSD", "EURUSD", "GBPUSD"):
+        if (bias == "BULLISH" and dxy_chg < 0) or (bias == "BEARISH" and dxy_chg > 0):
+            score += 20
+        else:
+            score += 5
+    elif sym == "USDJPY":
+        if (bias == "BULLISH" and dxy_chg > 0) or (bias == "BEARISH" and dxy_chg < 0):
+            score += 20
+        else:
+            score += 5
+    else:
+        score += 12
+
+    return max(0, min(100, int(round(score))))
+
+
+def compute_mtf_setup(sym, df_htf, df_ltf, htf_label, ltf_label, decimals, macro):
+    """Calcule un setup Liquidité + Order Block + score de confiance sur paire HTF/LTF."""
     if df_htf is None or df_ltf is None or df_htf.empty or df_ltf.empty:
         return {"error": f"Données {htf_label}/{ltf_label} indisponibles"}
 
@@ -188,6 +256,9 @@ def compute_mtf_setup(df_htf, df_ltf, htf_label, ltf_label, decimals):
     idx_low = recent_htf["Low"].idxmin()
 
     direction = "BULLISH" if idx_low < idx_high else "BEARISH"
+    htf_trend = direction
+    ltf_trend = get_trend_from_df(df_ltf, lookback=30)
+
     ob = find_order_block(df_ltf, direction, decimals)
     liq_above, liq_below = find_liquidity_levels(df_htf, df_ltf, current_price, decimals)
 
@@ -219,10 +290,24 @@ def compute_mtf_setup(df_htf, df_ltf, htf_label, ltf_label, decimals):
         tp1_ref = liq_below[0] if liq_below else round(min(current_price, swing_low), decimals)
         tp2_ref = liq_below[1] if len(liq_below) > 1 else round(tp1_ref - atr_ltf * 2.0, decimals)
 
+    confidence = score_setup(
+        sym=sym,
+        bias=direction,
+        htf_trend=htf_trend,
+        ltf_trend=ltf_trend,
+        price=current_price,
+        ob_low=low_clean,
+        ob_high=high_clean,
+        sl_ref=sl_ref,
+        tp1_ref=tp1_ref,
+        macro=macro,
+    )
+
     return {
         "pair": f"{htf_label}/{ltf_label}",
         "price": round(current_price, decimals),
         "bias": direction,
+        "confidence_score": confidence,
         "ob": {
             "type": ob["type"] if ob else ("OB Haussier" if direction == "BULLISH" else "OB Baissier"),
             "low": low_clean,
@@ -235,67 +320,6 @@ def compute_mtf_setup(df_htf, df_ltf, htf_label, ltf_label, decimals):
         "tp1_ref": tp1_ref,
         "tp2_ref": tp2_ref,
     }
-
-
-def compute_confidence_score(sym, trend_h4, trend_h1, price, ote_low, ote_high, sl_ref, tp1_ref, setup_h4_m15, macro):
-    """Calcule un indice de confiance objectif entre 0 et 100."""
-    score = 0
-
-    # 1. Alignement multi-timeframe H4 + H1 (30 pts)
-    if trend_h1 == trend_h4:
-        score += 30
-    else:
-        score += 10
-
-    # 2. Proximité de la zone clé OTE ou Order Block H4/M15 (30 pts)
-    in_ote = ote_low <= price <= ote_high
-    ob = (setup_h4_m15 or {}).get("ob") or {}
-    ob_low = ob.get("low")
-    ob_high = ob.get("high")
-    in_ob = (ob_low is not None and ob_high is not None and ob_low <= price <= ob_high)
-
-    span = max(ote_high - ote_low, abs(price) * 0.002, 1e-6)
-    near_ote = (ote_low - span * 0.75) <= price <= (ote_high + span * 0.75)
-
-    if in_ote or in_ob:
-        score += 30
-    elif near_ote:
-        score += 18
-    else:
-        score += 8
-
-    # 3. Ratio risque / rendement sur TP1 (20 pts)
-    risk = abs(price - sl_ref)
-    reward = abs(tp1_ref - price)
-    if risk > 0 and reward > 0:
-        rr = reward / risk
-        if rr >= 2.0:
-            score += 20
-        elif rr >= 1.2:
-            score += 14
-        elif rr >= 0.7:
-            score += 8
-        else:
-            score += 4
-
-    # 4. Cohérence macro avec le DXY (20 pts)
-    dxy_chg = float((macro or {}).get("DXY", {}).get("change_24h", 0) or 0)
-    if abs(dxy_chg) < 0.05:
-        score += 10
-    elif sym in ("XAUUSD", "EURUSD", "GBPUSD"):
-        if (trend_h4 == "BULLISH" and dxy_chg < 0) or (trend_h4 == "BEARISH" and dxy_chg > 0):
-            score += 20
-        else:
-            score += 5
-    elif sym == "USDJPY":
-        if (trend_h4 == "BULLISH" and dxy_chg > 0) or (trend_h4 == "BEARISH" and dxy_chg < 0):
-            score += 20
-        else:
-            score += 5
-    else:
-        score += 12
-
-    return max(0, min(100, int(round(score))))
 
 
 def analyze_technicals(sym, ticker, decimals, macro):
@@ -315,13 +339,6 @@ def analyze_technicals(sym, ticker, decimals, macro):
     swing_low = float(recent_h4["Low"].min())
     idx_high = recent_h4["High"].idxmax()
     idx_low = recent_h4["Low"].idxmin()
-
-    recent_h1 = df_h1.tail(25)
-    h1_high = float(recent_h1["High"].max())
-    h1_low = float(recent_h1["Low"].min())
-    h1_idx_high = recent_h1["High"].idxmax()
-    h1_idx_low = recent_h1["Low"].idxmin()
-    trend_h1 = "BULLISH" if h1_idx_low < h1_idx_high else "BEARISH"
 
     tr = pd.concat([
         df_h1["High"] - df_h1["Low"],
@@ -363,26 +380,17 @@ def analyze_technicals(sym, ticker, decimals, macro):
 
     sparkline = [round(float(x), decimals) for x in df_h1["Close"].tail(40).tolist()]
 
-    setup_h4_m15 = compute_mtf_setup(df_h4, df_m15, "H4", "M15", decimals)
-    setup_h1_m5 = compute_mtf_setup(df_h1, df_m5, "H1", "M5", decimals)
+    setup_h4_m15 = compute_mtf_setup(sym, df_h4, df_m15, "H4", "M15", decimals, macro)
+    setup_h1_m5 = compute_mtf_setup(sym, df_h1, df_m5, "H1", "M5", decimals, macro)
 
-    confidence_score = compute_confidence_score(
-        sym=sym,
-        trend_h4=trend_h4,
-        trend_h1=trend_h1,
-        price=current_price,
-        ote_low=min(ote_618, ote_786),
-        ote_high=max(ote_618, ote_786),
-        sl_ref=sl_ref,
-        tp1_ref=tp1_ref,
-        setup_h4_m15=setup_h4_m15,
-        macro=macro,
-    )
+    score_h4 = setup_h4_m15.get("confidence_score") if isinstance(setup_h4_m15, dict) else None
+    score_h1 = setup_h1_m5.get("confidence_score") if isinstance(setup_h1_m5, dict) else None
+    valid_scores = [s for s in (score_h4, score_h1) if isinstance(s, (int, float))]
+    confidence_score = int(round(sum(valid_scores) / len(valid_scores))) if valid_scores else 50
 
     return {
         "price": round(current_price, decimals),
         "trend_h4": trend_h4,
-        "trend_h1": trend_h1,
         "confidence_score": confidence_score,
         "swing_high_h4": round(swing_high, decimals),
         "swing_low_h4": round(swing_low, decimals),
