@@ -169,7 +169,13 @@ def generate_ai_synthesis(macro, headlines, events, tech):
     )
     payload = {"contents": [{"parts": [{"text": prompt}]}]}
 
-    models = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"]
+    models = [
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash",
+        "gemini-3.8-flash",
+        "gemini-2.5-flash",
+        "gemini-2.0-flash",
+    ]
     last_error = "Erreur synthèse IA lors de l'appel API"
 
     for model_name in models:
@@ -179,18 +185,17 @@ def generate_ai_synthesis(macro, headlines, events, tech):
                 f"{model_name}:generateContent?key={api_key}"
             )
             resp = requests.post(url, json=payload, timeout=30)
-            if resp.status_code == 404:
-                last_error = "Erreur synthèse IA (HTTP 404)"
-                continue
-            resp.raise_for_status()
-            data = resp.json()
-            text = data["candidates"][0]["content"]["parts"][0]["text"]
-            return {"status": "ok", "model": model_name, "summary": text}
-        except requests.exceptions.HTTPError as e:
-            status_code = e.response.status_code if e.response is not None else "HTTP"
-            last_error = f"Erreur synthèse IA (HTTP {status_code})"
-        except Exception:
-            last_error = "Erreur synthèse IA lors de l'appel API"
+            if resp.status_code == 200:
+                data = resp.json()
+                text = data["candidates"][0]["content"]["parts"][0]["text"]
+                return {"status": "ok", "model": model_name, "summary": text}
+            try:
+                err_msg = resp.json().get("error", {}).get("message", "")
+            except Exception:
+                err_msg = ""
+            last_error = f"Erreur synthèse IA (HTTP {resp.status_code} sur {model_name}) : {err_msg}".strip()
+        except Exception as e:
+            last_error = f"Erreur synthèse IA ({model_name}) : {e}"
 
     return {"status": "error", "summary": last_error}
 
