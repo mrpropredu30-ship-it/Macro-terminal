@@ -62,7 +62,7 @@
       <div class="card rounded-xl p-3 flex items-center justify-between">
         <div>
           <div class="text-xs font-bold text-white uppercase tracking-wider">Setups Multi-Timeframe — Liquidité & Order Blocks</div>
-          <div class="text-[11px] text-slate-400">Lecture H4 / M15 et H1 / M5 avec indice de confiance /100, entrée réf. et statuts</div>
+          <div class="text-[11px] text-slate-400">Lecture H4 / M15 et H1 / M5 avec indice de confiance /100 par setup, entrée réf. et statuts</div>
         </div>
       </div>
       <div id="mtf-container" class="space-y-4"></div>
@@ -141,18 +141,16 @@
       }).join("");
     }
 
-    function renderConfidenceBadge(score) {
+    function renderConfidenceBadge(score, compact = false) {
       const val = Number(score);
+      const sizeCls = compact ? "text-[10px] px-2 py-0.5" : "text-[11px] px-2 py-0.5";
       if (!Number.isFinite(val)) {
-        return `<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 mono">CONFIANCE --/100</span>`;
+        return `<span class="font-bold rounded bg-slate-800 text-slate-300 border border-slate-700 mono ${sizeCls}">CONFIANCE --/100</span>`;
       }
-      if (val >= 75) {
-        return `<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 mono">CONFIANCE ${val}/100</span>`;
+      if (val > 50) {
+        return `<span class="font-bold rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 mono ${sizeCls}">CONFIANCE ${val}/100</span>`;
       }
-      if (val >= 50) {
-        return `<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 mono">CONFIANCE ${val}/100</span>`;
-      }
-      return `<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30 mono">CONFIANCE ${val}/100</span>`;
+      return `<span class="font-bold rounded bg-rose-500/15 text-rose-300 border border-rose-500/30 mono ${sizeCls}">CONFIANCE ${val}/100</span>`;
     }
 
     function getOteStatus(a) {
@@ -227,9 +225,10 @@
       return `
         <div class="bg-[#0b0e16] border border-slate-800 rounded-lg p-3 space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-1.5">
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               <span class="text-xs font-bold text-sky-300 mono">${s.pair}</span>
               ${biasBadge}
+              ${renderConfidenceBadge(s.confidence_score, true)}
             </div>
             <span class="text-[10px] font-bold px-2 py-0.5 rounded border ${status.cls}">${status.label}</span>
           </div>
@@ -434,7 +433,6 @@
                   <div class="flex flex-wrap items-center gap-2">
                     <h2 class="text-base font-bold text-white">${sym}</h2>
                     <span class="text-xs text-slate-400">${ASSET_NAMES[sym] || ''}</span>
-                    ${renderConfidenceBadge(a.confidence_score)}
                   </div>
                   <div class="text-xs text-slate-400 mono mt-0.5">Prix réf. : <strong class="text-white">${a.price ?? '--'}</strong></div>
                 </div>
