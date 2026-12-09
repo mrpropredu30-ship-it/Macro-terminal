@@ -1,28 +1,23 @@
 {
-  "updated_at": "2026-12-09T20:58:32.335339+00:00",
+  "updated_at": "2026-12-09T21:22:55.642114+00:00",
   "macro": {
     "DXY": {
-      "price": 104.711,
-      "change_24h": -0.02
+      "price": 104.605,
+      "change_24h": -0.13
     },
     "US10Y": {
       "price": 4.937,
       "change_24h": -1.54
     },
     "VIX": {
-      "price": 21.82,
-      "change_24h": -1.4
+      "price": 20.71,
+      "change_24h": -6.8
     }
   },
   "headlines": [
     {
       "title": "BC-Gold-Silver",
       "published": "Wed, 09 Dec 2026 20:00:13 +0000",
-      "source": "Macro/Market"
-    },
-    {
-      "title": "Fed Raises Rates Despite Trump's Demands, Sending Bitcoin and Gold Lower",
-      "published": "Wed, 09 Dec 2026 19:03:20 +0000",
       "source": "Macro/Market"
     },
     {
@@ -36,23 +31,28 @@
       "source": "Macro/Market"
     },
     {
-      "title": "Minaurum Silver Near Doubles Silver Equivalent Ounces in Updated Inferred Resources Estimate",
-      "published": "Wed, 09 Dec 2026 19:17:32 +0000",
+      "title": "Bitcoin Just Dropped Again. Is It Going To Zero?",
+      "published": "Wed, 09 Dec 2026 21:05:34 +0000",
+      "source": "Macro/Market"
+    },
+    {
+      "title": "Sector Update: Financial Stocks Fall Late Afternoon",
+      "published": "Wed, 09 Dec 2026 20:58:56 +0000",
+      "source": "Macro/Market"
+    },
+    {
+      "title": "Bitcoin faces perfect storm as gold benefits from AI fears: Sprott",
+      "published": "Wed, 09 Dec 2026 20:58:00 +0000",
+      "source": "Macro/Market"
+    },
+    {
+      "title": "GameStop makes a stunning $328 million U-turn on Bitcoin",
+      "published": "Wed, 09 Dec 2026 20:42:01 +0000",
       "source": "Macro/Market"
     },
     {
       "title": "Bitcoin Pares Surge On Fed Decision, ETFs Rebound. GameStop Sells BTC Holdings.",
       "published": "Wed, 09 Dec 2026 20:41:34 +0000",
-      "source": "Macro/Market"
-    },
-    {
-      "title": "Sector Update: Financial",
-      "published": "Wed, 09 Dec 2026 20:35:12 +0000",
-      "source": "Macro/Market"
-    },
-    {
-      "title": "Stock Market Today: Nasdaq Slumps On Hawkish Warsh Comments; These Software Stocks Tumble (Live Coverage)",
-      "published": "Wed, 09 Dec 2026 20:20:05 +0000",
       "source": "Macro/Market"
     },
     {
@@ -143,19 +143,18 @@
   ],
   "tech": {
     "XAUUSD": {
-      "price": 3846.9,
+      "price": 3861.1,
       "trend_h4": "BULLISH",
-      "swing_high_h4": 3862.1,
+      "swing_high_h4": 3881.2,
       "swing_low_h4": 3653.9,
-      "ote_618": 3733.43,
-      "ote_705": 3715.32,
-      "ote_786": 3698.45,
+      "ote_618": 3740.73,
+      "ote_705": 3720.95,
+      "ote_786": 3702.54,
       "fvg_h1": "FVG Haussier H1 [3798.3 - 3798.8]",
-      "sl_ref": 3640.52,
-      "tp1_ref": 3862.1,
-      "tp2_ref": 3918.73,
+      "sl_ref": 3640.07,
+      "tp1_ref": 3881.2,
+      "tp2_ref": 3943.03,
       "sparkline": [
-        3799.6,
         3803.0,
         3810.7,
         3806.5,
@@ -194,11 +193,55 @@
         3805.6,
         3810.2,
         3815.4,
-        3846.9
-      ]
+        3876.2,
+        3861.1
+      ],
+      "mtf_setups": {
+        "H4_M15": {
+          "pair": "H4/M15",
+          "price": 3861.1,
+          "bias": "BULLISH",
+          "ob": {
+            "type": "OB Haussier",
+            "low": 3766.3,
+            "high": 3803.0
+          },
+          "liq_above": [
+            3878.9
+          ],
+          "liq_below": [
+            3860.4,
+            3841.0
+          ],
+          "sl_ref": 3731.02,
+          "tp1_ref": 3878.9,
+          "tp2_ref": 3937.7
+        },
+        "H1_M5": {
+          "pair": "H1/M5",
+          "price": 3861.1,
+          "bias": "BULLISH",
+          "ob": {
+            "type": "OB Haussier",
+            "low": 3786.9,
+            "high": 3802.6
+          },
+          "liq_above": [
+            3862.1,
+            3870.5
+          ],
+          "liq_below": [
+            3860.6,
+            3854.7
+          ],
+          "sl_ref": 3765.7,
+          "tp1_ref": 3862.1,
+          "tp2_ref": 3870.5
+        }
+      }
     },
     "NAS100": {
-      "price": 26644.5,
+      "price": 26867.5,
       "trend_h4": "BEARISH",
       "swing_high_h4": 27792.8,
       "swing_low_h4": 26370.5,
@@ -206,11 +249,10 @@
       "ote_705": 27373.2,
       "ote_786": 27488.4,
       "fvg_h1": "FVG Haussier H1 [26657.0 - 26760.2]",
-      "sl_ref": 27873.8,
+      "sl_ref": 27880.5,
       "tp1_ref": 26370.5,
       "tp2_ref": 25983.6,
       "sparkline": [
-        26660.2,
         26699.0,
         26702.2,
         26700.2,
@@ -249,11 +291,56 @@
         26724.8,
         26803.5,
         26729.2,
-        26644.5
-      ]
+        26885.5,
+        26867.5
+      ],
+      "mtf_setups": {
+        "H4_M15": {
+          "pair": "H4/M15",
+          "price": 26867.5,
+          "bias": "BEARISH",
+          "ob": {
+            "type": "OB Baissier",
+            "low": 26585.5,
+            "high": 26796.8
+          },
+          "liq_above": [
+            26877.5,
+            26918.2
+          ],
+          "liq_below": [
+            26861.5,
+            26818.8
+          ],
+          "sl_ref": 27046.7,
+          "tp1_ref": 26861.5,
+          "tp2_ref": 26818.8
+        },
+        "H1_M5": {
+          "pair": "H1/M5",
+          "price": 26867.5,
+          "bias": "BULLISH",
+          "ob": {
+            "type": "OB Haussier",
+            "low": 26425.8,
+            "high": 26507.5
+          },
+          "liq_above": [
+            26879.0,
+            26923.5
+          ],
+          "liq_below": [
+            26838.8,
+            26788.5
+          ],
+          "sl_ref": 26302.5,
+          "tp1_ref": 26879.0,
+          "tp2_ref": 26923.5
+        }
+      }
     },
     "BTCUSD": {
-      "price": 50066.0,
+      "price": 50229.0,
       "trend_h4": "BULLISH",
       "swing_high_h4": 51013.0,
       "swing_low_h4": 40841.0,
@@ -261,11 +348,10 @@
       "ote_705": 43842.0,
       "ote_786": 43018.0,
       "fvg_h1": "FVG Haussier H1 [49877.0 - 50346.0]",
-      "sl_ref": 40443.0,
+      "sl_ref": 40466.0,
       "tp1_ref": 51013.0,
       "tp2_ref": 53780.0,
       "sparkline": [
-        47522.0,
         47574.0,
         47596.0,
         47782.0,
@@ -304,13 +390,57 @@
         50813.0,
         50912.0,
         49930.0,
-        50066.0
-      ]
+        50141.0,
+        50224.0
+      ],
+      "mtf_setups": {
+        "H4_M15": {
+          "pair": "H4/M15",
+          "price": 50229.0,
+          "bias": "BULLISH",
+          "ob": {
+            "type": "OB Haussier",
+            "low": 49227.0,
+            "high": 49880.0
+          },
+          "liq_above": [
+            50277.0,
+            50455.0
+          ],
+          "liq_below": [
+            50194.0,
+            50061.0
+          ],
+          "sl_ref": 48669.0,
+          "tp1_ref": 50277.0,
+          "tp2_ref": 50455.0
+        },
+        "H1_M5": {
+          "pair": "H1/M5",
+          "price": 50224.0,
+          "bias": "BULLISH",
+          "ob": {
+            "type": "OB Haussier",
+            "low": 49888.0,
+            "high": 50080.0
+          },
+          "liq_above": [
+            50231.0,
+            50343.0
+          ],
+          "liq_below": [
+            50207.0,
+            50126.0
+          ],
+          "sl_ref": 49630.0,
+          "tp1_ref": 50231.0,
+          "tp2_ref": 50343.0
+        }
+      }
     }
   },
   "ai_synthesis": {
-    "status": "ok",
-    "model": "gemini-3.5-flash-lite",
-    "summary": "Voici une analyse macro et technique concise pour le XAUUSD, le NAS100 et le BTCUSD.\n\n---\n\n### **Contexte Macroéconomique**\n* **Taux & Fed :** La Réserve fédérale a relevé ses taux directeurs à **4,25 %** (contre 4,00 % précédemment) malgré des pressions politiques, adoptant un ton jugé hawkish (notamment via les commentaires de Warsh). \n* **Tensions sur les marchés :** Ce resserrement inattendu et les craintes tarifaires pèsent sur l'appétit pour le risque, provoquant des turbulences sur les indices boursiers et freinant la dynamique haussière des actifs alternatifs.\n* **Prochains catalyseurs :** Attention aux publications clés de l'inflation américaine (**CPI**) prévues pour le 10 décembre, qui dicteront la trajectoire future des taux.\n\n---\n\n### **1. XAUUSD (Or)**\n* **Macro :** Bien"
+    "status": "error",
+    "summary": "Erreur synthèse IA (HTTP 404 sur gemini-2.0-flash) : This model models/gemini-2.0-flash is no longer available. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started)."
   }
 }
