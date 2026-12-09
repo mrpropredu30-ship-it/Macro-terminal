@@ -28,7 +28,7 @@
         <span class="text-[11px] uppercase tracking-widest text-slate-400">Régime Macro Global</span>
         <span id="regime-badge" class="px-2.5 py-0.5 rounded text-xs font-bold bg-slate-800 text-slate-200">LIVE</span>
       </div>
-      <p id="macro-summary" class="text-xs sm:text-sm text-slate-300 leading-relaxed whitespace-pre-line mb-3">--</p>
+      <div id="macro-summary" class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-3 space-y-2">--</div>
       <div id="macro-tickers" class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-800/80 text-center"></div>
     </section>
 
@@ -55,6 +55,53 @@
       BTCUSD: "Bitcoin (BTCUSD)"
     };
 
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatAiText(rawText) {
+      if (!rawText) return "Aucune synthèse disponible.";
+
+      const lines = String(rawText)
+        .replace(/\r\n/g, "\n")
+        .split("\n")
+        .map(line => line.trim())
+        .filter(line => line && !/^---+$/.test(line));
+
+      return lines.map(line => {
+        let cleaned = escapeHtml(line);
+
+        // Retire les titres markdown ### ou ##
+        const isHeading = /^#{1,6}\s*/.test(cleaned);
+        cleaned = cleaned.replace(/^#{1,6}\s*/, "");
+
+        // Retire les $ autour des tickers/expressions type $DXY$, $US10Y$, $VIX$
+        cleaned = cleaned.replace(/\$([A-Za-z0-9_]+)\$/g, "$1");
+
+        // Nettoie les puces * ou - en début de ligne
+        const isBullet = /^[\*\-]\s+/.test(cleaned);
+        cleaned = cleaned.replace(/^[\*\-]\s+/, "");
+
+        // Convertit **texte** en <strong>texte</strong>
+        cleaned = cleaned.replace(/\*\*(.+?)\*\*/g, '<strong class="text-white font-semibold">$1</strong>');
+
+        // Nettoie d'éventuels ** orphelins restants
+        cleaned = cleaned.replace(/\*\*/g, "");
+
+        if (isHeading) {
+          return `<div class="text-sm font-bold text-amber-300 pt-2 border-t border-slate-800/70 first:border-t-0 first:pt-0">${cleaned}</div>`;
+        }
+        if (isBullet) {
+          return `<div class="flex items-start gap-2 pl-1"><span class="text-emerald-400 font-bold">•</span><span>${cleaned}</span></div>`;
+        }
+        return `<p>${cleaned}</p>`;
+      }).join("");
+    }
+
     function drawSparkline(points, isBull) {
       if (!points || points.length < 2) return '';
       const min = Math.min(...points), max = Math.max(...points);
@@ -78,7 +125,7 @@
         document.getElementById('updated-at').textContent = data.updated_at || '--';
 
         const ai = data.ai_synthesis || {};
-        document.getElementById('macro-summary').textContent = ai.summary || 'Aucune synthèse disponible.';
+        document.getElementById('macro-summary').innerHTML = formatAiText(ai.summary);
 
         const badge = document.getElementById('regime-badge');
         if (ai.status === 'ok') {
