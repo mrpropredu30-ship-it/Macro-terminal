@@ -1,58 +1,58 @@
 {
-  "updated_at": "2026-12-09T12:58:34.582812+00:00",
+  "updated_at": "2026-12-09T14:50:34.334912+00:00",
   "macro": {
     "DXY": {
-      "price": 104.687,
-      "change_24h": -0.14
+      "price": 104.6,
+      "change_24h": -0.06
     },
     "US10Y": {
-      "price": 5.004,
-      "change_24h": -1.5
+      "price": 4.989,
+      "change_24h": -1.71
     },
     "VIX": {
-      "price": 22.26,
-      "change_24h": -9.62
+      "price": 21.39,
+      "change_24h": -10.8
     }
   },
   "headlines": [
     {
-      "title": "Forge Resources Announces Intention to Spin-Out Yukon Alotta Gold-Copper Project with Signing of LOI",
-      "published": "Wed, 09 Dec 2026 12:30:00 +0000",
+      "title": "Fieldstone Bio Appoints Alice Dineen as Global Head of Mining Sales",
+      "published": "Wed, 09 Dec 2026 14:00:00 +0000",
       "source": "Macro/Market"
     },
     {
-      "title": "Sitka Gold Drills 141.0 Metres of 1.00 g/t Gold from Surface, Including 44.2 Metres of 2.09 g/t Gold, at the Rhosgobel Deposit, RC Gold Project, Yukon",
-      "published": "Wed, 09 Dec 2026 12:30:00 +0000",
+      "title": "Pirate Gold Expands Moby Dick Copper-Gold Discovery; Magnetite-Porphyry Zone Continues to Deliver Broad Intervals",
+      "published": "Wed, 09 Dec 2026 13:55:00 +0000",
       "source": "Macro/Market"
     },
     {
-      "title": "Geomorphic AI Congratulates Daura Gold on High-Grade Gold Discovery at La Flora, Argentina - 26.35 Metres at 18.40 g/t Gold in First Drill Program",
-      "published": "Wed, 09 Dec 2026 12:30:00 +0000",
+      "title": "Kirkland Lake Discoveries intersects new gold shoot at Mirado South",
+      "published": "Wed, 09 Dec 2026 13:45:00 +0000",
       "source": "Macro/Market"
     },
     {
-      "title": "Omineca Till Sampling Returns 136 Gold Grains, including 116 Pristine Grains, Pointing to a Nearby Lode Gold Source at the Wingdam Hard Rock Discovery",
-      "published": "Wed, 09 Dec 2026 12:30:00 +0000",
+      "title": "Born2trade's 2027 market outlook: S&P 500, Nasdaq 100, gold and USD/JPY",
+      "published": "Wed, 09 Dec 2026 13:02:00 +0000",
       "source": "Macro/Market"
     },
     {
-      "title": "Gold price today, Wednesday, December 9, 2026: Gold prices open lower ahead of widely expected Fed decision",
-      "published": "Wed, 09 Dec 2026 12:19:59 +0000",
+      "title": "Trilogy Metals Reports Copper Equivalent Grades of Up to 8.17% at Alaska Arctic Project",
+      "published": "Wed, 09 Dec 2026 13:28:12 +0000",
       "source": "Macro/Market"
     },
     {
-      "title": "Why savers with $1-$3 million pay massive taxes in retirement — and how to dodge the dreaded ‘tax torpedo’ penalty",
-      "published": "Wed, 09 Dec 2026 12:15:00 +0000",
+      "title": "5 Things Investors Need to Know About Wednesday’s Markets",
+      "published": "Wed, 09 Dec 2026 13:25:18 +0000",
       "source": "Macro/Market"
     },
     {
-      "title": "Buy Gold Before The Fed Hike Or Wait?",
-      "published": "Wed, 09 Dec 2026 12:04:42 +0000",
+      "title": "Bitcoin races back toward $50,000, with Strategy, Coinbase, and Robinhood leading the stock market",
+      "published": "Wed, 09 Dec 2026 14:42:29 +0000",
       "source": "Macro/Market"
     },
     {
-      "title": "Copper Road Reports 5.52 g/t Gold and 1.63% Copper, from Phase II Mapping & Sampling at the Ben Nevis Volcanic Complex Property",
-      "published": "Wed, 09 Dec 2026 12:00:00 +0000",
+      "title": "Bitcoin ETFs erase total gains since inception amid crypto turbulence",
+      "published": "Wed, 09 Dec 2026 14:36:53 +0000",
       "source": "Macro/Market"
     },
     {
@@ -143,7 +143,7 @@
   ],
   "tech": {
     "XAUUSD": {
-      "price": 3800.2,
+      "price": 3810.8,
       "trend_h4": "BULLISH",
       "swing_high_h4": 3847.8,
       "swing_low_h4": 3653.9,
@@ -151,12 +151,10 @@
       "ote_705": 3711.1,
       "ote_786": 3695.39,
       "fvg_h1": "FVG Haussier H1 [3798.3 - 3798.8]",
-      "sl_ref": 3645.15,
+      "sl_ref": 3645.16,
       "tp1_ref": 3847.8,
       "tp2_ref": 3900.54,
       "sparkline": [
-        3793.1,
-        3805.8,
         3805.7,
         3802.9,
         3787.7,
@@ -194,11 +192,13 @@
         3806.7,
         3805.5,
         3802.1,
-        3799.8
+        3801.4,
+        3803.9,
+        3810.8
       ]
     },
     "NAS100": {
-      "price": 26589.2,
+      "price": 26793.2,
       "trend_h4": "BEARISH",
       "swing_high_h4": 27792.8,
       "swing_low_h4": 26373.5,
@@ -206,12 +206,10 @@
       "ote_705": 27374.1,
       "ote_786": 27489.0,
       "fvg_h1": "FVG Baissier H1 [26500.8 - 26537.2]",
-      "sl_ref": 27846.7,
+      "sl_ref": 27850.4,
       "tp1_ref": 26373.5,
       "tp2_ref": 25987.5,
       "sparkline": [
-        26385.8,
-        26490.8,
         26503.5,
         26430.0,
         26460.5,
@@ -249,11 +247,13 @@
         26430.8,
         26486.0,
         26439.5,
-        26589.2
+        26553.2,
+        26603.2,
+        26793.2
       ]
     },
     "BTCUSD": {
-      "price": 49603.0,
+      "price": 50446.0,
       "trend_h4": "BEARISH",
       "swing_high_h4": 51369.0,
       "swing_low_h4": 40876.0,
@@ -261,12 +261,10 @@
       "ote_705": 48274.0,
       "ote_786": 49124.0,
       "fvg_h1": "FVG Haussier H1 [47699.0 - 47962.0]",
-      "sl_ref": 51644.0,
+      "sl_ref": 51672.0,
       "tp1_ref": 40876.0,
       "tp2_ref": 38022.0,
       "sparkline": [
-        47667.0,
-        47673.0,
         47400.0,
         46931.0,
         46858.0,
@@ -304,13 +302,14 @@
         48144.0,
         48542.0,
         48560.0,
-        49603.0
+        49613.0,
+        49585.0,
+        50446.0
       ]
     }
   },
   "ai_synthesis": {
-    "status": "ok",
-    "model": "gemini-3.5-flash-lite",
-    "summary": "Voici une analyse macroéconomique et technique concise pour le **XAUUSD**, le **NAS100** et le **BTCUSD**.\n\n---\n\n### **Contexte Macroéconomique**\n* **Tensions & Climat :** Le marché navigue à l'approche de la décision de la **Fed sur les taux d'intérêt** (attente d'une hausse à 4.25 %) et de la publication cruciale de l'**inflation (CPI)** aux États-Unis. \n* **Indicateurs clés :** \n  * **DXY (104.68) :** Légère baisse (-0.14 %), dollar sous surveillance avant les annonces monétaires.\n  * **US10Y (5.00 %) :** Rendement obligataire élevé à 5 %, pesant sur les actifs risqués.\n  * **VIX (22.26) :** Volatilité en repli (-9.62 %) mais restant à un niveau d'aversion au risque modéré.\n\n---\n\n### **1. XAUUSD (Or)**\n* **Macro :** L'or subit une pression à l'ouverture en raison de l'attente de la décision de la Fed, mais conserve son attrait de long terme soutenu par un flux constant de découvertes et de projets miniers.\n* **Technique (H4) :** \n  * **Tendance :** Haussière (*BULLISH*).\n  * **Zones clés :** Le prix teste un **FVG haussier H1** autour de 3798 $. \n  * **Stratégie :** Viser le retour sur le swing high à **3847.8 $ (TP1)** puis **3900.5 $ (TP2)**. \n  * **Stop Loss (SL) :** Sous le support structurel de référence à **3645.1 $**.\n\n---\n\n### **2. NAS100 (Nasdaq 100)**\n* **Macro :** Le secteur technologique subit les pressions des taux d'intérêt élevés et des craintes géopolitiques/tarifaires, pesant sur l'appétit pour le risque.\n* **Technique (H4) :** \n  * **Tendance :** Baissière (*BEARISH*).\n  * **Zones clés :** Le prix (26589 $) se situe sous un **FVG baissier H1** [26500.8 - 26537.2].\n  * **Stratégie :** Poursuite de la baisse attendue vers le swing low de **26373.5 $ (TP1)**, puis **25987.5 $ (TP2)**.\n  * **Stop Loss (SL) :** Au-dessus du swing high majeur à **27846.7 $**.\n\n---\n\n### **3. BTCUSD (Bitcoin)**\n* **Macro :** Le marché crypto reste sensible au climat de risk-off global et aux menaces réglementaires/tarifaires, malgré des rachats institutionnels ponctuels.\n* **Technique (H4) :** \n  * **Tendance :** Baissière (*BEARISH*), malgré un rebond récent vers 49603 $.\n  * **Zones clés :** Le prix a réintégré des zones de retracement OTE (proche du niveau 78.6 % à 49124 $).\n  * **Stratégie :** Si la tendance baissière de fond reprend, les objectifs visent le test du swing low majeur à **40876.0 $ (TP1)** et **38022.0 $ (TP2)**.\n  * **Stop Loss (SL) :** Au-dessus de la résistance clé à **51644.0 $**."
+    "status": "error",
+    "summary": "Erreur synthèse IA (HTTP 404 sur gemini-2.0-flash) : This model models/gemini-2.0-flash is no longer available. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started)."
   }
 }
