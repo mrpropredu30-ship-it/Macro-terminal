@@ -1,20 +1,25 @@
 {
-  "updated_at": "2026-12-09T09:43:02.716516+00:00",
+  "updated_at": "2026-12-09T10:21:42.167404+00:00",
   "macro": {
     "DXY": {
-      "price": 104.781,
-      "change_24h": 0.02
+      "price": 104.723,
+      "change_24h": -0.15
     },
     "US10Y": {
       "price": 5.004,
       "change_24h": -1.5
     },
     "VIX": {
-      "price": 23.0,
-      "change_24h": 0.7
+      "price": 23.01,
+      "change_24h": -1.37
     }
   },
   "headlines": [
+    {
+      "title": "Robert Kiyosaki, Once A Big Bitcoin Bull, Says Dollar Is ‘Fake Money’ Again — But Cash Is ‘King’ For Now",
+      "published": "Wed, 09 Dec 2026 09:38:57 +0000",
+      "source": "Macro/Market"
+    },
     {
       "title": "Rio Tinto plans $2.9bn investment to extend Kennecott to 2041",
       "published": "Wed, 09 Dec 2026 08:33:16 +0000",
@@ -31,6 +36,16 @@
       "source": "Macro/Market"
     },
     {
+      "title": "Stock market today: Dow, S&P 500, Nasdaq futures slump ahead of Fed interest rate decision",
+      "published": "Wed, 09 Dec 2026 09:17:41 +0000",
+      "source": "Macro/Market"
+    },
+    {
+      "title": "GameStop Sells $329M in Bitcoin, Exiting the Treasury It Built for $500M",
+      "published": "Wed, 09 Dec 2026 09:49:02 +0000",
+      "source": "Macro/Market"
+    },
+    {
       "title": "Nvidia 10-Q filing deadline; Fed decision ahead - what’s moving markets",
       "published": "Wed, 09 Dec 2026 09:31:55 +0000",
       "source": "Macro/Market"
@@ -38,21 +53,6 @@
     {
       "title": "GameStop Quietly Sold Its Bitcoin Before the Crash, Filing Reveals",
       "published": "Wed, 09 Dec 2026 09:26:56 +0000",
-      "source": "Macro/Market"
-    },
-    {
-      "title": "Stock market today: Dow, S&P 500, Nasdaq futures slump ahead of Fed interest rate decision",
-      "published": "Wed, 09 Dec 2026 09:17:41 +0000",
-      "source": "Macro/Market"
-    },
-    {
-      "title": "Arthur Hayes Is Quietly Buying Zcash, Calls It ‘High Beta Bitcoin’ And Plans To ‘Fire The Bazooka’ After Fed Signal",
-      "published": "Wed, 09 Dec 2026 08:45:56 +0000",
-      "source": "Macro/Market"
-    },
-    {
-      "title": "Metaplanet (TSE:3350) Makes Bitcoin Its Top Reserve Asset, Is The Premium Already Too High?",
-      "published": "Wed, 09 Dec 2026 08:14:43 +0000",
       "source": "Macro/Market"
     },
     {
@@ -143,7 +143,7 @@
   ],
   "tech": {
     "XAUUSD": {
-      "price": 3803.4,
+      "price": 3805.7,
       "trend_h4": "BULLISH",
       "swing_high_h4": 3847.8,
       "swing_low_h4": 3653.9,
@@ -151,11 +151,10 @@
       "ote_705": 3711.1,
       "ote_786": 3695.39,
       "fvg_h1": "FVG Baissier H1 [3784.4 - 3801.0]",
-      "sl_ref": 3645.32,
+      "sl_ref": 3645.45,
       "tp1_ref": 3847.8,
       "tp2_ref": 3900.54,
       "sparkline": [
-        3781.8,
         3775.0,
         3782.7,
         3793.1,
@@ -194,11 +193,12 @@
         3777.4,
         3794.3,
         3800.3,
-        3803.4
+        3806.7,
+        3805.8
       ]
     },
     "NAS100": {
-      "price": 26442.0,
+      "price": 26419.8,
       "trend_h4": "BEARISH",
       "swing_high_h4": 27792.8,
       "swing_low_h4": 26373.5,
@@ -206,11 +206,10 @@
       "ote_705": 27374.1,
       "ote_786": 27489.0,
       "fvg_h1": "FVG Baissier H1 [26500.8 - 26537.2]",
-      "sl_ref": 27842.8,
+      "sl_ref": 27839.7,
       "tp1_ref": 26373.5,
       "tp2_ref": 25987.5,
       "sparkline": [
-        26493.0,
         26385.5,
         26415.0,
         26385.8,
@@ -249,23 +248,23 @@
         26429.0,
         26506.0,
         26507.0,
-        26442.0
+        26430.8,
+        26419.8
       ]
     },
     "BTCUSD": {
-      "price": 48159.0,
+      "price": 48560.0,
       "trend_h4": "BEARISH",
       "swing_high_h4": 52516.0,
       "swing_low_h4": 40876.0,
       "ote_618": 48070.0,
       "ote_705": 49082.0,
       "ote_786": 50025.0,
-      "fvg_h1": "FVG Haussier H1 [47050.0 - 47355.0]",
-      "sl_ref": 52734.0,
+      "fvg_h1": "FVG Haussier H1 [47699.0 - 47962.0]",
+      "sl_ref": 52736.0,
       "tp1_ref": 40876.0,
       "tp2_ref": 37710.0,
       "sparkline": [
-        47446.0,
         47641.0,
         47666.0,
         47667.0,
@@ -304,7 +303,8 @@
         47591.0,
         48226.0,
         48511.0,
-        48159.0
+        48144.0,
+        48560.0
       ]
     }
   },
