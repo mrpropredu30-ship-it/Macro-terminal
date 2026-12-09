@@ -59,12 +59,24 @@
     </div>
 
     <div id="view-tech" class="hidden space-y-4">
-      <div class="card rounded-xl p-3 flex items-center justify-between">
+      <div class="card rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
         <div>
           <div class="text-xs font-bold text-white uppercase tracking-wider">Setups Multi-Timeframe — Liquidité & Order Blocks</div>
-          <div class="text-[11px] text-slate-400">Lecture H4 / M15 et H1 / M5 avec indice de confiance /100 par setup, entrée réf. et statuts</div>
+          <div class="text-[11px] text-slate-400">Lecture H4 / M15 et H1 / M5 avec indice de confiance /100, entrée réf. et suivi des trades</div>
         </div>
+        <button type="button" onclick="resetTradeLogs()" class="text-[11px] px-2.5 py-1 rounded border border-slate-700 bg-[#0b0e16] text-slate-300 hover:text-rose-300 hover:border-rose-500/40 transition">
+          Réinitialiser suivi
+        </button>
       </div>
+
+      <section class="card rounded-xl p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] uppercase tracking-widest text-emerald-400 font-semibold">📊 Taux de réussite par actif</span>
+          <span id="best-asset-badge" class="text-[11px] mono text-slate-400">--</span>
+        </div>
+        <div id="asset-stats-container" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
+      </section>
+
       <div id="mtf-container" class="space-y-4"></div>
     </div>
 
@@ -79,6 +91,161 @@
       GBPUSD: "Livre / Dollar",
       USDJPY: "Dollar / Yen"
     };
+
+    const STORAGE_KEY = "alpha_terminal_trade_logs_v1";
+
+    function loadTradeLogs() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveTradeLogs(logs) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
+      } catch (e) {}
+    }
+
+    function resetTradeLogs() {
+      if (!confirm("Effacer tout l'historique des cases cochées dans ce navigateur ?")) return;
+      saveTradeLogs({});
+      renderAllViews();
+    }
+
+    function getSetupKey(sym, s) {
+      const pair = s.pair || "SETUP";
+      const entry = s.entry_ref ?? "";
+      const sl = s.sl_ref ?? "";
+      const tp1 = s.tp1_ref ?? "";
+      return `${sym}__${pair}__${entry}__${sl}__${tp1}`;
+    }
+
+    function extractSymFromKey(key) {
+      const idx = key.indexOf("__");
+      return idx > 0 ? key.slice(0, idx) : "AUTRE";
+    }
+
+    function toggleTradeField(encodedKey, field) {
+      const key = decodeURIComponent(encodedKey);
+      const logs = loadTradeLogs();
+      const current = logs[key] || { triggered: false, tp1: false, tp2: false, sl: false };
+
+      if (field === "triggered") {
+        current.triggered = !current.triggered;
+      } else if (field === "tp1") {
+        const nextVal = !current.tp1;
+        current.tp1 = nextVal;
+        if (nextVal) {
+          current.sl = false;
+          current.triggered = true;
+        }
+      } else if (field === "tp2") {
+        const nextVal = !current.tp2;
+        current.tp2 = nextVal;
+        if (nextVal) {
+          current.tp1 = true;
+          current.sl = false;
+          current.triggered = true;
+        }
+      } else if (field === "sl") {
+        const nextVal = !current.sl;
+        current.sl = nextVal;
+        if (nextVal) {
+          current.tp1 = false;
+          current.tp2 = false;
+          current.triggered = true;
+        }
+      }
+
+      logs[key] = current;
+      saveTradeLogs(logs);
+      renderAllViews();
+    }
+
+    function computeAssetWinRates(assetList) {
+      const logs = loadTradeLogs();
+      const statsBySym = {};
+
+      assetList.forEach(sym => {
+        statsBySym[sym] = { sym, triggered: 0, wins: 0, losses: 0, tp2Count: 0 };
+      });
+
+      Object.entries(logs).forEach(([key, st]) => {
+        if (!st) return;
+        const sym = extractSymFromKey(key);
+        if (!statsBySym[sym]) {
+          statsBySym[sym] = { sym, triggered: 0, wins: 0, losses: 0, tp2Count: 0 };
+        }
+        const isWin = Boolean(st.tp1 || st.tp2);
+        const isLoss = Boolean(st.sl) && !isWin;
+        const isTriggered = Boolean(st.triggered || isWin || isLoss);
+
+        if (isTriggered) statsBySym[sym].triggered += 1;
+        if (isWin) statsBySym[sym].wins += 1;
+        if (isLoss) statsBySym[sym].losses += 1;
+        if (st.tp2) statsBySym[sym].tp2Count += 1;
+      });
+
+      return Object.values(statsBySym).map(item => {
+        const closed = item.wins + item.losses;
+        const winRate = closed > 0 ? Math.round((item.wins / closed) * 100) : null;
+        return { ...item, closed, winRate };
+      }).sort((a, b) => {
+        if (a.winRate === null && b.winRate === null) return 0;
+        if (a.winRate === null) return 1;
+        if (b.winRate === null) return -1;
+        if (b.winRate !== a.winRate) return b.winRate - a.winRate;
+        return b.closed - a.closed;
+      });
+    }
+
+    function renderAssetStats(assetList) {
+      const container = document.getElementById("asset-stats-container");
+      const bestBadge = document.getElementById("best-asset-badge");
+      if (!container || !bestBadge) return;
+
+      const rows = computeAssetWinRates(assetList);
+      const ranked = rows.filter(r => r.winRate !== null);
+
+      if (ranked.length > 0) {
+        const top = ranked[0];
+        bestBadge.innerHTML = `Meilleur : <strong class="text-emerald-300">${top.sym} (${top.winRate}%)</strong>`;
+      } else {
+        bestBadge.textContent = "Aucun trade clôturé noté";
+      }
+
+      container.innerHTML = rows.map((r, index) => {
+        const hasRate = r.winRate !== null;
+        const rateText = hasRate ? `${r.winRate}%` : "--";
+        const rateCls = !hasRate
+          ? "text-slate-400"
+          : r.winRate >= 50
+            ? "text-emerald-300"
+            : "text-rose-300";
+
+        const isTop = hasRate && index === 0;
+        const cardBorder = isTop ? "border-emerald-500/40" : "border-slate-800";
+
+        return `
+          <div class="bg-[#0b0e16] border ${cardBorder} rounded-lg p-2.5 flex items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="font-bold text-white mono">${r.sym}</span>
+                ${isTop ? '<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">TOP</span>' : ''}
+              </div>
+              <div class="text-[10px] text-slate-400 mono mt-0.5">
+                Déclenchés: ${r.triggered} • TP: ${r.wins} • SL: ${r.losses}
+              </div>
+            </div>
+            <div class="text-base font-bold mono ${rateCls}">${rateText}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    let cachedData = null;
 
     function switchTab(tab) {
       const mainView = document.getElementById('view-main');
@@ -205,7 +372,56 @@
         : { label: "AU-DESSUS LIQUIDITÉ BASSE", cls: "bg-slate-800 text-slate-300 border-slate-700" };
     }
 
-    function renderSingleMtfBlock(s) {
+    function renderTradeTrackerBar(sym, s) {
+      const logs = loadTradeLogs();
+      const key = getSetupKey(sym, s);
+      const encodedKey = encodeURIComponent(key);
+      const state = logs[key] || { triggered: false, tp1: false, tp2: false, sl: false };
+
+      const btnBase = "flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-md text-[11px] font-semibold border transition select-none cursor-pointer";
+
+      const triggeredCls = state.triggered
+        ? "bg-sky-500/20 text-sky-300 border-sky-500/40"
+        : "bg-[#111520] text-slate-400 border-slate-800 hover:border-slate-700";
+
+      const tp1Cls = state.tp1
+        ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40"
+        : "bg-[#111520] text-slate-400 border-slate-800 hover:border-slate-700";
+
+      const tp2Cls = state.tp2
+        ? "bg-emerald-500/25 text-emerald-200 border-emerald-400/50"
+        : "bg-[#111520] text-slate-400 border-slate-800 hover:border-slate-700";
+
+      const slCls = state.sl
+        ? "bg-rose-500/20 text-rose-300 border-rose-500/40"
+        : "bg-[#111520] text-slate-400 border-slate-800 hover:border-slate-700";
+
+      return `
+        <div class="pt-2 border-t border-slate-800/70">
+          <div class="text-[10px] uppercase tracking-wider text-slate-400 mb-1.5">Suivi du trade (${sym})</div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+            <button type="button" onclick="toggleTradeField('${encodedKey}', 'triggered')" class="${btnBase} ${triggeredCls}">
+              <input type="checkbox" ${state.triggered ? 'checked' : ''} class="accent-sky-400 pointer-events-none" />
+              <span>Déclenché</span>
+            </button>
+            <button type="button" onclick="toggleTradeField('${encodedKey}', 'tp1')" class="${btnBase} ${tp1Cls}">
+              <input type="checkbox" ${state.tp1 ? 'checked' : ''} class="accent-emerald-400 pointer-events-none" />
+              <span>TP 1</span>
+            </button>
+            <button type="button" onclick="toggleTradeField('${encodedKey}', 'tp2')" class="${btnBase} ${tp2Cls}">
+              <input type="checkbox" ${state.tp2 ? 'checked' : ''} class="accent-emerald-400 pointer-events-none" />
+              <span>TP 2</span>
+            </button>
+            <button type="button" onclick="toggleTradeField('${encodedKey}', 'sl')" class="${btnBase} ${slCls}">
+              <input type="checkbox" ${state.sl ? 'checked' : ''} class="accent-rose-400 pointer-events-none" />
+              <span>SL</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSingleMtfBlock(sym, s) {
       if (!s || s.error) {
         return `<div class="bg-[#0b0e16] border border-slate-800 rounded-lg p-3 text-xs text-rose-400">${s && s.error ? s.error : 'Setup indisponible'}</div>`;
       }
@@ -266,6 +482,8 @@
               <span class="text-emerald-300 font-semibold">${s.tp2_ref ?? '--'}</span>
             </div>
           </div>
+
+          ${renderTradeTrackerBar(sym, s)}
         </div>
       `;
     }
@@ -284,174 +502,181 @@
       return `<svg width="${w}" height="${h}" class="overflow-visible"><polyline fill="none" stroke="${color}" stroke-width="2" points="${coords}"/></svg>`;
     }
 
+    function renderAllViews() {
+      if (!cachedData) return;
+      const data = cachedData;
+
+      document.getElementById('updated-at').textContent = data.updated_at || '--';
+
+      const ai = data.ai_synthesis || {};
+      document.getElementById('macro-summary').innerHTML = formatAiText(ai.summary);
+
+      const badge = document.getElementById('regime-badge');
+      if (ai.status === 'ok') {
+        badge.textContent = 'IA ACTIVE';
+        badge.className = 'px-2.5 py-0.5 rounded text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+      } else {
+        badge.textContent = ai.status || 'INFO';
+        badge.className = 'px-2.5 py-0.5 rounded text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30';
+      }
+
+      const mContainer = document.getElementById('macro-tickers');
+      mContainer.innerHTML = Object.entries(data.macro || {}).map(([k, v]) => {
+        const chg = Number(v.change_24h || 0);
+        const pos = chg >= 0;
+        return `
+          <div class="bg-[#0b0e16] rounded-lg p-2">
+            <div class="text-[10px] text-slate-400">${k}</div>
+            <div class="text-xs font-bold mono text-white">${v.price ?? '--'}</div>
+            <div class="text-[10px] mono ${pos ? 'text-emerald-400' : 'text-rose-400'}">${pos ? '+' : ''}${chg}%</div>
+          </div>`;
+      }).join('');
+
+      document.getElementById('squawk-list').innerHTML = (data.headlines || []).map(h => `
+        <div class="flex items-start gap-2 bg-[#0b0e16] p-2 rounded-lg border border-slate-800/60">
+          <span class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-slate-800 text-amber-300 shrink-0">${h.source || 'NEWS'}</span>
+          <div class="text-slate-200 leading-snug">
+            <div>${h.title || ''}</div>
+            ${h.published ? `<div class="text-[10px] text-slate-500 mt-0.5">${h.published}</div>` : ''}
+          </div>
+        </div>
+      `).join('') || '<div class="text-slate-500">Aucune actualité récente.</div>';
+
+      const entries = Object.entries(data.tech || {});
+      const assetList = entries.map(([sym]) => sym);
+      renderAssetStats(assetList);
+
+      const aContainer = document.getElementById('assets-container');
+      aContainer.innerHTML = entries.map(([sym, a]) => {
+        if (!a || a.error) {
+          return `
+            <article class="card rounded-xl p-4">
+              <h2 class="text-base font-bold text-white">${sym}</h2>
+              <p class="text-xs text-rose-400 mt-1">${a && a.error ? a.error : 'Données indisponibles'}</p>
+            </article>`;
+        }
+
+        const isBull = a.trend_h4 === 'BULLISH';
+        const isBear = a.trend_h4 === 'BEARISH';
+        const biasColor = isBull
+          ? 'text-emerald-400 bg-emerald-500/15 border-emerald-500/30'
+          : isBear
+            ? 'text-rose-400 bg-rose-500/15 border-rose-500/30'
+            : 'text-amber-300 bg-amber-500/15 border-amber-500/30';
+
+        const direction = isBull ? 'ACHAT (OTE)' : isBear ? 'VENTE (OTE)' : 'NEUTRE';
+        const entryZone = (a.ote_786 !== undefined && a.ote_618 !== undefined)
+          ? `${Math.min(a.ote_786, a.ote_618)} - ${Math.max(a.ote_786, a.ote_618)}`
+          : '--';
+        const oteStatus = getOteStatus(a);
+
+        return `
+          <article class="card rounded-xl p-4 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h2 class="text-base font-bold text-white">${sym}</h2>
+                  <span class="text-xs text-slate-400">${ASSET_NAMES[sym] || ''}</span>
+                  ${renderConfidenceBadge(a.confidence_score)}
+                </div>
+                <div class="text-lg font-bold mono text-slate-100 mt-0.5">${a.price ?? '--'}</div>
+              </div>
+              <div class="text-right flex flex-col items-end gap-1">
+                <span class="px-2.5 py-1 rounded-md text-xs font-bold border ${biasColor}">
+                  ${isBull ? '↑' : isBear ? '↓' : '→'} ${a.trend_h4 || 'RANGE'}
+                </span>
+                ${drawSparkline(a.sparkline, isBull)}
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5">
+              <span class="text-[11px] bg-slate-800/90 text-slate-300 px-2 py-0.5 rounded mono">H4 High: ${a.swing_high_h4 ?? '--'}</span>
+              <span class="text-[11px] bg-slate-800/90 text-slate-300 px-2 py-0.5 rounded mono">H4 Low: ${a.swing_low_h4 ?? '--'}</span>
+              <span class="text-[11px] bg-indigo-950/80 text-indigo-300 border border-indigo-800/50 px-2 py-0.5 rounded">${a.fvg_h1 || 'Aucun FVG'}</span>
+            </div>
+
+            <div class="bg-[#0b0e16] border border-slate-800 rounded-lg p-3 space-y-2">
+              <div class="flex flex-wrap justify-between items-center gap-1">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Plan Technique (OTE / H4-H1)</span>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded border ${oteStatus.cls}">${oteStatus.label}</span>
+                  <span class="text-xs font-bold text-sky-400">${direction}</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs mono">
+                <div class="bg-[#111520] p-2 rounded border border-sky-500/20">
+                  <div class="text-[10px] text-sky-400">ZONE OTE</div>
+                  <div class="text-white font-semibold">${entryZone}</div>
+                </div>
+                <div class="bg-[#111520] p-2 rounded">
+                  <div class="text-[10px] text-rose-400">STOP LOSS</div>
+                  <div class="text-rose-300 font-semibold">${a.sl_ref ?? '--'}</div>
+                </div>
+                <div class="bg-[#111520] p-2 rounded">
+                  <div class="text-[10px] text-emerald-400">TP 1</div>
+                  <div class="text-emerald-300 font-semibold">${a.tp1_ref ?? '--'}</div>
+                </div>
+                <div class="bg-[#111520] p-2 rounded">
+                  <div class="text-[10px] text-emerald-400">TP 2</div>
+                  <div class="text-emerald-300 font-semibold">${a.tp2_ref ?? '--'}</div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap justify-between text-[11px] mono text-slate-400 pt-1 border-t border-slate-800/70">
+                <span>0.618 : <strong class="text-slate-200">${a.ote_618 ?? '--'}</strong></span>
+                <span>0.705 (Sweet) : <strong class="text-amber-300">${a.ote_705 ?? '--'}</strong></span>
+                <span>0.786 : <strong class="text-slate-200">${a.ote_786 ?? '--'}</strong></span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      const mtfContainer = document.getElementById('mtf-container');
+      mtfContainer.innerHTML = entries.map(([sym, a]) => {
+        if (!a || a.error) {
+          return `
+            <article class="card rounded-xl p-4">
+              <h2 class="text-base font-bold text-white">${sym}</h2>
+              <p class="text-xs text-rose-400 mt-1">${a && a.error ? a.error : 'Données indisponibles'}</p>
+            </article>`;
+        }
+
+        const mtf = a.mtf_setups || {};
+        return `
+          <article class="card rounded-xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/70 pb-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h2 class="text-base font-bold text-white">${sym}</h2>
+                  <span class="text-xs text-slate-400">${ASSET_NAMES[sym] || ''}</span>
+                </div>
+                <div class="text-xs text-slate-400 mono mt-0.5">Prix réf. : <strong class="text-white">${a.price ?? '--'}</strong></div>
+              </div>
+            </div>
+            <div class="space-y-3">
+              ${renderSingleMtfBlock(sym, mtf.H4_M15)}
+              ${renderSingleMtfBlock(sym, mtf.H1_M5)}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      document.getElementById('calendar-list').innerHTML = (data.events || []).map(ev => `
+        <div class="flex justify-between items-center py-1 border-b border-slate-800/50 last:border-0">
+          <div><span class="font-bold text-amber-400 mr-1.5">[${ev.country || ''}]</span>${ev.title || ''}</div>
+          <div class="mono text-[11px] text-slate-400">Prév: ${ev.forecast || '-'}</div>
+        </div>
+      `).join('') || '<div class="text-slate-500">Aucune annonce majeure imminente.</div>';
+    }
+
     async function loadTerminal() {
       try {
         const res = await fetch('data.json?t=' + Date.now());
         if (!res.ok) throw new Error('HTTP ' + res.status);
-        const data = await res.json();
-
-        document.getElementById('updated-at').textContent = data.updated_at || '--';
-
-        const ai = data.ai_synthesis || {};
-        document.getElementById('macro-summary').innerHTML = formatAiText(ai.summary);
-
-        const badge = document.getElementById('regime-badge');
-        if (ai.status === 'ok') {
-          badge.textContent = 'IA ACTIVE';
-          badge.className = 'px-2.5 py-0.5 rounded text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
-        } else {
-          badge.textContent = ai.status || 'INFO';
-          badge.className = 'px-2.5 py-0.5 rounded text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30';
-        }
-
-        const mContainer = document.getElementById('macro-tickers');
-        mContainer.innerHTML = Object.entries(data.macro || {}).map(([k, v]) => {
-          const chg = Number(v.change_24h || 0);
-          const pos = chg >= 0;
-          return `
-            <div class="bg-[#0b0e16] rounded-lg p-2">
-              <div class="text-[10px] text-slate-400">${k}</div>
-              <div class="text-xs font-bold mono text-white">${v.price ?? '--'}</div>
-              <div class="text-[10px] mono ${pos ? 'text-emerald-400' : 'text-rose-400'}">${pos ? '+' : ''}${chg}%</div>
-            </div>`;
-        }).join('');
-
-        document.getElementById('squawk-list').innerHTML = (data.headlines || []).map(h => `
-          <div class="flex items-start gap-2 bg-[#0b0e16] p-2 rounded-lg border border-slate-800/60">
-            <span class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-slate-800 text-amber-300 shrink-0">${h.source || 'NEWS'}</span>
-            <div class="text-slate-200 leading-snug">
-              <div>${h.title || ''}</div>
-              ${h.published ? `<div class="text-[10px] text-slate-500 mt-0.5">${h.published}</div>` : ''}
-            </div>
-          </div>
-        `).join('') || '<div class="text-slate-500">Aucune actualité récente.</div>';
-
-        const entries = Object.entries(data.tech || {});
-
-        const aContainer = document.getElementById('assets-container');
-        aContainer.innerHTML = entries.map(([sym, a]) => {
-          if (!a || a.error) {
-            return `
-              <article class="card rounded-xl p-4">
-                <h2 class="text-base font-bold text-white">${sym}</h2>
-                <p class="text-xs text-rose-400 mt-1">${a && a.error ? a.error : 'Données indisponibles'}</p>
-              </article>`;
-          }
-
-          const isBull = a.trend_h4 === 'BULLISH';
-          const isBear = a.trend_h4 === 'BEARISH';
-          const biasColor = isBull
-            ? 'text-emerald-400 bg-emerald-500/15 border-emerald-500/30'
-            : isBear
-              ? 'text-rose-400 bg-rose-500/15 border-rose-500/30'
-              : 'text-amber-300 bg-amber-500/15 border-amber-500/30';
-
-          const direction = isBull ? 'ACHAT (OTE)' : isBear ? 'VENTE (OTE)' : 'NEUTRE';
-          const entryZone = (a.ote_786 !== undefined && a.ote_618 !== undefined)
-            ? `${Math.min(a.ote_786, a.ote_618)} - ${Math.max(a.ote_786, a.ote_618)}`
-            : '--';
-          const oteStatus = getOteStatus(a);
-
-          return `
-            <article class="card rounded-xl p-4 space-y-3">
-              <div class="flex items-start justify-between gap-2">
-                <div>
-                  <div class="flex flex-wrap items-center gap-2">
-                    <h2 class="text-base font-bold text-white">${sym}</h2>
-                    <span class="text-xs text-slate-400">${ASSET_NAMES[sym] || ''}</span>
-                    ${renderConfidenceBadge(a.confidence_score)}
-                  </div>
-                  <div class="text-lg font-bold mono text-slate-100 mt-0.5">${a.price ?? '--'}</div>
-                </div>
-                <div class="text-right flex flex-col items-end gap-1">
-                  <span class="px-2.5 py-1 rounded-md text-xs font-bold border ${biasColor}">
-                    ${isBull ? '↑' : isBear ? '↓' : '→'} ${a.trend_h4 || 'RANGE'}
-                  </span>
-                  ${drawSparkline(a.sparkline, isBull)}
-                </div>
-              </div>
-
-              <div class="flex flex-wrap gap-1.5">
-                <span class="text-[11px] bg-slate-800/90 text-slate-300 px-2 py-0.5 rounded mono">H4 High: ${a.swing_high_h4 ?? '--'}</span>
-                <span class="text-[11px] bg-slate-800/90 text-slate-300 px-2 py-0.5 rounded mono">H4 Low: ${a.swing_low_h4 ?? '--'}</span>
-                <span class="text-[11px] bg-indigo-950/80 text-indigo-300 border border-indigo-800/50 px-2 py-0.5 rounded">${a.fvg_h1 || 'Aucun FVG'}</span>
-              </div>
-
-              <div class="bg-[#0b0e16] border border-slate-800 rounded-lg p-3 space-y-2">
-                <div class="flex flex-wrap justify-between items-center gap-1">
-                  <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Plan Technique (OTE / H4-H1)</span>
-                  <div class="flex items-center gap-1.5">
-                    <span class="text-[10px] font-bold px-2 py-0.5 rounded border ${oteStatus.cls}">${oteStatus.label}</span>
-                    <span class="text-xs font-bold text-sky-400">${direction}</span>
-                  </div>
-                </div>
-
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs mono">
-                  <div class="bg-[#111520] p-2 rounded border border-sky-500/20">
-                    <div class="text-[10px] text-sky-400">ZONE OTE</div>
-                    <div class="text-white font-semibold">${entryZone}</div>
-                  </div>
-                  <div class="bg-[#111520] p-2 rounded">
-                    <div class="text-[10px] text-rose-400">STOP LOSS</div>
-                    <div class="text-rose-300 font-semibold">${a.sl_ref ?? '--'}</div>
-                  </div>
-                  <div class="bg-[#111520] p-2 rounded">
-                    <div class="text-[10px] text-emerald-400">TP 1</div>
-                    <div class="text-emerald-300 font-semibold">${a.tp1_ref ?? '--'}</div>
-                  </div>
-                  <div class="bg-[#111520] p-2 rounded">
-                    <div class="text-[10px] text-emerald-400">TP 2</div>
-                    <div class="text-emerald-300 font-semibold">${a.tp2_ref ?? '--'}</div>
-                  </div>
-                </div>
-
-                <div class="flex flex-wrap justify-between text-[11px] mono text-slate-400 pt-1 border-t border-slate-800/70">
-                  <span>0.618 : <strong class="text-slate-200">${a.ote_618 ?? '--'}</strong></span>
-                  <span>0.705 (Sweet) : <strong class="text-amber-300">${a.ote_705 ?? '--'}</strong></span>
-                  <span>0.786 : <strong class="text-slate-200">${a.ote_786 ?? '--'}</strong></span>
-                </div>
-              </div>
-            </article>
-          `;
-        }).join('');
-
-        const mtfContainer = document.getElementById('mtf-container');
-        mtfContainer.innerHTML = entries.map(([sym, a]) => {
-          if (!a || a.error) {
-            return `
-              <article class="card rounded-xl p-4">
-                <h2 class="text-base font-bold text-white">${sym}</h2>
-                <p class="text-xs text-rose-400 mt-1">${a && a.error ? a.error : 'Données indisponibles'}</p>
-              </article>`;
-          }
-
-          const mtf = a.mtf_setups || {};
-          return `
-            <article class="card rounded-xl p-4 space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/70 pb-2">
-                <div>
-                  <div class="flex flex-wrap items-center gap-2">
-                    <h2 class="text-base font-bold text-white">${sym}</h2>
-                    <span class="text-xs text-slate-400">${ASSET_NAMES[sym] || ''}</span>
-                  </div>
-                  <div class="text-xs text-slate-400 mono mt-0.5">Prix réf. : <strong class="text-white">${a.price ?? '--'}</strong></div>
-                </div>
-              </div>
-              <div class="space-y-3">
-                ${renderSingleMtfBlock(mtf.H4_M15)}
-                ${renderSingleMtfBlock(mtf.H1_M5)}
-              </div>
-            </article>
-          `;
-        }).join('');
-
-        document.getElementById('calendar-list').innerHTML = (data.events || []).map(ev => `
-          <div class="flex justify-between items-center py-1 border-b border-slate-800/50 last:border-0">
-            <div><span class="font-bold text-amber-400 mr-1.5">[${ev.country || ''}]</span>${ev.title || ''}</div>
-            <div class="mono text-[11px] text-slate-400">Prév: ${ev.forecast || '-'}</div>
-          </div>
-        `).join('') || '<div class="text-slate-500">Aucune annonce majeure imminente.</div>';
-
+        cachedData = await res.json();
+        renderAllViews();
       } catch (e) {
         document.getElementById('updated-at').textContent = 'En attente de la 1ère exécution...';
       }
