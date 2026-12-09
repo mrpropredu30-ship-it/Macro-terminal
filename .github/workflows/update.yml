@@ -3,7 +3,7 @@ name: Update Macro-Tech Terminal
 on:
   schedule:
     - cron: '*/30 * * * *'
-  workflow_dispatch:
+    workflow_dispatch:
 
 permissions:
   contents: write
@@ -35,4 +35,5 @@ jobs:
           git config --local user.email "action@github.com"
           git config --local user.name "Terminal Bot"
           git add data.json
+          sed -n '1,15p' data.json
           git diff --quiet && git diff --staged --quiet || (git commit -m "Update market data" && git push)
