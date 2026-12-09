@@ -13,38 +13,62 @@
 </head>
 <body class="min-h-screen pb-10">
 
-  <header class="sticky top-0 z-20 bg-[#090b10]/95 backdrop-blur border-b border-slate-800 px-4 py-3 flex items-center justify-between">
-    <div class="flex items-center gap-2">
-      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-      <span class="font-bold tracking-wider text-sm text-white">ALPHA TERMINAL</span>
+  <header class="sticky top-0 z-20 bg-[#090b10]/95 backdrop-blur border-b border-slate-800 px-4 py-3 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="font-bold tracking-wider text-sm text-white">ALPHA TERMINAL</span>
+      </div>
+      <nav class="flex items-center bg-[#111520] border border-slate-800 rounded-lg p-0.5 text-xs">
+        <button id="tab-btn-main" onclick="switchTab('main')" class="px-2.5 py-1 rounded-md font-semibold bg-sky-500/20 text-sky-300 border border-sky-500/30 transition">
+          Macro & OTE
+        </button>
+        <button id="tab-btn-tech" onclick="switchTab('tech')" class="px-2.5 py-1 rounded-md font-semibold text-slate-400 hover:text-white transition">
+          Technique
+        </button>
+      </nav>
     </div>
-    <span id="updated-at" class="text-xs text-slate-400 mono">Chargement...</span>
+    <span id="updated-at" class="text-xs text-slate-400 mono truncate">Chargement...</span>
   </header>
 
   <main class="max-w-3xl mx-auto px-4 pt-4 space-y-4">
 
-    <section class="card rounded-xl p-4">
-      <div class="flex items-center justify-between mb-2">
-        <span class="text-[11px] uppercase tracking-widest text-slate-400">Régime Macro Global</span>
-        <span id="regime-badge" class="px-2.5 py-0.5 rounded text-xs font-bold bg-slate-800 text-slate-200">LIVE</span>
+    <!-- VUE PRINCIPALE (INCHANGÉE) -->
+    <div id="view-main" class="space-y-4">
+      <section class="card rounded-xl p-4">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[11px] uppercase tracking-widest text-slate-400">Régime Macro Global</span>
+          <span id="regime-badge" class="px-2.5 py-0.5 rounded text-xs font-bold bg-slate-800 text-slate-200">LIVE</span>
+        </div>
+        <div id="macro-summary" class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-3 space-y-2">--</div>
+        <div id="macro-tickers" class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-800/80 text-center"></div>
+      </section>
+
+      <section class="card rounded-xl p-4">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[11px] uppercase tracking-widest text-amber-400 font-semibold">⚡ Squawk & Catalyseurs</span>
+        </div>
+        <div id="squawk-list" class="space-y-2 text-xs"></div>
+      </section>
+
+      <section id="assets-container" class="space-y-4"></section>
+
+      <section class="card rounded-xl p-4">
+        <span class="text-[11px] uppercase tracking-widest text-slate-400 block mb-2">📅 Calendrier Fort Impact (USD/EUR)</span>
+        <div id="calendar-list" class="space-y-1.5 text-xs text-slate-300"></div>
+      </section>
+    </div>
+
+    <!-- ONGLET TECHNIQUE (H4/M15 & H1/M5 - LIQUIDITÉ & ORDER BLOCKS) -->
+    <div id="view-tech" class="hidden space-y-4">
+      <div class="card rounded-xl p-3 flex items-center justify-between">
+        <div>
+          <div class="text-xs font-bold text-white uppercase tracking-wider">Setups Multi-Timeframe — Liquidité & Order Blocks</div>
+          <div class="text-[11px] text-slate-400">Lecture H4 / M15 et H1 / M5 avec indicateurs de statut OB & liquidité</div>
+        </div>
       </div>
-      <div id="macro-summary" class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-3 space-y-2">--</div>
-      <div id="macro-tickers" class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-800/80 text-center"></div>
-    </section>
-
-    <section class="card rounded-xl p-4">
-      <div class="flex items-center justify-between mb-2">
-        <span class="text-[11px] uppercase tracking-widest text-amber-400 font-semibold">⚡ Squawk & Catalyseurs</span>
-      </div>
-      <div id="squawk-list" class="space-y-2 text-xs"></div>
-    </section>
-
-    <section id="assets-container" class="space-y-4"></section>
-
-    <section class="card rounded-xl p-4">
-      <span class="text-[11px] uppercase tracking-widest text-slate-400 block mb-2">📅 Calendrier Fort Impact (USD/EUR)</span>
-      <div id="calendar-list" class="space-y-1.5 text-xs text-slate-300"></div>
-    </section>
+      <div id="mtf-container" class="space-y-4"></div>
+    </div>
 
   </main>
 
@@ -54,6 +78,26 @@
       NAS100: "Nasdaq 100",
       BTCUSD: "Bitcoin (BTCUSD)"
     };
+
+    function switchTab(tab) {
+      const mainView = document.getElementById('view-main');
+      const techView = document.getElementById('view-tech');
+      const btnMain = document.getElementById('tab-btn-main');
+      const btnTech = document.getElementById('tab-btn-tech');
+
+      if (tab === 'tech') {
+        mainView.classList.add('hidden');
+        techView.classList.remove('hidden');
+        btnTech.className = 'px-2.5 py-1 rounded-md font-semibold bg-sky-500/20 text-sky-300 border border-sky-500/30 transition';
+        btnMain.className = 'px-2.5 py-1 rounded-md font-semibold text-slate-400 hover:text-white transition';
+      } else {
+        techView.classList.add('hidden');
+        mainView.classList.remove('hidden');
+        btnMain.className = 'px-2.5 py-1 rounded-md font-semibold bg-sky-500/20 text-sky-300 border border-sky-500/30 transition';
+        btnTech.className = 'px-2.5 py-1 rounded-md font-semibold text-slate-400 hover:text-white transition';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
     function escapeHtml(str) {
       return String(str)
@@ -116,6 +160,97 @@
       return { label: "HORS ZONE OTE", cls: "bg-amber-500/15 text-amber-300 border-amber-500/30" };
     }
 
+    function getMtfStatusBadge(s) {
+      const price = Number(s.price);
+      const ob = s.ob || {};
+      const low = Math.min(Number(ob.low), Number(ob.high));
+      const high = Math.max(Number(ob.low), Number(ob.high));
+      const span = Math.max(high - low, Math.abs(price) * 0.001, 1e-6);
+      const buffer = span * 0.6;
+
+      if (Number.isFinite(price) && Number.isFinite(low) && Number.isFinite(high)) {
+        if (price >= low && price <= high) {
+          return { label: "DANS L'ORDER BLOCK", cls: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40" };
+        }
+        if (price >= low - buffer && price <= high + buffer) {
+          return { label: "PROCHE ORDER BLOCK", cls: "bg-amber-500/20 text-amber-300 border-amber-500/40" };
+        }
+      }
+
+      const nextAbove = Array.isArray(s.liq_above) && s.liq_above.length ? Number(s.liq_above[0]) : null;
+      const nextBelow = Array.isArray(s.liq_below) && s.liq_below.length ? Number(s.liq_below[0]) : null;
+
+      if (s.bias === "BULLISH" && nextAbove !== null && Math.abs(nextAbove - price) <= Math.abs(price) * 0.0025) {
+        return { label: "PROCHE LIQUIDITÉ HAUTE", cls: "bg-sky-500/20 text-sky-300 border-sky-500/40" };
+      }
+      if (s.bias === "BEARISH" && nextBelow !== null && Math.abs(price - nextBelow) <= Math.abs(price) * 0.0025) {
+        return { label: "PROCHE LIQUIDITÉ BASSE", cls: "bg-sky-500/20 text-sky-300 border-sky-500/40" };
+      }
+
+      return s.bias === "BULLISH"
+        ? { label: "SOUS LIQUIDITÉ HAUTE", cls: "bg-slate-800 text-slate-300 border-slate-700" }
+        : { label: "AU-DESSUS LIQUIDITÉ BASSE", cls: "bg-slate-800 text-slate-300 border-slate-700" };
+    }
+
+    function renderSingleMtfBlock(s) {
+      if (!s || s.error) {
+        return `<div class="bg-[#0b0e16] border border-slate-800 rounded-lg p-3 text-xs text-rose-400">${s && s.error ? s.error : 'Setup indisponible'}</div>`;
+      }
+
+      const isBull = s.bias === "BULLISH";
+      const biasBadge = isBull
+        ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">↑ BULLISH</span>'
+        : '<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30">↓ BEARISH</span>';
+
+      const status = getMtfStatusBadge(s);
+      const ob = s.ob || {};
+      const obRange = (ob.low !== undefined && ob.high !== undefined) ? `${ob.low} - ${ob.high}` : '--';
+      const liqAboveText = (s.liq_above && s.liq_above.length) ? s.liq_above.join(' / ') : '--';
+      const liqBelowText = (s.liq_below && s.liq_below.length) ? s.liq_below.join(' / ') : '--';
+
+      return `
+        <div class="bg-[#0b0e16] border border-slate-800 rounded-lg p-3 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-sky-300 mono">${s.pair}</span>
+              ${biasBadge}
+            </div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded border ${status.cls}">${status.label}</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs mono">
+            <div class="bg-[#111520] p-2 rounded border border-indigo-500/20">
+              <div class="text-[10px] text-indigo-300">${ob.type || 'ORDER BLOCK'}</div>
+              <div class="text-white font-semibold">${obRange}</div>
+            </div>
+            <div class="bg-[#111520] p-2 rounded border border-emerald-500/15">
+              <div class="text-[10px] text-emerald-400">LIQUIDITÉ HAUTE</div>
+              <div class="text-emerald-200 font-semibold">${liqAboveText}</div>
+            </div>
+            <div class="bg-[#111520] p-2 rounded border border-rose-500/15">
+              <div class="text-[10px] text-rose-400">LIQUIDITÉ BASSE</div>
+              <div class="text-rose-200 font-semibold">${liqBelowText}</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 text-xs mono pt-1 border-t border-slate-800/70">
+            <div class="bg-[#111520] px-2 py-1.5 rounded">
+              <span class="text-[10px] text-rose-400 block">SL RÉF.</span>
+              <span class="text-rose-300 font-semibold">${s.sl_ref ?? '--'}</span>
+            </div>
+            <div class="bg-[#111520] px-2 py-1.5 rounded">
+              <span class="text-[10px] text-emerald-400 block">TP 1 (LIQ)</span>
+              <span class="text-emerald-300 font-semibold">${s.tp1_ref ?? '--'}</span>
+            </div>
+            <div class="bg-[#111520] px-2 py-1.5 rounded">
+              <span class="text-[10px] text-emerald-400 block">TP 2 (LIQ)</span>
+              <span class="text-emerald-300 font-semibold">${s.tp2_ref ?? '--'}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     function drawSparkline(points, isBull) {
       if (!points || points.length < 2) return '';
       const min = Math.min(...points), max = Math.max(...points);
@@ -172,8 +307,10 @@
           </div>
         `).join('') || '<div class="text-slate-500">Aucune actualité récente.</div>';
 
+        const entries = Object.entries(data.tech || {});
+
         const aContainer = document.getElementById('assets-container');
-        aContainer.innerHTML = Object.entries(data.tech || {}).map(([sym, a]) => {
+        aContainer.innerHTML = entries.map(([sym, a]) => {
           if (!a || a.error) {
             return `
               <article class="card rounded-xl p-4">
@@ -253,6 +390,36 @@
                   <span>0.705 (Sweet) : <strong class="text-amber-300">${a.ote_705 ?? '--'}</strong></span>
                   <span>0.786 : <strong class="text-slate-200">${a.ote_786 ?? '--'}</strong></span>
                 </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        const mtfContainer = document.getElementById('mtf-container');
+        mtfContainer.innerHTML = entries.map(([sym, a]) => {
+          if (!a || a.error) {
+            return `
+              <article class="card rounded-xl p-4">
+                <h2 class="text-base font-bold text-white">${sym}</h2>
+                <p class="text-xs text-rose-400 mt-1">${a && a.error ? a.error : 'Données indisponibles'}</p>
+              </article>`;
+          }
+
+          const mtf = a.mtf_setups || {};
+          return `
+            <article class="card rounded-xl p-4 space-y-3">
+              <div class="flex items-center justify-between border-b border-slate-800/70 pb-2">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h2 class="text-base font-bold text-white">${sym}</h2>
+                    <span class="text-xs text-slate-400">${ASSET_NAMES[sym] || ''}</span>
+                  </div>
+                  <div class="text-xs text-slate-400 mono mt-0.5">Prix réf. : <strong class="text-white">${a.price ?? '--'}</strong></div>
+                </div>
+              </div>
+              <div class="space-y-3">
+                ${renderSingleMtfBlock(mtf.H4_M15)}
+                ${renderSingleMtfBlock(mtf.H1_M5)}
               </div>
             </article>
           `;
