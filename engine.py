@@ -16,6 +16,9 @@ ASSETS = {
     "XAUUSD": {"ticker": "GC=F", "name": "Or (XAUUSD)", "decimals": 2},
     "NAS100": {"ticker": "NQ=F", "name": "Nasdaq 100", "decimals": 1},
     "BTCUSD": {"ticker": "BTC-USD", "name": "Bitcoin (BTCUSD)", "decimals": 0},
+    "EURUSD": {"ticker": "EURUSD=X", "name": "Euro / Dollar", "decimals": 5},
+    "GBPUSD": {"ticker": "GBPUSD=X", "name": "Livre / Dollar", "decimals": 5},
+    "USDJPY": {"ticker": "USDJPY=X", "name": "Dollar / Yen", "decimals": 3},
 }
 
 MACRO_TICKERS = {
@@ -234,7 +237,68 @@ def compute_mtf_setup(df_htf, df_ltf, htf_label, ltf_label, decimals):
     }
 
 
-def analyze_technicals(ticker, decimals):
+def compute_confidence_score(sym, trend_h4, trend_h1, price, ote_low, ote_high, sl_ref, tp1_ref, setup_h4_m15, macro):
+    """Calcule un indice de confiance objectif entre 0 et 100."""
+    score = 0
+
+    # 1. Alignement multi-timeframe H4 + H1 (30 pts)
+    if trend_h1 == trend_h4:
+        score += 30
+    else:
+        score += 10
+
+    # 2. Proximité de la zone clé OTE ou Order Block H4/M15 (30 pts)
+    in_ote = ote_low <= price <= ote_high
+    ob = (setup_h4_m15 or {}).get("ob") or {}
+    ob_low = ob.get("low")
+    ob_high = ob.get("high")
+    in_ob = (ob_low is not None and ob_high is not None and ob_low <= price <= ob_high)
+
+    span = max(ote_high - ote_low, abs(price) * 0.002, 1e-6)
+    near_ote = (ote_low - span * 0.75) <= price <= (ote_high + span * 0.75)
+
+    if in_ote or in_ob:
+        score += 30
+    elif near_ote:
+        score += 18
+    else:
+        score += 8
+
+    # 3. Ratio risque / rendement sur TP1 (20 pts)
+    risk = abs(price - sl_ref)
+    reward = abs(tp1_ref - price)
+    if risk > 0 and reward > 0:
+        rr = reward / risk
+        if rr >= 2.0:
+            score += 20
+        elif rr >= 1.2:
+            score += 14
+        elif rr >= 0.7:
+            score += 8
+        else:
+            score += 4
+
+    # 4. Cohérence macro avec le DXY (20 pts)
+    dxy_chg = float((macro or {}).get("DXY", {}).get("change_24h", 0) or 0)
+    if abs(dxy_chg) < 0.05:
+        score += 10
+    elif sym in ("XAUUSD", "EURUSD", "GBPUSD"):
+        if (trend_h4 == "BULLISH" and dxy_chg < 0) or (trend_h4 == "BEARISH" and dxy_chg > 0):
+            score += 20
+        else:
+            score += 5
+    elif sym == "USDJPY":
+        if (trend_h4 == "BULLISH" and dxy_chg > 0) or (trend_h4 == "BEARISH" and dxy_chg < 0):
+            score += 20
+        else:
+            score += 5
+    else:
+        score += 12
+
+    return max(0, min(100, int(round(score))))
+
+
+def analyze_technicals(sym, ticker, decimals, macro):
     df_h4 = yf.download(ticker, period="30d", interval="4h", progress=False)
     df_h1 = yf.download(ticker, period="10d", interval="1h", progress=False)
     df_m15 = yf.download(ticker, period="5d", interval="15m", progress=False)
@@ -251,6 +315,13 @@ def analyze_technicals(ticker, decimals):
     swing_low = float(recent_h4["Low"].min())
     idx_high = recent_h4["High"].idxmax()
     idx_low = recent_h4["Low"].idxmin()
+
+    recent_h1 = df_h1.tail(25)
+    h1_high = float(recent_h1["High"].max())
+    h1_low = float(recent_h1["Low"].min())
+    h1_idx_high = recent_h1["High"].idxmax()
+    h1_idx_low = recent_h1["Low"].idxmin()
+    trend_h1 = "BULLISH" if h1_idx_low < h1_idx_high else "BEARISH"
 
     tr = pd.concat([
         df_h1["High"] - df_h1["Low"],
@@ -295,9 +366,24 @@ def analyze_technicals(ticker, decimals):
     setup_h4_m15 = compute_mtf_setup(df_h4, df_m15, "H4", "M15", decimals)
     setup_h1_m5 = compute_mtf_setup(df_h1, df_m5, "H1", "M5", decimals)
 
+    confidence_score = compute_confidence_score(
+        sym=sym,
+        trend_h4=trend_h4,
+        trend_h1=trend_h1,
+        price=current_price,
+        ote_low=min(ote_618, ote_786),
+        ote_high=max(ote_618, ote_786),
+        sl_ref=sl_ref,
+        tp1_ref=tp1_ref,
+        setup_h4_m15=setup_h4_m15,
+        macro=macro,
+    )
+
     return {
         "price": round(current_price, decimals),
         "trend_h4": trend_h4,
+        "trend_h1": trend_h1,
+        "confidence_score": confidence_score,
         "swing_high_h4": round(swing_high, decimals),
         "swing_low_h4": round(swing_low, decimals),
         "ote_618": round(ote_618, decimals),
@@ -324,7 +410,7 @@ def generate_ai_synthesis(macro, headlines, events, tech):
         }
 
     prompt = (
-        "Analyse macro et technique concise en français pour XAUUSD, NAS100 et BTCUSD : "
+        "Analyse macro et technique concise en français pour XAUUSD, NAS100, BTCUSD, EURUSD, GBPUSD et USDJPY : "
         + json.dumps(
             {"macro": macro, "headlines": headlines, "events": events, "tech": tech},
             ensure_ascii=False,
@@ -391,7 +477,7 @@ def main():
 
     for sym, cfg in ASSETS.items():
         try:
-            tech[sym] = analyze_technicals(cfg["ticker"], cfg["decimals"])
+            tech[sym] = analyze_technicals(sym, cfg["ticker"], cfg["decimals"], macro)
         except Exception as e:
             tech[sym] = {"error": str(e)}
 
