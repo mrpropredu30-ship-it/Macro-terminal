@@ -1,20 +1,35 @@
 {
-  "updated_at": "2026-12-09T10:47:58.981802+00:00",
+  "updated_at": "2026-12-09T11:11:31.446024+00:00",
   "macro": {
     "DXY": {
-      "price": 104.757,
-      "change_24h": -0.12
+      "price": 104.76,
+      "change_24h": -0.09
     },
     "US10Y": {
       "price": 5.004,
       "change_24h": -1.5
     },
     "VIX": {
-      "price": 22.89,
-      "change_24h": -1.89
+      "price": 22.82,
+      "change_24h": -2.19
     }
   },
   "headlines": [
+    {
+      "title": "Newcore Gold Drilling Intersects 1.25 g/t Gold over 33.0 Metres, Including 3.06 g/t Gold over 10.0 Metres, at the Enchi Gold Project, Ghana",
+      "published": "Wed, 09 Dec 2026 11:02:00 +0000",
+      "source": "Macro/Market"
+    },
+    {
+      "title": "Auriginal Drills 48.0 m of 2.32 g/t Gold and 134.0 m of 0.50 g/t Gold Outside the 1.39-Million-Ounce Roger Gold Resource",
+      "published": "Wed, 09 Dec 2026 11:00:00 +0000",
+      "source": "Macro/Market"
+    },
+    {
+      "title": "Banyan Intersects 1.02 g/t Gold Over 48.2 m; Extends High-Grade at Powerline, AurMac",
+      "published": "Wed, 09 Dec 2026 11:00:00 +0000",
+      "source": "Macro/Market"
+    },
     {
       "title": "Lundin Gold approves $300m Fruta del Norte expansion in Ecuador",
       "published": "Wed, 09 Dec 2026 10:29:56 +0000",
@@ -38,21 +53,6 @@
     {
       "title": "Robert Kiyosaki, Once A Big Bitcoin Bull, Says Dollar Is ‘Fake Money’ Again — But Cash Is ‘King’ For Now",
       "published": "Wed, 09 Dec 2026 09:38:57 +0000",
-      "source": "Macro/Market"
-    },
-    {
-      "title": "Rio Tinto plans $2.9bn investment to extend Kennecott to 2041",
-      "published": "Wed, 09 Dec 2026 08:33:16 +0000",
-      "source": "Macro/Market"
-    },
-    {
-      "title": "US Stock Futures Decline Ahead of Nvidia Filing Deadline, Broadcom Earnings and Federal Reserve Decision: Dow Jones, S&P, Nasdaq, Wall Street",
-      "published": "Wed, 09 Dec 2026 10:17:54 +0000",
-      "source": "Macro/Market"
-    },
-    {
-      "title": "GameStop Sold Off Its Bitcoin Last Quarter, 10-Q Shows",
-      "published": "Wed, 09 Dec 2026 10:15:33 +0000",
       "source": "Macro/Market"
     },
     {
@@ -143,19 +143,18 @@
   ],
   "tech": {
     "XAUUSD": {
-      "price": 3801.9,
+      "price": 3806.6,
       "trend_h4": "BULLISH",
       "swing_high_h4": 3847.8,
       "swing_low_h4": 3653.9,
       "ote_618": 3727.97,
       "ote_705": 3711.1,
       "ote_786": 3695.39,
-      "fvg_h1": "FVG Baissier H1 [3784.4 - 3801.0]",
-      "sl_ref": 3645.17,
+      "fvg_h1": "FVG Haussier H1 [3798.3 - 3798.8]",
+      "sl_ref": 3645.39,
       "tp1_ref": 3847.8,
       "tp2_ref": 3900.54,
       "sparkline": [
-        3775.0,
         3782.7,
         3793.1,
         3805.8,
@@ -194,11 +193,12 @@
         3794.3,
         3800.3,
         3806.7,
-        3801.9
+        3805.5,
+        3806.6
       ]
     },
     "NAS100": {
-      "price": 26425.0,
+      "price": 26491.8,
       "trend_h4": "BEARISH",
       "swing_high_h4": 27792.8,
       "swing_low_h4": 26373.5,
@@ -206,11 +206,10 @@
       "ote_705": 27374.1,
       "ote_786": 27489.0,
       "fvg_h1": "FVG Baissier H1 [26500.8 - 26537.2]",
-      "sl_ref": 27840.2,
+      "sl_ref": 27840.3,
       "tp1_ref": 26373.5,
       "tp2_ref": 25987.5,
       "sparkline": [
-        26385.5,
         26415.0,
         26385.8,
         26490.8,
@@ -249,11 +248,12 @@
         26506.0,
         26507.0,
         26430.8,
-        26425.0
+        26486.0,
+        26491.8
       ]
     },
     "BTCUSD": {
-      "price": 48619.0,
+      "price": 48511.0,
       "trend_h4": "BEARISH",
       "swing_high_h4": 52516.0,
       "swing_low_h4": 40876.0,
@@ -261,11 +261,10 @@
       "ote_705": 49082.0,
       "ote_786": 50025.0,
       "fvg_h1": "FVG Haussier H1 [47699.0 - 47962.0]",
-      "sl_ref": 52757.0,
+      "sl_ref": 52756.0,
       "tp1_ref": 40876.0,
       "tp2_ref": 37710.0,
       "sparkline": [
-        47641.0,
         47666.0,
         47667.0,
         47673.0,
@@ -304,13 +303,14 @@
         48226.0,
         48511.0,
         48144.0,
-        48619.0
+        48542.0,
+        48511.0
       ]
     }
   },
   "ai_synthesis": {
     "status": "ok",
     "model": "gemini-3.5-flash-lite",
-    "summary": "Voici une analyse macro et technique concise pour le **XAUUSD**, **NAS100** et **BTCUSD**, basée sur les données actuelles (décision de la Fed imminente, taux directeurs à 4.25%, et tensions sur les actifs risqués).\n\n---\n\n### 1. XAUUSD (Or)\n* **Macro :** L'or bénéficie d'un contexte d'attentisme global à l'approche de la décision de la Fed et des projections de taux pour 2027. Malgré un DXY stable et un US10Y élevé à 5.0%, la demande pour les valeurs refuges reste soutenue par les incertitudes économiques et géopolitiques.\n* **Technique (H4) :** Tendance **HAUSSIÈRE**. \n  * *Prix actuel :* 3801.9 $\n  * *Zones clés :* Le prix teste actuellement un Fair Value Gap (FVG) baissier en H1 [3784.4 - 3801.0]. Une cassure nette ouvrirait la voie vers le swing high à 3847.8 $ (TP1) puis 3900.54 $ (TP2). Un repli vers la zone OTE (autour de 3727.9 $ - 3711.1 $) offrirait un meilleur ratio risque/rendement à l'achat.\n  * *Stop Loss de référence :* 3645.17 $\n\n---\n\n### 2. NAS100 (Nasdaq 100)\n* **Macro :** Le sentiment sur les actifs risqués se dégrade (pression sur les futures, menaces tarifaires et échéances réglementaires/résultats technologiques). Les rendements obligataires élevés (US10Y à 5.0%) pèsent lourdement sur les valeurs de croissance.\n* **Technique (H4) :** Tendance **BAISSIÈRE**.\n  * *Prix actuel :* 26425.0\n  * *Zones clés :* L'indice évolue près de son bas de range (swing low H4 : 26373.5). Un FVG baissier en H1 [26500.8 - 26537.2] fait office de résistance immédiate. En cas de cassure du support actuel, le mouvement baissier pourrait s'accélérer vers 25987.5 (TP2).\n  * *Stop Loss de référence :* 27840.2\n\n---\n\n### 3. BTCUSD (Bitcoin)\n* **Macro :** Le marché crypto subit une aversion au risque macroéconomique (pression réglementaire, prises de bénéfices institutionnelles et tensions géopolitico-tarifaires). Le Bitcoin consolide sous de fortes pressions vendeuses.\n* **Technique (H4) :** Tendance **BAISSIÈRE**.\n  * *Prix actuel :* 48619.0 $\n  * *Zones clés :* Le BTC teste la zone de retracement OTE 70.5% (49082.0 $) après un rebond technique depuis un FVG haussier H1 [47699.0 - 47962.0]. Si la tendance de fond baissière reprend le dessus, un retour vers le swing low de 40876.0 $ (TP1) est probable.\n  * *Stop Loss de référence :* 52757.0 $\n\n---\n*Synthèse : Prudence maximale à court terme, la volatilité intraday devant s'intensifier drastiquement lors de la publication du taux des Fed Funds et de la conférence de presse du FOMC.*"
+    "summary": "Voici une analyse macroéconomique et technique concise pour le **XAUUSD**, le **NAS100** et le **BTCUSD**.\n\n---\n\n### 🌍 **Contexte Macroéconomique Global**\n* **Taux & Banques Centrales :** Le marché digère la décision de la Fed (taux relevé à 4,25 %) et retient son souffle pour les publications de l'inflation (CPI) à venir. Les perspectives de taux pour 2027 dictent la direction des marchés.\n* **Indicateurs :** Un Dollar Index (DXY) stable autour de 104,76, des rendements obligataires US à 10 ans (US10Y) élevés à 5,00 % et un VIX en légère baisse (22,82) traduisent une aversion au risque modérée mais persistante, accentuée par les craintes géopolitiques et tarifaires.\n\n---\n\n### 🟡 **XAUUSD (Or)**\n* **Macro :** L'or bénéficie d'un soutien fondamental solide (projets miniers, incertitudes macroéconomiques et attentes autour des taux directeurs de la Fed).\n* **Technique (H4/H1) :**\n  * **Tendance :** Haussière (*BULLISH*).\n  * **Zones clés :** Le prix (3806,6 $) évolue au-dessus d'un FVG haussier H1 fraîchement testé [3798,3 - 3798,8].\n  * **Stratégie :** Biais acheteur en direction du swing high à 3847,8 $ (TP1) puis 3900,54 $ (TP2). Stop-loss de référence sous le swing low à 3645,39 $.\n\n---\n\n### 💻 **NAS100 (Nasdaq)**\n* **Macro :** Les pressions sur les actifs risqués (menaces tarifaires, taux obligataires élevés à 5 %) pèsent lourdement sur la tech.\n* **Technique (H4/H1) :**\n  * **Tendance :** Baissière (*BEARISH*).\n  * **Zones clés :** Actuellement à 26491,8 $, l'indice teste le bas de son range récent, sous un Fvg baissier H1 [26500,8 - 26537,2].\n  * **Stratégie :** Poursuite potentielle de la baisse vers le swing low de 26373,5 $ (TP1) et 25987,5 $ (TP2). Un rejet sur la zone de FVG/OTE renforcerait les positions vendeuses (SL de référence au-dessus de 27840,3 $).\n\n---\n\n### ₿ **BTCUSD (Bitcoin)**\n* **Macro :** Sentiment mitigé (« cash is king » pour certains, craintes réglementaires et tarifaires), provoquant des phases de consolidation heurtées.\n* **Technique (H4/H1) :**\n  * **Tendance :** Baissière (*BEARISH* de fond en H4), mais rebond court terme vers 48511 $.\n  * **Zones clés :** Le prix teste actuellement la zone OTE 618/705 (autour de 48070 $ - 49082 $) après être sorti d'un FVG haussier H1 [47699 - 47962].\n  * **Stratégie :** Attention au piège haussier dans une structure globale baissière. Une cassure nette des 49 080 $ (OTE 705) inverserait le momentum à court terme, tandis qu'un rejet pourrait ramener le BTC vers les supports majeurs de consolidation (TP1 : 40876 $). Stop-loss de sécurité au-delà de 52756 $."
   }
 }
