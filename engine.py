@@ -79,12 +79,162 @@ def get_news_and_calendar():
     return headlines[:12], high_impact_events[:10]
 
 
+def find_order_block(df, direction, decimals):
+    """Détecte le dernier Order Block haussier ou baissier avant une impulsion."""
+    if df is None or len(df) < 6:
+        return None
+
+    highs = df["High"].astype(float).tolist()
+    lows = df["Low"].astype(float).tolist()
+    opens = df["Open"].astype(float).tolist()
+    closes = df["Close"].astype(float).tolist()
+
+    if direction == "BULLISH":
+        for i in range(len(df) - 3, 1, -1):
+            is_bear_candle = closes[i] < opens[i]
+            impulsive_move = (highs[i + 1] > highs[i] and closes[i + 1] > highs[i]) or (
+                i + 2 < len(df) and closes[i + 2] > highs[i]
+            )
+            if is_bear_candle and impulsive_move:
+                return {
+                    "type": "OB Haussier",
+                    "low": round(lows[i], decimals),
+                    "high": round(highs[i], decimals),
+                }
+        idx = max(0, len(df) - 12)
+        min_i = idx + min(range(len(df[idx:])), key=lambda k: lows[idx + k])
+        return {
+            "type": "OB Haussier",
+            "low": round(lows[min_i], decimals),
+            "high": round(highs[min_i], decimals),
+        }
+
+    else:
+        for i in range(len(df) - 3, 1, -1):
+            is_bull_candle = closes[i] > opens[i]
+            impulsive_move = (lows[i + 1] < lows[i] and closes[i + 1] < lows[i]) or (
+                i + 2 < len(df) and closes[i + 2] < lows[i]
+            )
+            if is_bull_candle and impulsive_move:
+                return {
+                    "type": "OB Baissier",
+                    "low": round(lows[i], decimals),
+                    "high": round(highs[i], decimals),
+                }
+        idx = max(0, len(df) - 12)
+        max_i = idx + max(range(len(df[idx:])), key=lambda k: highs[idx + k])
+        return {
+            "type": "OB Baissier",
+            "low": round(lows[max_i], decimals),
+            "high": round(highs[max_i], decimals),
+        }
+
+
+def find_liquidity_levels(df_htf, df_ltf, current_price, decimals):
+    """Extrait les niveaux de liquidité au-dessus et en-dessous du prix actuel."""
+    candidates_high = []
+    candidates_low = []
+
+    if df_htf is not None and len(df_htf) >= 4:
+        recent_htf = df_htf.tail(25)
+        for h in recent_htf["High"].astype(float).tolist():
+            if h > current_price:
+                candidates_high.append(round(h, decimals))
+        for l in recent_htf["Low"].astype(float).tolist():
+            if l < current_price:
+                candidates_low.append(round(l, decimals))
+
+    if df_ltf is not None and len(df_ltf) >= 4:
+        recent_ltf = df_ltf.tail(40)
+        for h in recent_ltf["High"].astype(float).tolist():
+            if h > current_price:
+                candidates_high.append(round(h, decimals))
+        for l in recent_ltf["Low"].astype(float).tolist():
+            if l < current_price:
+                candidates_low.append(round(l, decimals))
+
+    # Regroupe les niveaux proches (à moins de 0.15% du prix) pour éviter les doublons
+    tol = max(current_price * 0.0015, 10 ** (-decimals) * 2)
+
+    def cluster(levels, reverse=False):
+        sorted_lvls = sorted(set(levels), reverse=reverse)
+        out = []
+        for lvl in sorted_lvls:
+            if not out or abs(lvl - out[-1]) > tol:
+                out.append(lvl)
+            if len(out) >= 2:
+                break
+        return out
+
+    liq_above = cluster(candidates_high, reverse=False)  # Plus proches au-dessus
+    liq_below = cluster(candidates_low, reverse=True)    # Plus proches en-dessous
+
+    return liq_above, liq_below
+
+
+def compute_mtf_setup(df_htf, df_ltf, htf_label, ltf_label, decimals):
+    """Calcule un setup Liquidité + Order Block sur paire HTF/LTF."""
+    if df_htf is None or df_ltf is None or df_htf.empty or df_ltf.empty:
+        return {"error": f"Données {htf_label}/{ltf_label} indisponibles"}
+
+    current_price = float(df_ltf["Close"].iloc[-1])
+
+    recent_htf = df_htf.tail(25)
+    swing_high = float(recent_htf["High"].max())
+    swing_low = float(recent_htf["Low"].min())
+    idx_high = recent_htf["High"].idxmax()
+    idx_low = recent_htf["Low"].idxmin()
+
+    direction = "BULLISH" if idx_low < idx_high else "BEARISH"
+    ob = find_order_block(df_ltf, direction, decimals)
+    liq_above, liq_below = find_liquidity_levels(df_htf, df_ltf, current_price, decimals)
+
+    tr = pd.concat([
+        df_ltf["High"] - df_ltf["Low"],
+        (df_ltf["High"] - df_ltf["Close"].shift()).abs(),
+        (df_ltf["Low"] - df_ltf["Close"].shift()).abs(),
+    ], axis=1).max(axis=1)
+    atr_ltf = float(tr.rolling(14).mean().iloc[-1]) if len(tr) >= 14 else (swing_high - swing_low) * 0.03
+    if not pd.notna(atr_ltf) or atr_ltf <= 0:
+        atr_ltf = max((swing_high - swing_low) * 0.03, 10 ** (-decimals))
+
+    if direction == "BULLISH":
+        ob_low = ob["low"] if ob else round(current_price - atr_ltf * 1.5, decimals)
+        ob_high = ob["high"] if ob else round(current_price - atr_ltf * 0.5, decimals)
+        sl_ref = round(min(ob_low, current_price) - atr_ltf * 1.2, decimals)
+        tp1_ref = liq_above[0] if liq_above else round(max(current_price, swing_high), decimals)
+        tp2_ref = liq_above[1] if len(liq_above) > 1 else round(tp1_ref + atr_ltf * 2.0, decimals)
+    else:
+        ob_low = ob["low"] if ob else round(current_price + atr_ltf * 0.5, decimals)
+        ob_high = ob["high"] if ob else round(current_price + atr_ltf * 1.5, decimals)
+        sl_ref = round(max(ob_high, current_price) + atr_ltf * 1.2, decimals)
+        tp1_ref = liq_below[0] if liq_below else round(min(current_price, swing_low), decimals)
+        tp2_ref = liq_below[1] if len(liq_below) > 1 else round(tp1_ref - atr_ltf * 2.0, decimals)
+
+    return {
+        "pair": f"{htf_label}/{ltf_label}",
+        "price": round(current_price, decimals),
+        "bias": direction,
+        "ob": {
+            "type": ob["type"] if ob else ("OB Haussier" if direction == "BULLISH" else "OB Baissier"),
+            "low": round(min(ob_low, ob_high), decimals),
+            "high": round(max(ob_low, ob_high), decimals),
+        },
+        "liq_above": liq_above,
+        "liq_below": liq_below,
+        "sl_ref": sl_ref,
+        "tp1_ref": tp1_ref,
+        "tp2_ref": tp2_ref,
+    }
+
+
 def analyze_technicals(ticker, decimals):
     df_h4 = yf.download(ticker, period="30d", interval="4h", progress=False)
     df_h1 = yf.download(ticker, period="10d", interval="1h", progress=False)
-    df_m15 = yf.download(ticker, period="3d", interval="15m", progress=False)
+    df_m15 = yf.download(ticker, period="5d", interval="15m", progress=False)
+    df_m5 = yf.download(ticker, period="5d", interval="5m", progress=False)
 
-    for df in [df_h4, df_h1, df_m15]:
+    for df in [df_h4, df_h1, df_m15, df_m5]:
         if isinstance(df.columns, pd.MultiIndex):
             df.columns = df.columns.get_level_values(0)
 
@@ -136,6 +286,9 @@ def analyze_technicals(ticker, decimals):
 
     sparkline = [round(float(x), decimals) for x in df_h1["Close"].tail(40).tolist()]
 
+    setup_h4_m15 = compute_mtf_setup(df_h4, df_m15, "H4", "M15", decimals)
+    setup_h1_m5 = compute_mtf_setup(df_h1, df_m5, "H1", "M5", decimals)
+
     return {
         "price": round(current_price, decimals),
         "trend_h4": trend_h4,
@@ -149,6 +302,10 @@ def analyze_technicals(ticker, decimals):
         "tp1_ref": round(tp1_ref, decimals),
         "tp2_ref": round(tp2_ref, decimals),
         "sparkline": sparkline,
+        "mtf_setups": {
+            "H4_M15": setup_h4_m15,
+            "H1_M5": setup_h1_m5,
+        },
     }
 
 
