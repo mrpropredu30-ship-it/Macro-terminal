@@ -146,6 +146,75 @@ def analyze_technicals(ticker, decimals):
         "calc_tp1": round(tp1_ref, decimals),
         "calc_tp2": round(tp2_ref, decimals),
         "sparkline": sparkline
+           }
+
+
+def generate_ai_synthesis(macro, headlines, events, tech):
+    api_key = os.environ.get("CLE_API_GEMINI") or os.environ.get("GEMINI_API_KEY")
+    if not api_key:
+        return {
+            "status": "no_api_key",
+            "summary": "Clé API Gemini non configurée ; données techniques et macro publiées."
+        }
+    try:
+        prompt = (
+            "Analyse macro et technique concise en français pour XAUUSD, NAS100 et BTCUSD "
+            "à partir de ces données JSON : "
+            + json.dumps({"macro": macro, "headlines": headlines, "events": events, "tech": tech}, ensure_ascii=False)
+        )
+        url = (
+            "https://generativelanguage.googleapis.com/v1beta/models/"
+            f"gemini-2.5-flash:generateContent?key={api_key}"
+        )
+        payload = {"contents": [{"parts": [{"text": prompt}]}]}
+        resp = requests.post(url, json=payload, timeout=30)
+        resp.raise_for_status()
+        data = resp.json()
+        text = data["candidates"][0]["content"]["parts"][0]["text"]
+        return {"status": "ok", "summary": text}
+    except Exception as e:
+        return {"status": "error", "summary": f"Erreur synthèse IA : {e}"}
+
+
+def main():
+    macro = {}
+    headlines = []
+    events = []
+    tech = {}
+
+    if os.path.exists("data.json"):
+        try:
+            with open("data.json", "r", encoding="utf-8") as f:
+                existing = json.load(f)
+            macro = existing.get("macro", macro)
+            headlines = existing.get("headlines", headlines)
+            events = existing.get("events", events)
+            tech = existing.get("tech", tech)
+        except Exception:
+            pass
+
+    if "analyze_symbol" in globals() and callable(globals()["analyze_symbol"]):
+        for sym in ["XAUUSD", "NAS100", "BTCUSD"]:
+            try:
+                tech[sym] = globals()["analyze_symbol"](sym)
+            except Exception as e:
+                tech[sym] = {"error": str(e)}
+
+    synthesis = generate_ai_synthesis(macro, headlines, events, tech)
+
+    output = {
+        "updated_at": datetime.now(timezone.utc).isoformat(),
+        "macro": macro,
+        "headlines": headlines,
+        "events": events,
+        "tech": tech,
+        "ai_synthesis": synthesis,
     }
 
-def generate_ai_synthesis(macro, headlines, events, tech
+    with open("data.json", "w", encoding="utf-8") as f:
+        json.dump(output, f, ensure_ascii=False, indent=2)
+
+
+if __name__ == "__main__":
+    main()
+
