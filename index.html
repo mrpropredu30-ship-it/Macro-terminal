@@ -33,7 +33,6 @@
 
   <main class="max-w-3xl mx-auto px-4 pt-4 space-y-4">
 
-    <!-- VUE PRINCIPALE (INCHANGÉE) -->
     <div id="view-main" class="space-y-4">
       <section class="card rounded-xl p-4">
         <div class="flex items-center justify-between mb-2">
@@ -59,12 +58,11 @@
       </section>
     </div>
 
-    <!-- ONGLET TECHNIQUE (H4/M15 & H1/M5 - LIQUIDITÉ & ORDER BLOCKS) -->
     <div id="view-tech" class="hidden space-y-4">
       <div class="card rounded-xl p-3 flex items-center justify-between">
         <div>
           <div class="text-xs font-bold text-white uppercase tracking-wider">Setups Multi-Timeframe — Liquidité & Order Blocks</div>
-          <div class="text-[11px] text-slate-400">Lecture H4 / M15 et H1 / M5 avec indicateurs de statut OB & liquidité</div>
+          <div class="text-[11px] text-slate-400">Lecture H4 / M15 et H1 / M5 avec point d'entrée de référence et statuts</div>
         </div>
       </div>
       <div id="mtf-container" class="space-y-4"></div>
@@ -205,6 +203,7 @@
       const status = getMtfStatusBadge(s);
       const ob = s.ob || {};
       const obRange = (ob.low !== undefined && ob.high !== undefined) ? `${ob.low} - ${ob.high}` : '--';
+      const entryVal = s.entry_ref ?? (isBull ? ob.high : ob.low) ?? '--';
       const liqAboveText = (s.liq_above && s.liq_above.length) ? s.liq_above.join(' / ') : '--';
       const liqBelowText = (s.liq_below && s.liq_below.length) ? s.liq_below.join(' / ') : '--';
 
@@ -233,7 +232,11 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-3 gap-2 text-xs mono pt-1 border-t border-slate-800/70">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs mono pt-1 border-t border-slate-800/70">
+            <div class="bg-[#111520] px-2 py-1.5 rounded border border-sky-500/25">
+              <span class="text-[10px] text-sky-400 block">ENTRÉE RÉF.</span>
+              <span class="text-white font-semibold">${entryVal}</span>
+            </div>
             <div class="bg-[#111520] px-2 py-1.5 rounded">
               <span class="text-[10px] text-rose-400 block">SL RÉF.</span>
               <span class="text-rose-300 font-semibold">${s.sl_ref ?? '--'}</span>
