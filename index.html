@@ -75,22 +75,16 @@
       return lines.map(line => {
         let cleaned = escapeHtml(line);
 
-        // Retire les titres markdown ### ou ##
         const isHeading = /^#{1,6}\s*/.test(cleaned);
         cleaned = cleaned.replace(/^#{1,6}\s*/, "");
 
-        // Retire les $ autour des tickers/expressions type $DXY$, $US10Y$, $VIX$
         cleaned = cleaned.replace(/\$([A-Za-z0-9_]+)\$/g, "$1");
 
-        // Nettoie les puces * ou - en début de ligne
         const isBullet = /^[\*\-]\s+/.test(cleaned);
         cleaned = cleaned.replace(/^[\*\-]\s+/, "");
 
-        // Convertit **texte** en <strong>texte</strong>
         cleaned = cleaned.replace(/\*\*(.+?)\*\*/g, '<strong class="text-white font-semibold">$1</strong>');
-
-        // Nettoie d'éventuels ** orphelins restants
-        cleaned = cleaned.replace(/\*\*/g, "");
+        cleaned = cleaned.replace(/\*+/g, "");
 
         if (isHeading) {
           return `<div class="text-sm font-bold text-amber-300 pt-2 border-t border-slate-800/70 first:border-t-0 first:pt-0">${cleaned}</div>`;
@@ -100,6 +94,26 @@
         }
         return `<p>${cleaned}</p>`;
       }).join("");
+    }
+
+    function getOteStatus(a) {
+      const price = Number(a.price);
+      const low = Math.min(Number(a.ote_618), Number(a.ote_786));
+      const high = Math.max(Number(a.ote_618), Number(a.ote_786));
+
+      if (!Number.isFinite(price) || !Number.isFinite(low) || !Number.isFinite(high)) {
+        return { label: "REPÈRE OTE", cls: "bg-slate-800 text-slate-300 border-slate-700" };
+      }
+      if (price >= low && price <= high) {
+        return { label: "DANS LA ZONE OTE", cls: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40" };
+      }
+      if (a.trend_h4 === "BULLISH" && price > high) {
+        return { label: "HORS ZONE (ATTENTE REPLI)", cls: "bg-slate-800 text-slate-300 border-slate-700" };
+      }
+      if (a.trend_h4 === "BEARISH" && price < low) {
+        return { label: "HORS ZONE (ATTENTE REBOND)", cls: "bg-slate-800 text-slate-300 border-slate-700" };
+      }
+      return { label: "HORS ZONE OTE", cls: "bg-amber-500/15 text-amber-300 border-amber-500/30" };
     }
 
     function drawSparkline(points, isBull) {
@@ -180,6 +194,7 @@
           const entryZone = (a.ote_786 !== undefined && a.ote_618 !== undefined)
             ? `${Math.min(a.ote_786, a.ote_618)} - ${Math.max(a.ote_786, a.ote_618)}`
             : '--';
+          const oteStatus = getOteStatus(a);
 
           return `
             <article class="card rounded-xl p-4 space-y-3">
@@ -206,9 +221,12 @@
               </div>
 
               <div class="bg-[#0b0e16] border border-slate-800 rounded-lg p-3 space-y-2">
-                <div class="flex justify-between items-center">
+                <div class="flex flex-wrap justify-between items-center gap-1">
                   <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Plan Technique (OTE / H4-H1)</span>
-                  <span class="text-xs font-bold text-sky-400">${direction}</span>
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded border ${oteStatus.cls}">${oteStatus.label}</span>
+                    <span class="text-xs font-bold text-sky-400">${direction}</span>
+                  </div>
                 </div>
 
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs mono">
