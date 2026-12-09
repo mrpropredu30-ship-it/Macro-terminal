@@ -153,7 +153,6 @@ def find_liquidity_levels(df_htf, df_ltf, current_price, decimals):
             if l < current_price:
                 candidates_low.append(round(l, decimals))
 
-    # Regroupe les niveaux proches (à moins de 0.15% du prix) pour éviter les doublons
     tol = max(current_price * 0.0015, 10 ** (-decimals) * 2)
 
     def cluster(levels, reverse=False):
@@ -166,8 +165,8 @@ def find_liquidity_levels(df_htf, df_ltf, current_price, decimals):
                 break
         return out
 
-    liq_above = cluster(candidates_high, reverse=False)  # Plus proches au-dessus
-    liq_below = cluster(candidates_low, reverse=True)    # Plus proches en-dessous
+    liq_above = cluster(candidates_high, reverse=False)
+    liq_below = cluster(candidates_low, reverse=True)
 
     return liq_above, liq_below
 
@@ -201,13 +200,19 @@ def compute_mtf_setup(df_htf, df_ltf, htf_label, ltf_label, decimals):
     if direction == "BULLISH":
         ob_low = ob["low"] if ob else round(current_price - atr_ltf * 1.5, decimals)
         ob_high = ob["high"] if ob else round(current_price - atr_ltf * 0.5, decimals)
-        sl_ref = round(min(ob_low, current_price) - atr_ltf * 1.2, decimals)
+        low_clean = round(min(ob_low, ob_high), decimals)
+        high_clean = round(max(ob_low, ob_high), decimals)
+        entry_ref = high_clean
+        sl_ref = round(low_clean - atr_ltf * 1.2, decimals)
         tp1_ref = liq_above[0] if liq_above else round(max(current_price, swing_high), decimals)
         tp2_ref = liq_above[1] if len(liq_above) > 1 else round(tp1_ref + atr_ltf * 2.0, decimals)
     else:
         ob_low = ob["low"] if ob else round(current_price + atr_ltf * 0.5, decimals)
         ob_high = ob["high"] if ob else round(current_price + atr_ltf * 1.5, decimals)
-        sl_ref = round(max(ob_high, current_price) + atr_ltf * 1.2, decimals)
+        low_clean = round(min(ob_low, ob_high), decimals)
+        high_clean = round(max(ob_low, ob_high), decimals)
+        entry_ref = low_clean
+        sl_ref = round(high_clean + atr_ltf * 1.2, decimals)
         tp1_ref = liq_below[0] if liq_below else round(min(current_price, swing_low), decimals)
         tp2_ref = liq_below[1] if len(liq_below) > 1 else round(tp1_ref - atr_ltf * 2.0, decimals)
 
@@ -217,11 +222,12 @@ def compute_mtf_setup(df_htf, df_ltf, htf_label, ltf_label, decimals):
         "bias": direction,
         "ob": {
             "type": ob["type"] if ob else ("OB Haussier" if direction == "BULLISH" else "OB Baissier"),
-            "low": round(min(ob_low, ob_high), decimals),
-            "high": round(max(ob_low, ob_high), decimals),
+            "low": low_clean,
+            "high": high_clean,
         },
         "liq_above": liq_above,
         "liq_below": liq_below,
+        "entry_ref": entry_ref,
         "sl_ref": sl_ref,
         "tp1_ref": tp1_ref,
         "tp2_ref": tp2_ref,
@@ -328,10 +334,9 @@ def generate_ai_synthesis(macro, headlines, events, tech):
 
     models = [
         "gemini-3.5-flash-lite",
-        "gemini-3.5-flash",
         "gemini-3.8-flash",
+        "gemini-3.5-flash",
         "gemini-2.5-flash",
-        "gemini-2.0-flash",
     ]
     last_error = "Erreur synthèse IA lors de l'appel API"
 
