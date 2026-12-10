@@ -61,8 +61,8 @@
     <div id="view-tech" class="hidden space-y-4">
       <div class="card rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <div class="text-xs font-bold text-white uppercase tracking-wider">Setups Multi-Timeframe — Liquidité & Order Blocks</div>
-          <div class="text-[11px] text-slate-400">Lecture H4 / M15 et H1 / M5 avec indice de confiance /100, entrée réf. et suivi des trades</div>
+          <div class="text-xs font-bold text-white uppercase tracking-wider">Setup H4 / M15 — Liquidité & Order Blocks</div>
+          <div class="text-[11px] text-slate-400">Lecture H4 / M15 avec indice de confiance /100, entrée réf. et suivi des trades</div>
         </div>
         <button type="button" onclick="resetTradeLogs()" class="text-[11px] px-2.5 py-1 rounded border border-slate-700 bg-[#0b0e16] text-slate-300 hover:text-rose-300 hover:border-rose-500/40 transition">
           Réinitialiser suivi
@@ -115,7 +115,7 @@
     }
 
     function getSetupKey(sym, s) {
-      const pair = s.pair || "SETUP";
+      const pair = s.pair || "H4/M15";
       const entry = s.entry_ref ?? "";
       const sl = s.sl_ref ?? "";
       const tp1 = s.tp1_ref ?? "";
@@ -442,7 +442,7 @@
         <div class="bg-[#0b0e16] border border-slate-800 rounded-lg p-3 space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-1.5">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="text-xs font-bold text-sky-300 mono">${s.pair}</span>
+              <span class="text-xs font-bold text-sky-300 mono">${s.pair || 'H4/M15'}</span>
               ${biasBadge}
               ${renderConfidenceBadge(s.confidence_score, true)}
             </div>
@@ -655,9 +655,8 @@
                 <div class="text-xs text-slate-400 mono mt-0.5">Prix réf. : <strong class="text-white">${a.price ?? '--'}</strong></div>
               </div>
             </div>
-            <div class="space-y-3">
+            <div>
               ${renderSingleMtfBlock(sym, mtf.H4_M15)}
-              ${renderSingleMtfBlock(sym, mtf.H1_M5)}
             </div>
           </article>
         `;
