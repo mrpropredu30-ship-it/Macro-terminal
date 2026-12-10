@@ -208,6 +208,14 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .mt5-price-line {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
     .card-right {
       display: flex;
       flex-direction: column;
@@ -239,6 +247,17 @@
     .sparkline-wrap {
       width: 112px;
       height: 36px;
+    }
+
+    .news-alert-banner {
+      margin-top: 9px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
     }
 
     .struct-pills {
@@ -364,6 +383,13 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .kv-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
     .fibo-footer {
       display: flex;
       justify-content: space-between;
@@ -397,6 +423,31 @@
       color: var(--muted);
       margin-top: 9px;
       word-break: break-word;
+    }
+
+    .offset-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(37, 46, 64, 0.8);
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .offset-input {
+      width: 96px;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 7px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
     }
 
     .tracker-row {
@@ -498,6 +549,7 @@
 
   <script>
     const STORAGE_KEY = "alpha_terminal_setup_state_v1";
+    const OFFSET_STORAGE_KEY = "alpha_terminal_offsets_v1";
     const STALE_MINUTES_THRESHOLD = 60;
     const REFRESH_INTERVAL_MS = 60000;
 
@@ -510,8 +562,27 @@
       USDJPY: "Dollar / Yen"
     };
 
+    // Offsets par défaut calibrés sur tes captures MT5 (Bid - Terminal)
+    const DEFAULT_OFFSETS = {
+      XAUUSD: -34.11,
+      NAS100: -94.36,
+      EURUSD: 0.00008,
+      GBPUSD: 0.00036,
+      USDJPY: -0.144
+    };
+
+    const ASSET_CURRENCIES = {
+      XAUUSD: ["USD"],
+      NAS100: ["USD"],
+      BTCUSD: ["USD"],
+      EURUSD: ["EUR", "USD"],
+      GBPUSD: ["GBP", "USD"],
+      USDJPY: ["USD", "JPY"]
+    };
+
     let stateData = null;
     let savedChecks = {};
+    let savedOffsets = Object.assign({}, DEFAULT_OFFSETS);
 
     try {
       savedChecks = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
@@ -519,10 +590,49 @@
       savedChecks = {};
     }
 
+    try {
+      const parsedOffsets = JSON.parse(localStorage.getItem(OFFSET_STORAGE_KEY) || "{}");
+      savedOffsets = Object.assign({}, DEFAULT_OFFSETS, parsedOffsets || {});
+    } catch (_) {
+      savedOffsets = Object.assign({}, DEFAULT_OFFSETS);
+    }
+
     function persistChecks() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(savedChecks));
       } catch (_) {}
+    }
+
+    function persistOffsets() {
+      try {
+        localStorage.setItem(OFFSET_STORAGE_KEY, JSON.stringify(savedOffsets));
+      } catch (_) {}
+    }
+
+    function getOffsetForAsset(sym) {
+      const val = Number(savedOffsets[sym]);
+      if (!Number.isNaN(val)) return val;
+      return DEFAULT_OFFSETS[sym] ?? 0;
+    }
+
+    function getDecimalsForAsset(sym, sampleVal) {
+      if (sym === "EURUSD" || sym === "GBPUSD") return 5;
+      if (sym === "USDJPY") return 3;
+      if (sym === "XAUUSD") return 2;
+      if (sym === "NAS100") return 1;
+      const n = Number(sampleVal);
+      if (!Number.isNaN(n)) {
+        const s = String(sampleVal);
+        if (s.includes(".")) return Math.min(5, s.split(".")[1].length);
+      }
+      return 2;
+    }
+
+    function applyOffset(rawVal, offset, decimals) {
+      const n = Number(rawVal);
+      if (Number.isNaN(n)) return "—";
+      const adjusted = n + offset;
+      return adjusted.toFixed(decimals);
     }
 
     function getSetupKey(sym, setup) {
@@ -572,6 +682,32 @@
           <polyline fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${pts}" />
         </svg>
       `;
+    }
+
+    function getUpcomingEventForAsset(sym, events) {
+      if (!Array.isArray(events) || !events.length) return null;
+      const currencies = ASSET_CURRENCIES[sym] || ["USD"];
+      const now = Date.now();
+      const windowMs = 12 * 3600 * 1000;
+
+      for (const ev of events) {
+        if (!ev || !ev.country) continue;
+        if (!currencies.includes(String(ev.country).toUpperCase())) continue;
+        if (ev.date) {
+          const evTime = Date.parse(ev.date);
+          if (!Number.isNaN(evTime)) {
+            const diff = evTime - now;
+            if (diff >= -30 * 60000 && diff <= windowMs) {
+              const hours = Math.max(0, Math.round(diff / 3600000));
+              const timing = diff <= 0 ? "en cours / récent" : hours < 1 ? "< 1h" : `dans ~${hours}h`;
+              return `⚠️ ${ev.country} ${ev.title || "Annonce"} (${timing})`;
+            }
+            continue;
+          }
+        }
+        return `⚠️ ${ev.country} ${ev.title || "Annonce à fort impact"}`;
+      }
+      return null;
     }
 
     function updateFreshnessBadge(updatedAtIso) {
@@ -653,7 +789,7 @@
       }).join("");
     }
 
-    function buildSetupCardsHtml(tech) {
+    function buildSetupCardsHtml(tech, events) {
       const entries = Object.entries(tech || {});
       if (!entries.length) {
         return `<div class="card">Aucun setup disponible.</div>`;
@@ -681,6 +817,10 @@
         const score = setup.confidence_score ?? data.confidence_score ?? "—";
         const confClass = getConfClass(score);
 
+        const decimals = getDecimalsForAsset(sym, data.price);
+        const offset = getOffsetForAsset(sym);
+        const mt5Spot = applyOffset(data.price, offset, decimals);
+
         const price = Number(data.price);
         const ote618 = Number(data.ote_618);
         const ote786 = Number(data.ote_786);
@@ -695,8 +835,17 @@
         const slVal = setup.sl_ref ?? data.sl_ref ?? "—";
         const tp1Val = setup.tp1_ref ?? data.tp1_ref ?? "—";
         const tp2Val = setup.tp2_ref ?? data.tp2_ref ?? "—";
+        const sweetVal = data.ote_705 ?? "—";
         const rr = setup.rr_tp1 != null ? `1:${setup.rr_tp1}` : "—";
         const sparklineSvg = buildSparklineSvg(data.sparkline, isBull);
+        const eventAlert = getUpcomingEventForAsset(sym, events);
+
+        const ote786Adj = applyOffset(data.ote_786, offset, decimals);
+        const ote618Adj = applyOffset(data.ote_618, offset, decimals);
+        const slAdj = applyOffset(slVal, offset, decimals);
+        const tp1Adj = applyOffset(tp1Val, offset, decimals);
+        const tp2Adj = applyOffset(tp2Val, offset, decimals);
+        const sweetAdj = applyOffset(sweetVal, offset, decimals);
 
         return `
           <div class="card">
@@ -708,12 +857,15 @@
                 </div>
                 <span class="conf-badge ${confClass}">CONFIANCE ${score}/100</span>
                 <div class="spot-price">${data.price ?? "—"}</div>
+                <div class="mt5-price-line">MT5 est. : ${mt5Spot}</div>
               </div>
               <div class="card-right">
                 <span class="bias-pill ${biasClass}">${biasArrow}</span>
                 ${sparklineSvg}
               </div>
             </div>
+
+            ${eventAlert ? `<div class="news-alert-banner">${eventAlert}</div>` : ""}
 
             <div class="struct-pills">
               <span class="struct-pill">H4 High: ${data.swing_high_h4 ?? "—"}</span>
@@ -733,18 +885,22 @@
                 <div class="kv ote-box">
                   <div class="kv-label">ZONE OTE</div>
                   <div class="kv-val">${data.ote_786 ?? "—"} - ${data.ote_618 ?? "—"}</div>
+                  <div class="kv-sub">MT5 : ${ote786Adj} - ${ote618Adj}</div>
                 </div>
                 <div class="kv sl-box">
                   <div class="kv-label">STOP LOSS</div>
                   <div class="kv-val neg">${slVal}</div>
+                  <div class="kv-sub">MT5 : ${slAdj}</div>
                 </div>
                 <div class="kv tp-box">
                   <div class="kv-label">TP 1</div>
                   <div class="kv-val pos">${tp1Val}</div>
+                  <div class="kv-sub">MT5 : ${tp1Adj}</div>
                 </div>
                 <div class="kv tp-box">
                   <div class="kv-label">TP 2</div>
                   <div class="kv-val pos">${tp2Val}</div>
+                  <div class="kv-sub">MT5 : ${tp2Adj}</div>
                 </div>
               </div>
 
@@ -754,7 +910,7 @@
                   <div>0.786 : <strong>${data.ote_786 ?? "—"}</strong></div>
                 </div>
                 <div class="fibo-col" style="text-align:right;">
-                  <div>0.705 (Sweet) : <strong class="sweet-highlight">${data.ote_705 ?? "—"}</strong></div>
+                  <div>0.705 (Sweet) : <strong class="sweet-highlight">${sweetVal}</strong> (MT5: ${sweetAdj})</div>
                   <div>R:R (TP1) : <strong>${rr}</strong></div>
                 </div>
               </div>
@@ -762,6 +918,17 @@
 
             <div class="mtf-meta">
               OB M15 : ${setup.ob ? `${setup.ob.type} [${setup.ob.low} - ${setup.ob.high}]` : "—"} • Entrée réf. : <strong>${setup.entry_ref ?? "—"}</strong> • ID : <code>${key}</code>
+            </div>
+
+            <div class="offset-row">
+              <span>Décalage MT5 (${sym}) :</span>
+              <input
+                type="number"
+                step="any"
+                class="offset-input"
+                data-offset-sym="${sym}"
+                value="${offset}"
+              />
             </div>
 
             <div class="tracker-row" data-setup-key="${key}">
@@ -810,13 +977,23 @@
           savedChecks[setupKey] = nextFlags;
           persistChecks();
           updateWinrateSummary();
-          renderSetups(stateData && stateData.tech);
+          renderSetups(stateData && stateData.tech, stateData && stateData.events);
+        };
+      });
+
+      document.querySelectorAll(".offset-input").forEach((inp) => {
+        inp.onchange = (e) => {
+          const sym = e.target.getAttribute("data-offset-sym");
+          const parsed = Number(e.target.value);
+          savedOffsets[sym] = Number.isNaN(parsed) ? 0 : parsed;
+          persistOffsets();
+          renderSetups(stateData && stateData.tech, stateData && stateData.events);
         };
       });
     }
 
-    function renderSetups(tech) {
-      const cardsHtml = buildSetupCardsHtml(tech);
+    function renderSetups(tech, events) {
+      const cardsHtml = buildSetupCardsHtml(tech, events);
       document.getElementById("tab-setups").innerHTML = cardsHtml;
       document.getElementById("ia-setup-cards").innerHTML = cardsHtml;
       bindTrackerListeners();
@@ -867,7 +1044,7 @@
       updateWinrateSummary();
       renderMacro(stateData.macro);
       renderSynthesis(stateData.ai_synthesis);
-      renderSetups(stateData.tech);
+      renderSetups(stateData.tech, stateData.events);
       renderNews(stateData.headlines, stateData.events);
     }
 
