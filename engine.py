@@ -93,7 +93,7 @@ def get_news_and_calendar():
         r = requests.get("https://nfs.faireconomy.media/ff_calendar_thisweek.json", timeout=10)
         if r.status_code == 200:
             for ev in r.json():
-                if ev.get("impact") == "High" and ev.get("country") in ("USD", "EUR"):
+                if ev.get("impact") == "High" and ev.get("country") in ("USD", "EUR", "GBP", "JPY"):
                     high_impact_events.append({
                         "title": ev.get("title"),
                         "country": ev.get("country"),
