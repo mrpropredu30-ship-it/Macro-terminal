@@ -1,6 +1,7 @@
+import calendar
 import json
 import os
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import feedparser
 import pandas as pd
@@ -27,6 +28,8 @@ MACRO_TICKERS = {
     "VIX": "^VIX",
 }
 
+NEWS_MAX_AGE_HOURS = 48
+
 
 def get_macro_context():
     macro = {}
@@ -44,8 +47,24 @@ def get_macro_context():
     return macro
 
 
+def parse_entry_date(entry):
+    """Renvoie la date de publication en UTC, ou None si illisible."""
+    parsed = entry.get("published_parsed") or entry.get("updated_parsed")
+    if parsed:
+        return datetime.fromtimestamp(calendar.timegm(parsed), tz=timezone.utc)
+    raw = entry.get("published", "")
+    for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%dT%H:%M:%S"):
+        try:
+            return datetime.strptime(raw, fmt).replace(tzinfo=timezone.utc)
+        except (ValueError, TypeError):
+            pass
+    return None
+
+
 def get_news_and_calendar():
     headlines = []
+    cutoff = datetime.now(timezone.utc) - timedelta(hours=NEWS_MAX_AGE_HOURS)
+    seen_titles = set()
     rss_urls = [
         "https://feeds.finance.yahoo.com/rss/2.0/headline?s=GC=F,NQ=F,BTC-USD&region=US&lang=en-US",
         "https://www.investing.com/rss/news_285.rss",
@@ -54,10 +73,16 @@ def get_news_and_calendar():
     for url in rss_urls:
         try:
             feed = feedparser.parse(url)
-            for entry in feed.entries[:8]:
+            for entry in feed.entries[:15]:
+                pub = parse_entry_date(entry)
+                title = entry.get("title", "").strip()
+                if pub is None or pub < cutoff or not title or title in seen_titles:
+                    continue
+                seen_titles.add(title)
                 headlines.append({
-                    "title": entry.title,
-                    "published": entry.get("published", ""),
+                    "title": title,
+                    "published": pub.strftime("%d/%m %H:%M UTC"),
+                    "_ts": pub.timestamp(),
                     "source": "Macro/Market",
                 })
         except Exception:
@@ -79,6 +104,9 @@ def get_news_and_calendar():
     except Exception:
         pass
 
+    headlines.sort(key=lambda h: h["_ts"], reverse=True)
+    for h in headlines:
+        h.pop("_ts", None)
     return headlines[:12], high_impact_events[:10]
 
 
@@ -207,8 +235,8 @@ def find_liquidity_levels(df_htf, df_ltf, current_price, decimals, atr_ltf=None)
     return liq_above, liq_below
 
 
-def score_setup(sym, bias, htf_trend, ltf_trend, price, ob_low, ob_high, sl_ref, tp1_ref, macro):
-    """Calcule un indice de confiance sur 100 spécifique au setup H4/M15."""
+def score_setup(sym, bias, htf_trend, ltf_trend, entry_ref, ob_low, ob_high, sl_ref, tp1_ref, macro):
+    """Calcule un indice de confiance sur 100 à partir de entry_ref."""
     score = 0
 
     if htf_trend == ltf_trend == bias:
@@ -218,20 +246,21 @@ def score_setup(sym, bias, htf_trend, ltf_trend, price, ob_low, ob_high, sl_ref,
     else:
         score += 8
 
+    entry = float(entry_ref)
     low_c = min(float(ob_low), float(ob_high))
     high_c = max(float(ob_low), float(ob_high))
-    span = max(high_c - low_c, abs(price) * 0.0015, 1e-6)
+    span = max(high_c - low_c, abs(entry) * 0.0015, 1e-6)
     buffer = span * 0.75
 
-    if low_c <= price <= high_c:
+    if low_c <= entry <= high_c:
         score += 30
-    elif (low_c - buffer) <= price <= (high_c + buffer):
+    elif (low_c - buffer) <= entry <= (high_c + buffer):
         score += 18
     else:
         score += 8
 
-    risk = abs(price - float(sl_ref))
-    reward = abs(float(tp1_ref) - price)
+    risk = abs(entry - float(sl_ref))
+    reward = abs(float(tp1_ref) - entry)
     if risk > 0 and reward > 0:
         rr = reward / risk
         if rr >= 2.0:
@@ -272,7 +301,11 @@ def compute_mtf_setup(sym, df_htf, df_ltf, htf_label, ltf_label, decimals, macro
     htf_trend = direction
     ltf_trend = get_trend_from_df(df_ltf, lookback=30)
 
-    atr_ltf = compute_atr(df_ltf, period=14, fallback=max((anchor["swing_high_h4"] - anchor["swing_low_h4"]) * 0.03, 10 ** (-decimals)))
+    atr_ltf = compute_atr(
+        df_ltf,
+        period=14,
+        fallback=max((anchor["swing_high_h4"] - anchor["swing_low_h4"]) * 0.03, 10 ** (-decimals)),
+    )
     ob = find_order_block(df_ltf, direction, decimals, atr=atr_ltf)
     liq_above, liq_below = find_liquidity_levels(df_htf, df_ltf, current_price, decimals, atr_ltf=atr_ltf)
 
@@ -287,19 +320,31 @@ def compute_mtf_setup(sym, df_htf, df_ltf, htf_label, ltf_label, decimals, macro
         high_clean = round(max(ob_low, ob_high), decimals)
 
         valid_above = [lvl for lvl in liq_above if lvl > current_price + min_step]
-        tp1_target = float(anchor["tp1_ref"]) if float(anchor["tp1_ref"]) > current_price + min_step else (
-            valid_above[0] if valid_above else round(current_price + atr_ltf * 1.5, decimals)
+        tp1_target = (
+            float(anchor["tp1_ref"])
+            if float(anchor["tp1_ref"]) > current_price + min_step
+            else (valid_above[0] if valid_above else round(current_price + atr_ltf * 1.5, decimals))
         )
-        tp2_target = float(anchor["tp2_ref"]) if float(anchor["tp2_ref"]) > tp1_target + min_step else (
-            valid_above[1] if len(valid_above) > 1 else round(tp1_target + atr_ltf * 1.2, decimals)
+        tp2_target = (
+            float(anchor["tp2_ref"])
+            if float(anchor["tp2_ref"]) > tp1_target + min_step
+            else (valid_above[1] if len(valid_above) > 1 else round(tp1_target + atr_ltf * 1.2, decimals))
         )
 
-        entry_candidate = anchor["ote_705"] if (min_step < tp1_target - anchor["ote_705"]) else min(high_clean, tp1_target - min_step)
+        entry_candidate = (
+            anchor["ote_705"]
+            if (min_step < tp1_target - anchor["ote_705"])
+            else min(high_clean, tp1_target - min_step)
+        )
         entry_ref = round(min(entry_candidate, tp1_target - min_step), decimals)
         if entry_ref <= 0:
             entry_ref = round(min(current_price, tp1_target - min_step), decimals)
 
-        sl_candidate = float(anchor["sl_ref"]) if float(anchor["sl_ref"]) < entry_ref else round(min(low_clean, entry_ref) - atr_ltf * 1.2, decimals)
+        sl_candidate = (
+            float(anchor["sl_ref"])
+            if float(anchor["sl_ref"]) < entry_ref
+            else round(min(low_clean, entry_ref) - atr_ltf * 1.2, decimals)
+        )
         sl_ref = round(min(sl_candidate, entry_ref - min_step), decimals)
         tp1_ref = round(max(tp1_target, entry_ref + min_step), decimals)
         tp2_ref = round(max(tp2_target, tp1_ref + min_step), decimals)
@@ -312,17 +357,29 @@ def compute_mtf_setup(sym, df_htf, df_ltf, htf_label, ltf_label, decimals, macro
         high_clean = round(max(ob_low, ob_high), decimals)
 
         valid_below = [lvl for lvl in liq_below if lvl < current_price - min_step]
-        tp1_target = float(anchor["tp1_ref"]) if float(anchor["tp1_ref"]) < current_price - min_step else (
-            valid_below[0] if valid_below else round(current_price - atr_ltf * 1.5, decimals)
+        tp1_target = (
+            float(anchor["tp1_ref"])
+            if float(anchor["tp1_ref"]) < current_price - min_step
+            else (valid_below[0] if valid_below else round(current_price - atr_ltf * 1.5, decimals))
         )
-        tp2_target = float(anchor["tp2_ref"]) if float(anchor["tp2_ref"]) < tp1_target - min_step else (
-            valid_below[1] if len(valid_below) > 1 else round(tp1_target - atr_ltf * 1.2, decimals)
+        tp2_target = (
+            float(anchor["tp2_ref"])
+            if float(anchor["tp2_ref"]) < tp1_target - min_step
+            else (valid_below[1] if len(valid_below) > 1 else round(tp1_target - atr_ltf * 1.2, decimals))
         )
 
-        entry_candidate = anchor["ote_705"] if (min_step < anchor["ote_705"] - tp1_target) else max(low_clean, tp1_target + min_step)
+        entry_candidate = (
+            anchor["ote_705"]
+            if (min_step < anchor["ote_705"] - tp1_target)
+            else max(low_clean, tp1_target + min_step)
+        )
         entry_ref = round(max(entry_candidate, tp1_target + min_step), decimals)
 
-        sl_candidate = float(anchor["sl_ref"]) if float(anchor["sl_ref"]) > entry_ref else round(max(high_clean, entry_ref) + atr_ltf * 1.2, decimals)
+        sl_candidate = (
+            float(anchor["sl_ref"])
+            if float(anchor["sl_ref"]) > entry_ref
+            else round(max(high_clean, entry_ref) + atr_ltf * 1.2, decimals)
+        )
         sl_ref = round(max(sl_candidate, entry_ref + min_step), decimals)
         tp1_ref = round(min(tp1_target, entry_ref - min_step), decimals)
         tp2_ref = round(min(tp2_target, tp1_ref - min_step), decimals)
@@ -332,7 +389,7 @@ def compute_mtf_setup(sym, df_htf, df_ltf, htf_label, ltf_label, decimals, macro
         bias=direction,
         htf_trend=htf_trend,
         ltf_trend=ltf_trend,
-        price=current_price,
+        entry_ref=entry_ref,
         ob_low=low_clean,
         ob_high=high_clean,
         sl_ref=sl_ref,
@@ -340,9 +397,18 @@ def compute_mtf_setup(sym, df_htf, df_ltf, htf_label, ltf_label, decimals, macro
         macro=macro,
     )
 
+    risk = abs(entry_ref - sl_ref)
+    rr_tp1 = round(abs(tp1_ref - entry_ref) / risk, 2) if risk > 0 else None
+    distance_pct = round((entry_ref - current_price) / current_price * 100, 2) if current_price else None
+
+    setup_id = f"{direction}_{anchor['swing_high_h4']}_{anchor['swing_low_h4']}"
+
     return {
+        "setup_id": setup_id,
         "pair": f"{htf_label}/{ltf_label}",
         "price": round(current_price, decimals),
+        "rr_tp1": rr_tp1,
+        "distance_entry_pct": distance_pct,
         "bias": direction,
         "confidence_score": confidence,
         "ob": {
