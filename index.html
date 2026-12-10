@@ -16,7 +16,6 @@
       --green: #22c55e;
       --red: #ef4444;
       --amber: #f59e0b;
-      --purple: #a855f7;
     }
 
     * {
@@ -200,6 +199,7 @@
       font-size: 0.78rem;
       color: var(--muted);
       margin-top: 6px;
+      word-break: break-word;
     }
 
     .tracker-row {
@@ -259,21 +259,19 @@
     </div>
     <div class="topbar-row">
       <span id="updated-text" class="meta-line" style="margin-top:0;">Dernière MAJ : —</span>
-      <span id="winrate-badge" class="badge">Suivi : 0/0</span>
+      <span id="winrate-badge" class="badge">Suivi : 0 validé</span>
     </div>
   </div>
 
   <div id="macro-strip" class="macro-strip"></div>
 
   <div class="tabs">
-    <button class="tab-btn active" data-tab="setups">Setups</button>
-    <button class="tab-btn" data-tab="ia">Synthèse IA</button>
+    <button class="tab-btn active" data-tab="ia">Synthèse IA</button>
+    <button class="tab-btn" data-tab="setups">Setups</button>
     <button class="tab-btn" data-tab="news">News & Eco</button>
   </div>
 
-  <section id="tab-setups"></section>
-
-  <section id="tab-ia" class="hidden">
+  <section id="tab-ia">
     <div class="card">
       <div class="card-header">
         <span class="asset-title">Synthèse IA</span>
@@ -281,7 +279,10 @@
       </div>
       <div id="ai-summary" class="synthesis-box">Chargement...</div>
     </div>
+    <div id="ia-setup-cards"></div>
   </section>
+
+  <section id="tab-setups" class="hidden"></section>
 
   <section id="tab-news" class="hidden">
     <div class="card">
@@ -324,6 +325,15 @@
       const bias = (setup && setup.bias) || "UNKNOWN";
       const entry = (setup && setup.entry_ref) ?? "";
       return `${sym}::${bias}::${entry}`;
+    }
+
+    function formatCleanAiText(rawText) {
+      if (!rawText) return "Aucun résumé.";
+      return String(rawText)
+        .replace(/^#{1,6}\s*/gm, "")
+        .replace(/\*\*/g, "")
+        .replace(/^---+$/gm, "")
+        .trim();
     }
 
     function updateFreshnessBadge(updatedAtIso) {
@@ -386,15 +396,13 @@
       }).join("");
     }
 
-    function renderSetups(tech) {
-      const container = document.getElementById("tab-setups");
+    function buildSetupCardsHtml(tech) {
       const entries = Object.entries(tech || {});
       if (!entries.length) {
-        container.innerHTML = `<div class="card">Aucun setup disponible.</div>`;
-        return;
+        return `<div class="card">Aucun setup disponible.</div>`;
       }
 
-      container.innerHTML = entries.map(([sym, data]) => {
+      return entries.map(([sym, data]) => {
         if (!data || data.error) {
           return `
             <div class="card">
@@ -471,9 +479,11 @@
           </div>
         `;
       }).join("");
+    }
 
-      container.querySelectorAll(".tracker-row input[type='checkbox']").forEach((cb) => {
-        cb.addEventListener("change", (e) => {
+    function bindTrackerListeners() {
+      document.querySelectorAll(".tracker-row input[type='checkbox']").forEach((cb) => {
+        cb.onchange = (e) => {
           const row = e.target.closest(".tracker-row");
           const setupKey = row.getAttribute("data-setup-key");
           const field = e.target.getAttribute("data-field");
@@ -484,8 +494,16 @@
           );
           persistChecks();
           updateWinrateSummary();
-        });
+          renderSetups(stateData && stateData.tech);
+        };
       });
+    }
+
+    function renderSetups(tech) {
+      const cardsHtml = buildSetupCardsHtml(tech);
+      document.getElementById("tab-setups").innerHTML = cardsHtml;
+      document.getElementById("ia-setup-cards").innerHTML = cardsHtml;
+      bindTrackerListeners();
     }
 
     function renderSynthesis(aiSynthesis) {
@@ -497,7 +515,7 @@
         return;
       }
       badge.textContent = aiSynthesis.model || aiSynthesis.status || "IA";
-      box.textContent = aiSynthesis.summary || "Aucun résumé.";
+      box.textContent = formatCleanAiText(aiSynthesis.summary);
     }
 
     function renderNews(headlines, events) {
@@ -532,8 +550,8 @@
       updateFreshnessBadge(stateData.updated_at);
       updateWinrateSummary();
       renderMacro(stateData.macro);
-      renderSetups(stateData.tech);
       renderSynthesis(stateData.ai_synthesis);
+      renderSetups(stateData.tech);
       renderNews(stateData.headlines, stateData.events);
     }
 
@@ -554,8 +572,8 @@
         document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         const target = btn.getAttribute("data-tab");
-        document.getElementById("tab-setups").classList.toggle("hidden", target !== "setups");
         document.getElementById("tab-ia").classList.toggle("hidden", target !== "ia");
+        document.getElementById("tab-setups").classList.toggle("hidden", target !== "setups");
         document.getElementById("tab-news").classList.toggle("hidden", target !== "news");
       });
     });
