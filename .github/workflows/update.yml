@@ -2,7 +2,7 @@ name: Update Macro-Tech Terminal
 
 on:
   schedule:
-    - cron: '*/20 * * * *'
+    - cron: "*/30 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -12,29 +12,29 @@ jobs:
   run-analysis:
     runs-on: ubuntu-latest
     steps:
-      - name: Récupérer le dépôt
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Installer Python
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: "3.11"
 
-      - name: Installer les librairies
-        run: pip install yfinance pandas requests feedparser
+      - name: Install dependencies
+        run: pip install -r requirements.txt
 
-      - name: Lancer l'analyse Macro + Technique
+      - name: Run engine
         env:
+          CLE_API_GEMINI: ${{ secrets.CLE_API_GEMINI }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python engine.py
 
-      - name: Publier les données sur le terminal
+      - name: Commit and push data.json
         run: |
           git config --local user.email "action@github.com"
-          git config --local user.name "Terminal Bot"
+          git config --local user.name "GitHub Action"
           git add data.json
-          git diff --quiet && git diff --staged --quiet || git commit -m "Update market data"
-          git pull --rebase --autostash origin main
-          git push origin main
+          git diff --staged --quiet || git commit -m "chore: update data.json"
+          git push
