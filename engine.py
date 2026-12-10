@@ -61,9 +61,30 @@ def parse_entry_date(entry):
     return None
 
 
+def parse_event_date(raw_date):
+    """Parse une date d'événement économique en UTC, ou None si illisible."""
+    if not raw_date:
+        return None
+    s = str(raw_date).strip()
+    try:
+        dt = datetime.fromisoformat(s)
+        if dt.tzinfo is None:
+            return dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(timezone.utc)
+    except ValueError:
+        pass
+    for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%dT%H:%M:%S", "%m-%d-%Y %I:%M%p"):
+        try:
+            return datetime.strptime(s, fmt).replace(tzinfo=timezone.utc)
+        except (ValueError, TypeError):
+            pass
+    return None
+
+
 def get_news_and_calendar():
     headlines = []
-    cutoff = datetime.now(timezone.utc) - timedelta(hours=NEWS_MAX_AGE_HOURS)
+    now_utc = datetime.now(timezone.utc)
+    cutoff = now_utc - timedelta(hours=NEWS_MAX_AGE_HOURS)
     seen_titles = set()
     rss_urls = [
         "https://feeds.finance.yahoo.com/rss/2.0/headline?s=GC=F,NQ=F,BTC-USD&region=US&lang=en-US",
@@ -89,10 +110,14 @@ def get_news_and_calendar():
             pass
 
     high_impact_events = []
+    event_cutoff = now_utc - timedelta(hours=1)
     try:
         r = requests.get("https://nfs.faireconomy.media/ff_calendar_thisweek.json", timeout=10)
         if r.status_code == 200:
             for ev in r.json():
+                ev_time = parse_event_date(ev.get("date"))
+                if ev_time and ev_time < event_cutoff:
+                    continue
                 if ev.get("impact") == "High" and ev.get("country") in ("USD", "EUR", "GBP", "JPY"):
                     high_impact_events.append({
                         "title": ev.get("title"),
@@ -107,7 +132,7 @@ def get_news_and_calendar():
     headlines.sort(key=lambda h: h["_ts"], reverse=True)
     for h in headlines:
         h.pop("_ts", None)
-    return headlines[:12], high_impact_events[:10]
+    return headlines[:12], high_impact_events[:15]
 
 
 def get_trend_from_df(df, lookback=30):
