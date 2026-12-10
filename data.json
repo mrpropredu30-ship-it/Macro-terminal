@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T00:44:27.140828+00:00",
+  "updated_at": "2026-12-10T00:53:26.895711+00:00",
   "macro": {
     "DXY": {
       "price": 104.583,
@@ -143,18 +143,18 @@
   ],
   "tech": {
     "XAUUSD": {
-      "price": 3845.3,
+      "price": 3839.7,
       "trend_h4": "BULLISH",
-      "confidence_score": 61,
+      "confidence_score": 75,
       "swing_high_h4": 3881.2,
-      "swing_low_h4": 3653.9,
-      "ote_618": 3740.73,
-      "ote_705": 3720.95,
-      "ote_786": 3702.54,
+      "swing_low_h4": 3453.8,
+      "ote_618": 3617.07,
+      "ote_705": 3579.88,
+      "ote_786": 3545.26,
       "fvg_h1": "FVG Haussier H1 [3821.7 - 3841.0]",
-      "sl_ref": 3638.79,
+      "sl_ref": 3438.69,
       "tp1_ref": 3881.2,
-      "tp2_ref": 3943.03,
+      "tp2_ref": 3997.45,
       "sparkline": [
         3806.5,
         3800.0,
@@ -169,11 +169,11 @@
         3793.0,
         3792.2,
         3787.9,
-        3786.4,
+        3786.8,
         3783.6,
         3775.4,
         3786.3,
-        3770.0,
+        3769.6,
         3776.9,
         3801.9,
         3806.1,
@@ -185,155 +185,155 @@
         3805.5,
         3802.1,
         3801.4,
-        3804.0,
-        3817.7,
+        3803.9,
+        3817.6,
         3823.1,
         3811.3,
         3805.6,
-        3810.2,
+        3810.7,
         3815.4,
-        3876.2,
+        3876.7,
         3858.8,
         3847.3,
-        3845.5
+        3839.6
       ],
       "mtf_setups": {
         "H4_M15": {
           "pair": "H4/M15",
-          "price": 3845.3,
+          "price": 3839.7,
           "bias": "BULLISH",
-          "confidence_score": 72,
+          "confidence_score": 62,
           "ob": {
             "type": "OB Haussier",
-            "low": 3852.2,
-            "high": 3865.4
+            "low": 3766.3,
+            "high": 3803.0
           },
           "liq_above": [
-            3847.8,
-            3854.5,
-            3863.4
+            3841.7,
+            3853.5,
+            3865.4
           ],
           "liq_below": [
-            3841.5,
+            3838.7,
             3820.8,
-            3812.2
+            3808.2
           ],
-          "entry_ref": 3845.3,
-          "sl_ref": 3817.77,
-          "tp1_ref": 3854.5,
-          "tp2_ref": 3863.4
+          "entry_ref": 3803.0,
+          "sl_ref": 3733.27,
+          "tp1_ref": 3853.5,
+          "tp2_ref": 3865.4
         },
         "H1_M5": {
           "pair": "H1/M5",
-          "price": 3845.5,
+          "price": 3839.7,
           "bias": "BULLISH",
-          "confidence_score": 50,
+          "confidence_score": 88,
           "ob": {
             "type": "OB Haussier",
             "low": 3836.2,
             "high": 3840.0
           },
           "liq_above": [
-            3848.1,
-            3854.0,
-            3861.3
+            3840.0,
+            3850.1,
+            3859.7
           ],
           "liq_below": [
-            3845.0,
-            3837.8,
-            3812.7
+            3838.7,
+            3813.9,
+            3804.2
           ],
           "entry_ref": 3840.0,
-          "sl_ref": 3827.29,
-          "tp1_ref": 3854.0,
-          "tp2_ref": 3861.3
+          "sl_ref": 3825.88,
+          "tp1_ref": 3850.1,
+          "tp2_ref": 3859.7
         }
       }
     },
     "NAS100": {
-      "price": 26941.0,
-      "trend_h4": "BEARISH",
-      "confidence_score": 66,
+      "price": 26944.2,
+      "trend_h4": "BULLISH",
+      "confidence_score": 67,
       "swing_high_h4": 27792.8,
-      "swing_low_h4": 26310.0,
-      "ote_618": 27226.3,
-      "ote_705": 27355.3,
-      "ote_786": 27475.4,
+      "swing_low_h4": 25027.5,
+      "ote_618": 26083.8,
+      "ote_705": 25843.2,
+      "ote_786": 25619.3,
       "fvg_h1": "FVG Haussier H1 [26657.0 - 26760.2]",
-      "sl_ref": 27902.3,
-      "tp1_ref": 26310.0,
-      "tp2_ref": 25906.7,
+      "sl_ref": 24917.7,
+      "tp1_ref": 27792.8,
+      "tp2_ref": 28544.9,
       "sparkline": [
-        26700.2,
+        26701.0,
         26683.2,
         26644.8,
-        26602.2,
+        26601.8,
         26694.0,
         26678.8,
         26588.0,
         26624.5,
-        26516.5,
+        26518.5,
         26584.5,
-        26706.5,
-        26672.8,
-        26701.8,
-        26716.5,
+        26707.2,
+        26673.5,
+        26702.5,
+        26715.8,
         26685.2,
-        26582.5,
-        26611.8,
-        26643.0,
+        26582.8,
+        26612.8,
+        26641.5,
         26436.0,
         26462.0,
         26433.0,
-        26442.8,
+        26443.0,
         26429.0,
         26506.0,
-        26507.2,
+        26507.0,
         26430.8,
-        26485.5,
+        26486.0,
         26439.5,
         26553.2,
         26603.2,
-        26868.2,
-        26864.0,
-        26733.0,
+        26870.0,
+        26865.2,
+        26732.8,
         26724.8,
-        26803.5,
+        26804.5,
         26729.2,
         26885.5,
         26928.0,
-        26997.2,
-        26941.0
+        26997.5,
+        26944.2
       ],
       "mtf_setups": {
         "H4_M15": {
           "pair": "H4/M15",
-          "price": 26941.0,
-          "bias": "BEARISH",
-          "confidence_score": 52,
+          "price": 26944.2,
+          "bias": "BULLISH",
+          "confidence_score": 54,
           "ob": {
-            "type": "OB Baissier",
-            "low": 26585.5,
-            "high": 26796.8
+            "type": "OB Haussier",
+            "low": 26370.5,
+            "high": 26669.0
           },
           "liq_above": [
             26946.2,
-            26996.0,
-            27049.5
+            27034.2,
+            27120.0
           ],
           "liq_below": [
             26938.5,
-            26883.0,
-            26840.0
+            26856.2,
+            26767.2
           ],
-          "entry_ref": 26941.0,
-          "sl_ref": 27151.2,
-          "tp1_ref": 26840.0,
-          "tp2_ref": 26577.3
+          "entry_ref": 26669.0,
+          "sl_ref": 26123.1,
+          "tp1_ref": 27034.2,
+          "tp2_ref": 27120.0
         },
         "H1_M5": {
           "pair": "H1/M5",
-          "price": 26941.0,
+          "price": 26944.2,
           "bias": "BULLISH",
           "confidence_score": 80,
           "ob": {
@@ -343,144 +343,142 @@
           },
           "liq_above": [
             26946.2,
-            26989.5,
-            27033.8
+            27015.8
           ],
           "liq_below": [
             26938.5,
-            26882.5,
-            26838.8
+            26863.0,
+            26788.5
           ],
-          "entry_ref": 26976.3,
-          "sl_ref": 26887.7,
-          "tp1_ref": 26989.5,
-          "tp2_ref": 27033.8
+          "entry_ref": 26983.0,
+          "sl_ref": 26881.7,
+          "tp1_ref": 27015.8,
+          "tp2_ref": 27081.7
         }
       }
     },
     "BTCUSD": {
-      "price": 49932.0,
-      "trend_h4": "BULLISH",
-      "confidence_score": 42,
-      "swing_high_h4": 51013.0,
-      "swing_low_h4": 40841.0,
-      "ote_618": 44727.0,
-      "ote_705": 43842.0,
-      "ote_786": 43018.0,
-      "fvg_h1": "FVG Haussier H1 [49877.0 - 50346.0]",
-      "sl_ref": 40451.0,
-      "tp1_ref": 51013.0,
-      "tp2_ref": 53780.0,
+      "price": 49794.0,
+      "trend_h4": "BEARISH",
+      "confidence_score": 44,
+      "swing_high_h4": 61415.0,
+      "swing_low_h4": 40876.0,
+      "ote_618": 53569.0,
+      "ote_705": 55356.0,
+      "ote_786": 57020.0,
+      "fvg_h1": "FVG Baissier H1 [50478.0 - 50696.0]",
+      "sl_ref": 61795.0,
+      "tp1_ref": 40876.0,
+      "tp2_ref": 35290.0,
       "sparkline": [
-        47574.0,
-        47596.0,
-        47782.0,
-        47507.0,
-        47529.0,
-        47842.0,
-        47614.0,
-        47624.0,
-        46662.0,
-        46335.0,
-        46241.0,
-        46886.0,
-        47592.0,
-        47661.0,
-        47442.0,
+        47582.0,
+        47780.0,
+        47508.0,
+        47532.0,
+        47845.0,
+        47613.0,
+        47621.0,
+        46694.0,
+        46354.0,
+        46256.0,
+        46885.0,
+        47593.0,
+        47662.0,
+        47440.0,
         47406.0,
         47527.0,
         47284.0,
-        47329.0,
-        47663.0,
-        47006.0,
-        47400.0,
+        47332.0,
+        47666.0,
+        47012.0,
+        47404.0,
+        47517.0,
         47521.0,
-        47521.0,
-        47589.0,
+        47591.0,
         48226.0,
         48511.0,
         48144.0,
         48542.0,
-        48574.0,
+        48560.0,
         49613.0,
-        49594.0,
+        49585.0,
         50572.0,
         50565.0,
-        50674.0,
-        50813.0,
-        50912.0,
-        49930.0,
-        49721.0,
-        49932.0
+        50671.0,
+        50798.0,
+        50913.0,
+        49927.0,
+        50140.0,
+        50144.0,
+        49794.0
       ],
       "mtf_setups": {
         "H4_M15": {
           "pair": "H4/M15",
-          "price": 49932.0,
-          "bias": "BULLISH",
+          "price": 49794.0,
+          "bias": "BEARISH",
           "confidence_score": 42,
           "ob": {
-            "type": "OB Haussier",
-            "low": 49652.0,
-            "high": 49788.0
+            "type": "OB Baissier",
+            "low": 50699.0,
+            "high": 51010.0
           },
           "liq_above": [
-            50039.0,
-            50143.0,
-            50229.0
+            49848.0,
+            50092.0,
+            50358.0
           ],
           "liq_below": [
-            49779.0,
-            49652.0,
-            49521.0
+            49777.0,
+            49512.0,
+            49255.0
           ],
-          "entry_ref": 49788.0,
-          "sl_ref": 49097.0,
-          "tp1_ref": 50143.0,
-          "tp2_ref": 50305.0
+          "entry_ref": 50699.0,
+          "sl_ref": 51680.0,
+          "tp1_ref": 49512.0,
+          "tp2_ref": 49255.0
         },
         "H1_M5": {
           "pair": "H1/M5",
-          "price": 49932.0,
+          "price": 49794.0,
           "bias": "BULLISH",
-          "confidence_score": 42,
+          "confidence_score": 46,
           "ob": {
             "type": "OB Haussier",
-            "low": 49652.0,
-            "high": 49788.0
+            "low": 50144.0,
+            "high": 50199.0
           },
           "liq_above": [
-            50039.0,
-            50116.0,
-            50229.0
+            49796.0,
+            49925.0,
+            50052.0
           ],
           "liq_below": [
-            49841.0,
-            49660.0,
-            49559.0
+            49778.0,
+            49648.0,
+            49499.0
           ],
-          "entry_ref": 49788.0,
-          "sl_ref": 49394.0,
-          "tp1_ref": 50039.0,
-          "tp2_ref": 50116.0
+          "entry_ref": 49794.0,
+          "sl_ref": 49613.0,
+          "tp1_ref": 49925.0,
+          "tp2_ref": 50052.0
         }
       }
     },
     "EURUSD": {
-      "price": 1.08802,
-      "trend_h4": "BULLISH",
-      "confidence_score": 54,
-      "swing_high_h4": 1.08944,
+      "price": 1.08849,
+      "trend_h4": "BEARISH",
+      "confidence_score": 66,
+      "swing_high_h4": 1.09914,
       "swing_low_h4": 1.07956,
-      "ote_618": 1.08334,
-      "ote_705": 1.08248,
-      "ote_786": 1.08168,
+      "ote_618": 1.09166,
+      "ote_705": 1.09337,
+      "ote_786": 1.09495,
       "fvg_h1": "FVG Baissier H1 [1.08755 - 1.08767]",
-      "sl_ref": 1.07878,
-      "tp1_ref": 1.08944,
-      "tp2_ref": 1.09213,
+      "sl_ref": 1.09992,
+      "tp1_ref": 1.07956,
+      "tp2_ref": 1.07424,
       "sparkline": [
-        1.08743,
         1.08648,
         1.08601,
         1.08519,
@@ -518,73 +516,75 @@
         1.08755,
         1.08755,
         1.08861,
-        1.08767,
-        1.08802
+        1.08944,
+        1.08921,
+        1.08849
       ],
       "mtf_setups": {
         "H4_M15": {
           "pair": "H4/M15",
-          "price": 1.08802,
-          "bias": "BULLISH",
-          "confidence_score": 60,
+          "price": 1.08849,
+          "bias": "BEARISH",
+          "confidence_score": 61,
           "ob": {
-            "type": "OB Haussier",
-            "low": 1.08613,
-            "high": 1.08767
+            "type": "OB Baissier",
+            "low": 1.08707,
+            "high": 1.08755
           },
           "liq_above": [
-            1.08814
+            1.08861,
+            1.09146,
+            1.09433
           ],
           "liq_below": [
-            1.0879,
-            1.08625,
-            1.08413
+            1.08838,
+            1.08554,
+            1.08213
           ],
-          "entry_ref": 1.08767,
-          "sl_ref": 1.0843,
-          "tp1_ref": 1.09031,
-          "tp2_ref": 1.0926
+          "entry_ref": 1.08707,
+          "sl_ref": 1.0898,
+          "tp1_ref": 1.08554,
+          "tp2_ref": 1.08213
         },
         "H1_M5": {
           "pair": "H1/M5",
-          "price": 1.08802,
-          "bias": "BEARISH",
-          "confidence_score": 49,
+          "price": 1.08849,
+          "bias": "BULLISH",
+          "confidence_score": 72,
           "ob": {
-            "type": "OB Baissier",
-            "low": 1.08873,
-            "high": 1.08909
+            "type": "OB Haussier",
+            "low": 1.08731,
+            "high": 1.0879
           },
           "liq_above": [
-            1.08826
+            1.08861
           ],
           "liq_below": [
-            1.0879,
-            1.08625,
-            1.08401
+            1.08838,
+            1.08554,
+            1.08237
           ],
-          "entry_ref": 1.08873,
-          "sl_ref": 1.08971,
-          "tp1_ref": 1.08625,
-          "tp2_ref": 1.08401
+          "entry_ref": 1.0879,
+          "sl_ref": 1.08693,
+          "tp1_ref": 1.08861,
+          "tp2_ref": 1.08968
         }
       }
     },
     "GBPUSD": {
-      "price": 1.30363,
-      "trend_h4": "BULLISH",
-      "confidence_score": 58,
-      "swing_high_h4": 1.30623,
+      "price": 1.30407,
+      "trend_h4": "BEARISH",
+      "confidence_score": 70,
+      "swing_high_h4": 1.31351,
       "swing_low_h4": 1.29192,
-      "ote_618": 1.29739,
-      "ote_705": 1.29614,
-      "ote_786": 1.29499,
+      "ote_618": 1.30526,
+      "ote_705": 1.30714,
+      "ote_786": 1.30889,
       "fvg_h1": "FVG Haussier H1 [1.30361 - 1.30434]",
-      "sl_ref": 1.29102,
-      "tp1_ref": 1.30623,
-      "tp2_ref": 1.31013,
+      "sl_ref": 1.31441,
+      "tp1_ref": 1.29192,
+      "tp2_ref": 1.28605,
       "sparkline": [
-        1.29917,
         1.29956,
         1.29892,
         1.29906,
@@ -622,75 +622,75 @@
         1.30431,
         1.3041,
         1.30482,
-        1.30363,
-        1.30363
+        1.30562,
+        1.30504,
+        1.30407
       ],
       "mtf_setups": {
         "H4_M15": {
           "pair": "H4/M15",
-          "price": 1.30363,
-          "bias": "BULLISH",
-          "confidence_score": 60,
+          "price": 1.30407,
+          "bias": "BEARISH",
+          "confidence_score": 79,
           "ob": {
-            "type": "OB Haussier",
-            "low": 1.30202,
-            "high": 1.30354
+            "type": "OB Baissier",
+            "low": 1.30359,
+            "high": 1.3041
           },
           "liq_above": [
-            1.30378,
-            1.30588
+            1.3041,
+            1.30757,
+            1.31108
           ],
           "liq_below": [
-            1.30359,
-            1.30103,
-            1.29894
+            1.30404,
+            1.30047,
+            1.2971
           ],
-          "entry_ref": 1.30354,
-          "sl_ref": 1.29992,
-          "tp1_ref": 1.30588,
-          "tp2_ref": 1.3085
+          "entry_ref": 1.30359,
+          "sl_ref": 1.30665,
+          "tp1_ref": 1.30047,
+          "tp2_ref": 1.2971
         },
         "H1_M5": {
           "pair": "H1/M5",
-          "price": 1.30363,
+          "price": 1.30407,
           "bias": "BEARISH",
-          "confidence_score": 55,
+          "confidence_score": 61,
           "ob": {
             "type": "OB Baissier",
             "low": 1.30446,
             "high": 1.30467
           },
           "liq_above": [
-            1.30365,
-            1.30594
+            1.3041
           ],
           "liq_below": [
-            1.30359,
-            1.30147,
-            1.29948
+            1.30404,
+            1.30071,
+            1.29724
           ],
           "entry_ref": 1.30446,
-          "sl_ref": 1.30527,
-          "tp1_ref": 1.30147,
-          "tp2_ref": 1.29948
+          "sl_ref": 1.30504,
+          "tp1_ref": 1.30071,
+          "tp2_ref": 1.29724
         }
       }
     },
     "USDJPY": {
-      "price": 161.129,
+      "price": 161.06,
       "trend_h4": "BULLISH",
-      "confidence_score": 58,
+      "confidence_score": 59,
       "swing_high_h4": 161.682,
-      "swing_low_h4": 160.142,
-      "ote_618": 160.73,
-      "ote_705": 160.596,
-      "ote_786": 160.472,
+      "swing_low_h4": 159.082,
+      "ote_618": 160.075,
+      "ote_705": 159.849,
+      "ote_786": 159.638,
       "fvg_h1": "FVG Haussier H1 [161.142 - 161.166]",
-      "sl_ref": 160.05,
+      "sl_ref": 158.993,
       "tp1_ref": 161.682,
-      "tp2_ref": 162.101,
+      "tp2_ref": 162.389,
       "sparkline": [
-        160.46,
         160.534,
         160.59,
         160.594,
@@ -728,13 +728,14 @@
         161.187,
         161.224,
         161.155,
-        161.204,
-        161.129
+        161.112,
+        161.119,
+        161.051
       ],
       "mtf_setups": {
         "H4_M15": {
           "pair": "H4/M15",
-          "price": 161.129,
+          "price": 161.06,
           "bias": "BULLISH",
           "confidence_score": 61,
           "ob": {
@@ -743,42 +744,42 @@
             "high": 161.34
           },
           "liq_above": [
-            161.132,
+            161.091,
             161.614
           ],
           "liq_below": [
-            161.127,
-            160.858,
-            160.583
+            161.056,
+            160.647,
+            160.23
           ],
           "entry_ref": 161.34,
-          "sl_ref": 161.001,
+          "sl_ref": 160.954,
           "tp1_ref": 161.614,
-          "tp2_ref": 161.893
+          "tp2_ref": 161.962
         },
         "H1_M5": {
           "pair": "H1/M5",
-          "price": 161.125,
+          "price": 161.06,
           "bias": "BULLISH",
-          "confidence_score": 55,
+          "confidence_score": 57,
           "ob": {
             "type": "OB Haussier",
             "low": 161.025,
             "high": 161.09
           },
           "liq_above": [
-            161.126,
-            161.424,
-            161.682
+            161.09,
+            161.587
           ],
           "liq_below": [
-            161.122,
-            160.858
+            161.059,
+            160.64,
+            160.237
           ],
-          "entry_ref": 161.09,
-          "sl_ref": 160.934,
-          "tp1_ref": 161.424,
-          "tp2_ref": 161.682
+          "entry_ref": 161.069,
+          "sl_ref": 160.95,
+          "tp1_ref": 161.09,
+          "tp2_ref": 161.587
         }
       }
     }
@@ -786,6 +787,6 @@
   "ai_synthesis": {
     "status": "ok",
     "model": "gemini-3.5-flash-lite",
-    "summary": "Voici une analyse macroéconomique et technique concise des principaux actifs, tenant compte du contexte actuel (taux de la Fed relevés à 4,25 %, repli modéré du DXY à 104,58 et détente du US10Y à 4,93 %).\n\n---\n\n### **1. XAUUSD (Or)**\n*   **Macro :** Malgré une Fed agressive et des taux directeurs à 4,25 %, l'or continue de défier la logique traditionnelle grâce aux pressions inflationnistes persistantes et aux incertitudes géopolitiques/tarifaires.\n*   **Technique :** Tendance H4 **Haussière** (Confiance : 61 %).\n    *   *Setup (H4/M15) :* Biais haussier (72%). Point d'entrée potentiel autour des prix actuels (3845 $). \n    *   *Objectifs :* TP1 à 3854,5 $ / TP2 à 3863,4 $ (extension vers le swing high à 3881 $).\n    *   *Stop-Loss :* Sous 3817,77 $.\n\n### **2. NAS100**\n*   **Macro :** Les marchés actions font preuve de résilience (portés notamment par le secteur tech/semi-conducteurs), en dépit des avertissements de la Fed sur de possibles hausses de taux supplémentaires et des craintes liées aux tarifs douaniers.\n*   **Technique :** Tendance H4 **Baissière** de fond (Confiance : 66%), mais rebond court terme.\n    *   *Setup (H1/M5) :* Biais haussier de court terme (80%). Entrée surveillée vers le bloc d'ordres haussier (26 933 - 26 983).\n    *   *Objectifs :* TP1 à 26 989 $ / TP2 à 27 033 $ (avant de potentiellement reprendre la structure baissière H4 vers 26 310 $).\n    *   *Stop-Loss :* Sous 26 887 $.\n\n### **3. BTCUSD (Bitcoin)**\n*   **Macro :** Le Bitcoin subit des pressions baissières et oscille sous les 50k$ (aux alentours de 49 932 $), pénalisé par l'aversion au risque macroéconomique et les menaces de tarifs douaniers de l'administration Trump.\n*   **Technique :** Tendance H4 **Haussière** fragile (Confiance : 42%).\n    *   *Setup (H4/M15) :* Biais haussier (42%). Appui sur l'Order Block haussier (49 652 - 49 788).\n    *   *Objectifs :* TP1 à 50 143 $ / TP2 à 50 305 $ (résistance majeure vers 51 013 $).\n    *   *Stop-Loss :* Sous 49 097 $.\n\n### **4. EURUSD**\n*   **Macro :** Le dollar américain (DXY à 104,58) marque une légère pause, soutenant l'euro avant les publications cruciales de l'IPC américain (CPI) qui orienteront la suite de la politique monétaire.\n*   **Technique :** Tendance H4 **Haussière** (Confiance : 54%).\n    *   *Setup (H4/M15) :* Biais haussier (60%). Entrée potentielle sur l'OB haussier autour de 1,0876.\n    *   *Objectifs :* TP1 à 1,0903 / TP2 à 1,0926.\n    *   *Stop-Loss :* Sous 1,0843.\n\n### **5. GBPUSD**\n*   **Macro :** Évoluant de concert avec la faiblesse relative du billet vert, la livre sterling tire profit d'un contexte domestique résilient face à un dollar sous surveillance.\n*   **Technique :** Tendance H4 **Haussière** (Confiance : 58%).\n    *   *Setup (H4/M15) :* Biais haussier (60%). Le prix teste la zone de l'Order Block (1,3020 - 1,3035).\n    *   *Objectifs :* TP1 à 1,3058 / TP2 à 1,3085.\n    *   *Stop-Loss :* Sous 1,2999.\n\n### **6. USDJPY**\n*   **Macro :** Le dollar reste fort face au yen, maintenu par le différentiel de taux persistant entre les États-Unis (Fed à 4,25 %) et une Banque du Japon (BoJ) historiquement prudente.\n*   **Technique :** Tendance H4 **Haussière** (Confiance : 58%).\n    *   *Setup (H4/M15) :* Biais haussier (61%). Poursuite de la dynamique au-dessus des 161,00.\n    *   *Objectifs :* TP1 à 161,61 / TP2 à 161,89 (test du swing high à 161,68).\n    *   *Stop-Loss :* Sous 161,00.\n\n---\n*Note de gestion du risque : Soyez particulièrement vigilants aux publications imminentes des chiffres de l'inflation américaine (CPI) qui risquent de provoquer de fortes volatilités sur l'ensemble de ces marchés.*"
+    "summary": "### 📊 Analyse Macroéconomique Globale\n\n* **Contexte monétaire & Taux :** La Fed a relevé son taux directeur à **4,25%** (contre 4,00% précédemment) tout en avertissant sur de futures hausses potentielles face à une inflation persistante (CPI y/y anticipé à 3,7%). Malgré ce ton hawkish, le rendement du 10 ans américain recule légèrement (**4,937%**, -1,54%) et le DXY fléchit à **104,583** (-0,17%).\n* **Sentiment de marché :** Le VIX chute nettement à **20,71** (-6,8%), traduisant une baisse de la volatilité à court terme, bien que les menaces de tarifs douaniers (Trump) et les incertitudes sur la croissance pèsent sur l'appétit pour le risque global.\n\n---\n\n### 🪙 Analyse Technique par Actif\n\n#### 1. XAUUSD (Or)\n* **Macro :** Profitant d'une légère faiblesse du DXY et d'une demande de valeur refuge malgré un ton restrictif de la Fed.\n* **Technique :** Tendance H4 **BULLISH** (Confiance : 75%). Le prix évolue autour de 3839.7 avec un FVG haussier en H1 [3821.7 - 3841.0].\n* **Stratégie (H1/M5) :** Biais Haussier (Confiance : 88%). \n  * *Zone d'entrée (OB) :* ~3840.0\n  * *Stop Loss :* 3825.88\n  * *Take Profits :* TP1 : 3850.1 / TP2 : 3859.7\n\n#### 2. NAS100 (Nasdaq)\n* **Macro :** Soutenu par la résilience des technologiques (ex: Micron) malgré les avertissements de la Fed sur les taux.\n* **Technique :** Tendance H4 **BULLISH** (Confiance : 67%). Support dynamique solide avec un FVG haussier H1 [26657.0 - 26760.2].\n* **Stratégie (H1/M5) :** Biais Haussier (Confiance : 80%).\n  * *Zone d'entrée (OB) :* ~26983.0\n  * *Stop Loss :* 26881.7\n  * *Take Profits :* TP1 : 27015.8 / TP2 : 27081.7\n\n#### 3. BTCUSD (Bitcoin)\n* **Macro :** Soumis à des pressions baissières en raison des craintes liées aux tarifs douaniers et à un climat de risk-off global.\n* **Technique :** Tendance H4 **BEARISH** (Confiance : 44%). Le prix consolide autour de 49,794 $ sous un FVG baissier H1 [50478.0 - 50696.0].\n* **Stratégie (H4/M15) :** Biais Baissier (Confiance : 42%).\n  * *Zone d'entrée (OB) :* ~50699.0\n  * *Stop Loss :* 51680.0\n  * *Take Profits :* TP1 : 49512.0 / TP2 : 49255.0\n\n#### 4. EURUSD\n* **Macro :** Pression baissière générale en amont des chiffres de l'inflation américaine (CPI) et dans l'attente des discours de la BCE (Hernandez de Cos).\n* **Technique :** Tendance H4 **BEARISH** (Confiance : 66%). Évolue à 1.08849 sous des zones de résistance institutionnelles.\n* **Stratégie (H4/M15) :** Biais Baissier (Confiance : 61%).\n  * *Zone d'entrée (OB) :* ~1.08707 / 1.08755\n  * *Stop Loss :* 1.0898\n  * *Take Profits :* TP1 : 1.08554 / TP2 : 1.08213\n\n#### 5. GBPUSD\n* **Macro :** Sensible aux fluctuations du dollar et au contexte macroéconomique européen/britannique incertain.\n* **Technique :** Tendance H4 **BEARISH** (Confiance : 70%). Le prix stagne à 1.30407, testant des zones de rechargement.\n* **Stratégie (H4/M15) :** Biais Baissier (Confiance : 79%).\n  * *Zone d'entrée (OB) :* ~1.30359\n  * *Stop Loss :* 1.30665\n  * *Take Profits :* TP1 : 1.30047 / TP2 : 1.2971\n\n#### 6. USDJPY\n* **Macro :** Porté par le différentiel de taux persistant entre les États-Unis et le Japon, maintenant le dollar fort face au yen.\n* **Technique :** Tendance H4 **BULLISH** (Confiance : 59%). Évolue à 161.06, proche des récents sommets.\n* **Stratégie (H1/M5) :** Biais Haussier (Confiance : 57%).\n  * *Zone d'entrée (OB) :* ~161.069\n  * *Stop Loss :* 160.95\n  * *Take Profits :* TP1 : 161.09 / TP2 : 161.587"
   }
 }
