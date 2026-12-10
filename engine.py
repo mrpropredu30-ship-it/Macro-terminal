@@ -566,10 +566,9 @@ def generate_ai_synthesis(macro, headlines, events, tech):
 
     models = [
         "gemini-3.5-flash-lite",
-        "gemini-3.8-flash",
         "gemini-3.5-flash",
-        "gemini-2.5-flash",
     ]
+    first_error = None
     last_error = "Erreur synthèse IA lors de l'appel API"
 
     for model_name in models:
@@ -587,11 +586,17 @@ def generate_ai_synthesis(macro, headlines, events, tech):
                 err_msg = resp.json().get("error", {}).get("message", "")
             except Exception:
                 err_msg = ""
-            last_error = f"Erreur synthèse IA (HTTP {resp.status_code} sur {model_name}) : {err_msg}".strip()
+            err_text = f"Erreur synthèse IA (HTTP {resp.status_code} sur {model_name}) : {err_msg}".strip()
+            if first_error is None:
+                first_error = err_text
+            last_error = err_text
         except Exception as e:
-            last_error = f"Erreur synthèse IA ({model_name}) : {e}"
+            err_text = f"Erreur synthèse IA ({model_name}) : {e}"
+            if first_error is None:
+                first_error = err_text
+            last_error = err_text
 
-    return {"status": "error", "summary": last_error}
+    return {"status": "error", "summary": first_error or last_error}
 
 
 def main():
