@@ -499,6 +499,7 @@
   <script>
     const STORAGE_KEY = "alpha_terminal_setup_state_v1";
     const STALE_MINUTES_THRESHOLD = 60;
+    const REFRESH_INTERVAL_MS = 60000;
 
     const ASSET_NAMES = {
       XAUUSD: "Or (XAUUSD)",
@@ -605,25 +606,33 @@
     function updateWinrateSummary() {
       let wins = 0;
       let losses = 0;
-      let watched = 0;
-      let entered = 0;
-      Object.values(savedChecks).forEach((flags) => {
+      const perAsset = {};
+
+      Object.entries(savedChecks).forEach(([setupKey, flags]) => {
         if (!flags) return;
-        if (flags.tp) wins += 1;
-        if (flags.sl) losses += 1;
-        if (flags.watched) watched += 1;
-        if (flags.entered) entered += 1;
+        const sym = setupKey.split("::")[0] || "AUTRE";
+        if (!perAsset[sym]) perAsset[sym] = { w: 0, l: 0 };
+        if (flags.tp) {
+          wins += 1;
+          perAsset[sym].w += 1;
+        }
+        if (flags.sl) {
+          losses += 1;
+          perAsset[sym].l += 1;
+        }
       });
+
       const total = wins + losses;
       const pct = total > 0 ? Math.round((wins / total) * 100) : 0;
-      const extra = [];
-      if (watched > 0) extra.push(`surveillés: ${watched}`);
-      if (entered > 0) extra.push(`entrés: ${entered}`);
-      const suffix = extra.length ? ` • ${extra.join(" • ")}` : "";
+      const assetParts = Object.entries(perAsset)
+        .filter(([, st]) => st.w + st.l > 0)
+        .map(([sym, st]) => `${sym}: ${st.w}/${st.w + st.l}`);
+
+      const detail = assetParts.length ? ` (${assetParts.join(", ")})` : "";
       document.getElementById("winrate-badge").textContent =
         total > 0
-          ? `Suivi : ${wins}/${total} (${pct}%)${suffix}`
-          : `Suivi : 0 validé${suffix}`;
+          ? `Suivi : ${wins}/${total} (${pct}%)${detail}`
+          : "Suivi : 0 validé";
     }
 
     function renderMacro(macro) {
@@ -784,11 +793,21 @@
           const row = e.target.closest(".tracker-row");
           const setupKey = row.getAttribute("data-setup-key");
           const field = e.target.getAttribute("data-field");
-          savedChecks[setupKey] = Object.assign(
+          const checked = e.target.checked;
+
+          const nextFlags = Object.assign(
             { watched: false, entered: false, tp: false, sl: false },
             savedChecks[setupKey] || {},
-            { [field]: e.target.checked }
+            { [field]: checked }
           );
+
+          if (field === "tp" && checked) {
+            nextFlags.sl = false;
+          } else if (field === "sl" && checked) {
+            nextFlags.tp = false;
+          }
+
+          savedChecks[setupKey] = nextFlags;
           persistChecks();
           updateWinrateSummary();
           renderSetups(stateData && stateData.tech);
@@ -859,8 +878,13 @@
         stateData = await res.json();
         renderAll();
       } catch (err) {
-        document.getElementById("freshness-badge").textContent = "Erreur chargement data.json";
-        document.getElementById("freshness-badge").className = "badge stale";
+        const badge = document.getElementById("freshness-badge");
+        if (!stateData) {
+          badge.textContent = "Erreur chargement data.json";
+          badge.className = "badge stale";
+        } else {
+          updateFreshnessBadge(stateData.updated_at);
+        }
       }
     }
 
@@ -877,10 +901,8 @@
 
     loadData();
     setInterval(() => {
-      if (stateData && stateData.updated_at) {
-        updateFreshnessBadge(stateData.updated_at);
-      }
-    }, 30000);
+      loadData();
+    }, REFRESH_INTERVAL_MS);
   </script>
 </body>
 </html>
