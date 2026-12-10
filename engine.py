@@ -82,7 +82,7 @@ def get_news_and_calendar():
     return headlines[:12], high_impact_events[:10]
 
 
-def get_trend_from_df(df, lookback=45):
+def get_trend_from_df(df, lookback=30):
     if df is None or df.empty:
         return "BULLISH"
     recent = df.tail(lookback)
@@ -110,11 +110,11 @@ def compute_atr(df, period=14, fallback=1.0):
 
 
 def find_order_block(df, direction, decimals, atr=None):
-    """Détecte un Order Block marqué et profond avant une impulsion significative."""
-    if df is None or len(df) < 8:
+    """Détecte le dernier Order Block cohérent avec la tendance."""
+    if df is None or len(df) < 6:
         return None
 
-    sub = df.tail(80).reset_index(drop=True)
+    sub = df.tail(50).reset_index(drop=True)
     highs = sub["High"].astype(float).tolist()
     lows = sub["Low"].astype(float).tolist()
     opens = sub["Open"].astype(float).tolist()
@@ -124,37 +124,20 @@ def find_order_block(df, direction, decimals, atr=None):
         span_all = max(highs) - min(lows)
         atr = max(span_all * 0.03, 10 ** (-decimals))
 
-    min_impulse = max(atr * 0.9, 10 ** (-decimals) * 4)
-
-    fallback_ob = None
-    start_idx = max(1, len(sub) - 45)
-
     if direction == "BULLISH":
-        for i in range(len(sub) - 3, start_idx, -1):
+        for i in range(len(sub) - 3, 1, -1):
             is_bear_candle = closes[i] < opens[i]
-            candle_range = highs[i] - lows[i]
-            impulsive_move = (
-                (highs[i + 1] - lows[i] >= min_impulse and closes[i + 1] > highs[i])
-                or (i + 2 < len(sub) and (highs[i + 2] - lows[i] >= min_impulse and closes[i + 2] > highs[i]))
+            impulsive_move = (highs[i + 1] > highs[i] and closes[i + 1] > highs[i]) or (
+                i + 2 < len(sub) and closes[i + 2] > highs[i]
             )
-            if is_bear_candle and impulsive_move and candle_range >= atr * 0.25:
-                ob_candidate = {
+            if is_bear_candle and impulsive_move:
+                return {
                     "type": "OB Haussier",
                     "low": round(lows[i], decimals),
                     "high": round(highs[i], decimals),
                 }
-                if fallback_ob is None:
-                    fallback_ob = ob_candidate
-                if (highs[i + 1] - lows[i]) >= atr * 1.35 or (
-                    i + 2 < len(sub) and (highs[i + 2] - lows[i]) >= atr * 1.35
-                ):
-                    return ob_candidate
-
-        if fallback_ob is not None:
-            return fallback_ob
-
-        deep_slice = sub.tail(45)
-        min_i = int(deep_slice["Low"].astype(float).idxmin())
+        idx = max(0, len(sub) - 20)
+        min_i = idx + min(range(len(sub[idx:])), key=lambda k: lows[idx + k])
         return {
             "type": "OB Haussier",
             "low": round(lows[min_i], decimals),
@@ -162,31 +145,19 @@ def find_order_block(df, direction, decimals, atr=None):
         }
 
     else:
-        for i in range(len(sub) - 3, start_idx, -1):
+        for i in range(len(sub) - 3, 1, -1):
             is_bull_candle = closes[i] > opens[i]
-            candle_range = highs[i] - lows[i]
-            impulsive_move = (
-                (highs[i] - lows[i + 1] >= min_impulse and closes[i + 1] < lows[i])
-                or (i + 2 < len(sub) and (highs[i] - lows[i + 2] >= min_impulse and closes[i + 2] < lows[i]))
+            impulsive_move = (lows[i + 1] < lows[i] and closes[i + 1] < lows[i]) or (
+                i + 2 < len(sub) and closes[i + 2] < lows[i]
             )
-            if is_bull_candle and impulsive_move and candle_range >= atr * 0.25:
-                ob_candidate = {
+            if is_bull_candle and impulsive_move:
+                return {
                     "type": "OB Baissier",
                     "low": round(lows[i], decimals),
                     "high": round(highs[i], decimals),
                 }
-                if fallback_ob is None:
-                    fallback_ob = ob_candidate
-                if (highs[i] - lows[i + 1]) >= atr * 1.35 or (
-                    i + 2 < len(sub) and (highs[i] - lows[i + 2]) >= atr * 1.35
-                ):
-                    return ob_candidate
-
-        if fallback_ob is not None:
-            return fallback_ob
-
-        deep_slice = sub.tail(45)
-        max_i = int(deep_slice["High"].astype(float).idxmax())
+        idx = max(0, len(sub) - 20)
+        max_i = idx + max(range(len(sub[idx:])), key=lambda k: highs[idx + k])
         return {
             "type": "OB Baissier",
             "low": round(lows[max_i], decimals),
@@ -195,12 +166,12 @@ def find_order_block(df, direction, decimals, atr=None):
 
 
 def find_liquidity_levels(df_htf, df_ltf, current_price, decimals, atr_ltf=None):
-    """Extrait des pools de liquidité profonds au-dessus et en-dessous du prix actuel."""
+    """Extrait les niveaux de liquidité au-dessus et en-dessous du prix actuel."""
     candidates_high = []
     candidates_low = []
 
     if df_htf is not None and len(df_htf) >= 4:
-        recent_htf = df_htf.tail(60)
+        recent_htf = df_htf.tail(35)
         for h in recent_htf["High"].astype(float).tolist():
             if h > current_price:
                 candidates_high.append(round(h, decimals))
@@ -209,7 +180,7 @@ def find_liquidity_levels(df_htf, df_ltf, current_price, decimals, atr_ltf=None)
                 candidates_low.append(round(l, decimals))
 
     if df_ltf is not None and len(df_ltf) >= 4:
-        recent_ltf = df_ltf.tail(90)
+        recent_ltf = df_ltf.tail(50)
         for h in recent_ltf["High"].astype(float).tolist():
             if h > current_price:
                 candidates_high.append(round(h, decimals))
@@ -217,8 +188,8 @@ def find_liquidity_levels(df_htf, df_ltf, current_price, decimals, atr_ltf=None)
             if l < current_price:
                 candidates_low.append(round(l, decimals))
 
-    atr_tol = (atr_ltf * 0.45) if (atr_ltf and atr_ltf > 0) else 0
-    tol = max(current_price * 0.0025, atr_tol, 10 ** (-decimals) * 3)
+    atr_tol = (atr_ltf * 0.35) if (atr_ltf and atr_ltf > 0) else 0
+    tol = max(current_price * 0.0018, atr_tol, 10 ** (-decimals) * 2)
 
     def cluster(levels, reverse=False):
         sorted_lvls = sorted(set(levels), reverse=reverse)
@@ -237,7 +208,7 @@ def find_liquidity_levels(df_htf, df_ltf, current_price, decimals, atr_ltf=None)
 
 
 def score_setup(sym, bias, htf_trend, ltf_trend, price, ob_low, ob_high, sl_ref, tp1_ref, macro):
-    """Calcule un indice de confiance sur 100 spécifique à un setup HTF/LTF."""
+    """Calcule un indice de confiance sur 100 spécifique au setup H4/M15."""
     score = 0
 
     if htf_trend == ltf_trend == bias:
@@ -291,65 +262,70 @@ def score_setup(sym, bias, htf_trend, ltf_trend, price, ob_low, ob_high, sl_ref,
     return max(0, min(100, int(round(score))))
 
 
-def compute_mtf_setup(sym, df_htf, df_ltf, htf_label, ltf_label, decimals, macro):
-    """Calcule un setup Liquidité + Order Block profonds + score de confiance sur paire HTF/LTF."""
+def compute_mtf_setup(sym, df_htf, df_ltf, htf_label, ltf_label, decimals, macro, anchor):
+    """Calcule le setup H4/M15 aligné sur le biais et la structure de référence de l'actif."""
     if df_htf is None or df_ltf is None or df_htf.empty or df_ltf.empty:
         return {"error": f"Données {htf_label}/{ltf_label} indisponibles"}
 
-    current_price = float(df_ltf["Close"].iloc[-1])
-
-    recent_htf = df_htf.tail(60)
-    swing_high = float(recent_htf["High"].max())
-    swing_low = float(recent_htf["Low"].min())
-    idx_high = recent_htf["High"].idxmax()
-    idx_low = recent_htf["Low"].idxmin()
-
-    direction = "BULLISH" if idx_low < idx_high else "BEARISH"
+    current_price = float(anchor["price"])
+    direction = anchor["trend_h4"]
     htf_trend = direction
-    ltf_trend = get_trend_from_df(df_ltf, lookback=50)
+    ltf_trend = get_trend_from_df(df_ltf, lookback=30)
 
-    atr_ltf = compute_atr(df_ltf, period=14, fallback=max((swing_high - swing_low) * 0.03, 10 ** (-decimals)))
+    atr_ltf = compute_atr(df_ltf, period=14, fallback=max((anchor["swing_high_h4"] - anchor["swing_low_h4"]) * 0.03, 10 ** (-decimals)))
     ob = find_order_block(df_ltf, direction, decimals, atr=atr_ltf)
     liq_above, liq_below = find_liquidity_levels(df_htf, df_ltf, current_price, decimals, atr_ltf=atr_ltf)
 
-    min_step = max(atr_ltf * 0.4, 10 ** (-decimals) * 3)
+    min_step = max(atr_ltf * 0.35, 10 ** (-decimals) * 3)
 
     if direction == "BULLISH":
-        ob_low = ob["low"] if ob else round(current_price - atr_ltf * 2.0, decimals)
-        ob_high = ob["high"] if ob else round(current_price - atr_ltf * 0.6, decimals)
+        ote_low = min(anchor["ote_618"], anchor["ote_786"])
+        ote_high = max(anchor["ote_618"], anchor["ote_786"])
+        ob_low = ob["low"] if ob else ote_low
+        ob_high = ob["high"] if ob else ote_high
         low_clean = round(min(ob_low, ob_high), decimals)
         high_clean = round(max(ob_low, ob_high), decimals)
 
         valid_above = [lvl for lvl in liq_above if lvl > current_price + min_step]
-        tp1_candidate = valid_above[0] if valid_above else round(max(current_price + atr_ltf * 2.0, swing_high), decimals)
-        tp2_candidate = valid_above[1] if len(valid_above) > 1 else round(max(tp1_candidate + atr_ltf * 1.8, swing_high), decimals)
+        tp1_target = float(anchor["tp1_ref"]) if float(anchor["tp1_ref"]) > current_price + min_step else (
+            valid_above[0] if valid_above else round(current_price + atr_ltf * 1.5, decimals)
+        )
+        tp2_target = float(anchor["tp2_ref"]) if float(anchor["tp2_ref"]) > tp1_target + min_step else (
+            valid_above[1] if len(valid_above) > 1 else round(tp1_target + atr_ltf * 1.2, decimals)
+        )
 
-        entry_ref = min(high_clean, round(tp1_candidate - min_step, decimals))
-        if entry_ref <= low_clean:
-            entry_ref = round(min(current_price, tp1_candidate - min_step), decimals)
-        entry_ref = round(entry_ref, decimals)
+        entry_candidate = anchor["ote_705"] if (min_step < tp1_target - anchor["ote_705"]) else min(high_clean, tp1_target - min_step)
+        entry_ref = round(min(entry_candidate, tp1_target - min_step), decimals)
+        if entry_ref <= 0:
+            entry_ref = round(min(current_price, tp1_target - min_step), decimals)
 
-        sl_ref = round(min(low_clean, entry_ref) - atr_ltf * 1.4, decimals)
-        tp1_ref = round(max(tp1_candidate, entry_ref + min_step), decimals)
-        tp2_ref = round(max(tp2_candidate, tp1_ref + min_step), decimals)
+        sl_candidate = float(anchor["sl_ref"]) if float(anchor["sl_ref"]) < entry_ref else round(min(low_clean, entry_ref) - atr_ltf * 1.2, decimals)
+        sl_ref = round(min(sl_candidate, entry_ref - min_step), decimals)
+        tp1_ref = round(max(tp1_target, entry_ref + min_step), decimals)
+        tp2_ref = round(max(tp2_target, tp1_ref + min_step), decimals)
     else:
-        ob_low = ob["low"] if ob else round(current_price + atr_ltf * 0.6, decimals)
-        ob_high = ob["high"] if ob else round(current_price + atr_ltf * 2.0, decimals)
+        ote_low = min(anchor["ote_618"], anchor["ote_786"])
+        ote_high = max(anchor["ote_618"], anchor["ote_786"])
+        ob_low = ob["low"] if ob else ote_low
+        ob_high = ob["high"] if ob else ote_high
         low_clean = round(min(ob_low, ob_high), decimals)
         high_clean = round(max(ob_low, ob_high), decimals)
 
         valid_below = [lvl for lvl in liq_below if lvl < current_price - min_step]
-        tp1_candidate = valid_below[0] if valid_below else round(min(current_price - atr_ltf * 2.0, swing_low), decimals)
-        tp2_candidate = valid_below[1] if len(valid_below) > 1 else round(min(tp1_candidate - atr_ltf * 1.8, swing_low), decimals)
+        tp1_target = float(anchor["tp1_ref"]) if float(anchor["tp1_ref"]) < current_price - min_step else (
+            valid_below[0] if valid_below else round(current_price - atr_ltf * 1.5, decimals)
+        )
+        tp2_target = float(anchor["tp2_ref"]) if float(anchor["tp2_ref"]) < tp1_target - min_step else (
+            valid_below[1] if len(valid_below) > 1 else round(tp1_target - atr_ltf * 1.2, decimals)
+        )
 
-        entry_ref = max(low_clean, round(tp1_candidate + min_step, decimals))
-        if entry_ref >= high_clean:
-            entry_ref = round(max(current_price, tp1_candidate + min_step), decimals)
-        entry_ref = round(entry_ref, decimals)
+        entry_candidate = anchor["ote_705"] if (min_step < anchor["ote_705"] - tp1_target) else max(low_clean, tp1_target + min_step)
+        entry_ref = round(max(entry_candidate, tp1_target + min_step), decimals)
 
-        sl_ref = round(max(high_clean, entry_ref) + atr_ltf * 1.4, decimals)
-        tp1_ref = round(min(tp1_candidate, entry_ref - min_step), decimals)
-        tp2_ref = round(min(tp2_candidate, tp1_ref - min_step), decimals)
+        sl_candidate = float(anchor["sl_ref"]) if float(anchor["sl_ref"]) > entry_ref else round(max(high_clean, entry_ref) + atr_ltf * 1.2, decimals)
+        sl_ref = round(max(sl_candidate, entry_ref + min_step), decimals)
+        tp1_ref = round(min(tp1_target, entry_ref - min_step), decimals)
+        tp2_ref = round(min(tp2_target, tp1_ref - min_step), decimals)
 
     confidence = score_setup(
         sym=sym,
@@ -384,24 +360,28 @@ def compute_mtf_setup(sym, df_htf, df_ltf, htf_label, ltf_label, decimals, macro
 
 
 def analyze_technicals(sym, ticker, decimals, macro):
-    df_h4 = yf.download(ticker, period="60d", interval="4h", progress=False)
-    df_h1 = yf.download(ticker, period="20d", interval="1h", progress=False)
-    df_m15 = yf.download(ticker, period="10d", interval="15m", progress=False)
-    df_m5 = yf.download(ticker, period="5d", interval="5m", progress=False)
+    df_h4 = yf.download(ticker, period="30d", interval="4h", progress=False)
+    df_h1 = yf.download(ticker, period="10d", interval="1h", progress=False)
+    df_m15 = yf.download(ticker, period="5d", interval="15m", progress=False)
 
-    for df in [df_h4, df_h1, df_m15, df_m5]:
+    for df in [df_h4, df_h1, df_m15]:
         if isinstance(df.columns, pd.MultiIndex):
             df.columns = df.columns.get_level_values(0)
 
     current_price = float(df_m15["Close"].iloc[-1])
 
-    recent_h4 = df_h4.tail(60)
+    recent_h4 = df_h4.tail(30)
     swing_high = float(recent_h4["High"].max())
     swing_low = float(recent_h4["Low"].min())
     idx_high = recent_h4["High"].idxmax()
     idx_low = recent_h4["Low"].idxmin()
 
-    atr_h1 = compute_atr(df_h1, period=14, fallback=max((swing_high - swing_low) * 0.03, 10 ** (-decimals)))
+    tr = pd.concat([
+        df_h1["High"] - df_h1["Low"],
+        (df_h1["High"] - df_h1["Close"].shift()).abs(),
+        (df_h1["Low"] - df_h1["Close"].shift()).abs(),
+    ], axis=1).max(axis=1)
+    atr_h1 = float(tr.rolling(14).mean().iloc[-1])
 
     rng = swing_high - swing_low
     if idx_low < idx_high:
@@ -436,13 +416,25 @@ def analyze_technicals(sym, ticker, decimals, macro):
 
     sparkline = [round(float(x), decimals) for x in df_h1["Close"].tail(40).tolist()]
 
-    setup_h4_m15 = compute_mtf_setup(sym, df_h4, df_m15, "H4", "M15", decimals, macro)
-    setup_h1_m5 = compute_mtf_setup(sym, df_h1, df_m5, "H1", "M5", decimals, macro)
+    anchor = {
+        "price": round(current_price, decimals),
+        "trend_h4": trend_h4,
+        "swing_high_h4": round(swing_high, decimals),
+        "swing_low_h4": round(swing_low, decimals),
+        "ote_618": round(ote_618, decimals),
+        "ote_705": round(ote_705, decimals),
+        "ote_786": round(ote_786, decimals),
+        "sl_ref": round(sl_ref, decimals),
+        "tp1_ref": round(tp1_ref, decimals),
+        "tp2_ref": round(tp2_ref, decimals),
+    }
 
-    score_h4 = setup_h4_m15.get("confidence_score") if isinstance(setup_h4_m15, dict) else None
-    score_h1 = setup_h1_m5.get("confidence_score") if isinstance(setup_h1_m5, dict) else None
-    valid_scores = [s for s in (score_h4, score_h1) if isinstance(s, (int, float))]
-    confidence_score = int(round(sum(valid_scores) / len(valid_scores))) if valid_scores else 50
+    setup_h4_m15 = compute_mtf_setup(sym, df_h4, df_m15, "H4", "M15", decimals, macro, anchor)
+    confidence_score = (
+        int(setup_h4_m15["confidence_score"])
+        if isinstance(setup_h4_m15, dict) and isinstance(setup_h4_m15.get("confidence_score"), (int, float))
+        else 50
+    )
 
     return {
         "price": round(current_price, decimals),
@@ -460,7 +452,6 @@ def analyze_technicals(sym, ticker, decimals, macro):
         "sparkline": sparkline,
         "mtf_setups": {
             "H4_M15": setup_h4_m15,
-            "H1_M5": setup_h1_m5,
         },
     }
 
