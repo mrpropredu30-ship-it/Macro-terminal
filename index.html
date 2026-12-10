@@ -209,10 +209,15 @@
     }
 
     .mt5-price-line {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--accent);
-      margin-top: 2px;
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-top: 4px;
       font-variant-numeric: tabular-nums;
     }
 
@@ -384,9 +389,15 @@
     }
 
     .kv-sub {
-      font-size: 0.72rem;
-      color: var(--muted);
-      margin-top: 2px;
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 2px 6px;
+      border-radius: 5px;
+      margin-top: 4px;
       font-variant-numeric: tabular-nums;
     }
 
@@ -398,19 +409,28 @@
       margin-top: 10px;
       padding-top: 8px;
       border-top: 1px solid rgba(37, 46, 64, 0.7);
-      font-size: 0.76rem;
+      font-size: 0.77rem;
       font-variant-numeric: tabular-nums;
     }
 
     .fibo-col {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 4px;
       color: var(--muted);
     }
 
     .fibo-col strong {
       color: var(--text);
+    }
+
+    .mt5-inline {
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.13);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-weight: 700;
     }
 
     .sweet-highlight {
@@ -419,10 +439,11 @@
     }
 
     .mtf-meta {
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       color: var(--muted);
       margin-top: 9px;
       word-break: break-word;
+      font-variant-numeric: tabular-nums;
     }
 
     .offset-row {
@@ -562,7 +583,6 @@
       USDJPY: "Dollar / Yen"
     };
 
-    // Offsets par défaut calibrés sur tes captures MT5 (Bid - Terminal)
     const DEFAULT_OFFSETS = {
       XAUUSD: -34.11,
       NAS100: -94.36,
@@ -836,6 +856,7 @@
         const tp1Val = setup.tp1_ref ?? data.tp1_ref ?? "—";
         const tp2Val = setup.tp2_ref ?? data.tp2_ref ?? "—";
         const sweetVal = data.ote_705 ?? "—";
+        const entryRefVal = setup.entry_ref ?? "—";
         const rr = setup.rr_tp1 != null ? `1:${setup.rr_tp1}` : "—";
         const sparklineSvg = buildSparklineSvg(data.sparkline, isBull);
         const eventAlert = getUpcomingEventForAsset(sym, events);
@@ -846,6 +867,11 @@
         const tp1Adj = applyOffset(tp1Val, offset, decimals);
         const tp2Adj = applyOffset(tp2Val, offset, decimals);
         const sweetAdj = applyOffset(sweetVal, offset, decimals);
+        const entryRefAdj = applyOffset(entryRefVal, offset, decimals);
+
+        const obText = setup.ob
+          ? `${setup.ob.type} [${setup.ob.low} - ${setup.ob.high}] <span class="mt5-inline">MT5: [${applyOffset(setup.ob.low, offset, decimals)} - ${applyOffset(setup.ob.high, offset, decimals)}]</span>`
+          : "—";
 
         return `
           <div class="card">
@@ -906,18 +932,18 @@
 
               <div class="fibo-footer">
                 <div class="fibo-col">
-                  <div>0.618 : <strong>${data.ote_618 ?? "—"}</strong></div>
-                  <div>0.786 : <strong>${data.ote_786 ?? "—"}</strong></div>
+                  <div>0.618 : <strong>${data.ote_618 ?? "—"}</strong> <span class="mt5-inline">MT5: ${ote618Adj}</span></div>
+                  <div>0.786 : <strong>${data.ote_786 ?? "—"}</strong> <span class="mt5-inline">MT5: ${ote786Adj}</span></div>
                 </div>
                 <div class="fibo-col" style="text-align:right;">
-                  <div>0.705 (Sweet) : <strong class="sweet-highlight">${sweetVal}</strong> (MT5: ${sweetAdj})</div>
+                  <div>0.705 (Sweet) : <strong class="sweet-highlight">${sweetVal}</strong> <span class="mt5-inline">MT5: ${sweetAdj}</span></div>
                   <div>R:R (TP1) : <strong>${rr}</strong></div>
                 </div>
               </div>
             </div>
 
             <div class="mtf-meta">
-              OB M15 : ${setup.ob ? `${setup.ob.type} [${setup.ob.low} - ${setup.ob.high}]` : "—"} • Entrée réf. : <strong>${setup.entry_ref ?? "—"}</strong> • ID : <code>${key}</code>
+              OB M15 : ${obText} • Entrée réf. : <strong>${entryRefVal}</strong> <span class="mt5-inline">MT5: ${entryRefAdj}</span> • ID : <code>${key}</code>
             </div>
 
             <div class="offset-row">
