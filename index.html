@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alpha Terminal — H4/M15</title>
+  <title>Alpha Terminal</title>
   <style>
     :root {
       --bg: #0b0e14;
       --card: #131822;
-      --card-2: #19202e;
+      --card-2: #181f2c;
+      --card-3: #10151e;
       --border: #252e40;
       --text: #e6edf7;
       --muted: #8b9bb4;
@@ -16,6 +17,7 @@
       --green: #22c55e;
       --red: #ef4444;
       --amber: #f59e0b;
+      --purple: #a855f7;
     }
 
     * {
@@ -53,16 +55,16 @@
     }
 
     .brand {
-      font-weight: 700;
+      font-weight: 800;
       font-size: 1rem;
-      letter-spacing: 0.3px;
-      color: var(--accent);
+      letter-spacing: 0.4px;
+      color: var(--text);
     }
 
     .badge {
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 4px 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 9px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--card-2);
@@ -72,7 +74,7 @@
     .badge.fresh {
       border-color: rgba(34, 197, 94, 0.45);
       color: #86efac;
-      background: rgba(34, 197, 94, 0.12);
+      background: rgba(34, 197, 94, 0.14);
     }
 
     .badge.stale {
@@ -127,7 +129,7 @@
       border-radius: 10px;
       padding: 9px 8px;
       font-size: 0.82rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
 
@@ -140,65 +142,260 @@
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
+      border-radius: 14px;
+      padding: 13px;
       margin-bottom: 12px;
     }
 
-    .card-header {
+    .card-top {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .asset-header-line {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .asset-sym {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .asset-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .conf-badge {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 6px;
+      letter-spacing: 0.3px;
+    }
+
+    .conf-high {
+      color: #86efac;
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+    }
+
+    .conf-mid {
+      color: #fcd34d;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+
+    .conf-low {
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+    }
+
+    .spot-price {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-top: 6px;
+      letter-spacing: 0.3px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
       gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .bias-pill {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 7px;
+      letter-spacing: 0.3px;
+    }
+
+    .bias-bull {
+      color: #86efac;
+      background: rgba(34, 197, 94, 0.18);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+    }
+
+    .bias-bear {
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.18);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+    }
+
+    .sparkline-wrap {
+      width: 112px;
+      height: 36px;
+    }
+
+    .struct-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .struct-pill {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .fvg-pill {
+      display: inline-block;
+      margin-top: 7px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(168, 85, 247, 0.14);
+      border: 1px solid rgba(168, 85, 247, 0.38);
+      color: #d8b4fe;
+    }
+
+    .plan-box {
+      margin-top: 12px;
+      background: var(--card-3);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px;
+    }
+
+    .plan-title {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: var(--muted);
       margin-bottom: 8px;
     }
 
-    .asset-title {
-      font-weight: 700;
-      font-size: 0.98rem;
+    .plan-status-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
-    .score-pill {
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--card-2);
+    .zone-status-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 6px;
       border: 1px solid var(--border);
+      background: var(--card-2);
+      color: #cbd5e1;
     }
 
-    .bias-bull { color: var(--green); border-color: rgba(34, 197, 94, 0.4); }
-    .bias-bear { color: var(--red); border-color: rgba(239, 68, 68, 0.4); }
+    .zone-status-badge.in-zone {
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.5);
+      background: rgba(34, 197, 94, 0.16);
+    }
+
+    .action-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .action-buy { color: var(--accent); }
+    .action-sell { color: #f87171; }
 
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
-      margin: 8px 0;
     }
 
     .kv {
-      background: var(--card-2);
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 7px 9px;
+      padding: 8px 10px;
+    }
+
+    .kv.ote-box {
+      border-color: rgba(56, 189, 248, 0.45);
     }
 
     .kv-label {
-      font-size: 0.7rem;
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
       color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .kv.ote-box .kv-label {
+      color: var(--accent);
+    }
+
+    .kv.sl-box .kv-label {
+      color: #f87171;
+    }
+
+    .kv.tp-box .kv-label {
+      color: #4ade80;
     }
 
     .kv-val {
-      font-size: 0.88rem;
-      font-weight: 700;
-      margin-top: 2px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
     }
 
-    .meta-line {
-      font-size: 0.78rem;
+    .fibo-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(37, 46, 64, 0.7);
+      font-size: 0.76rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .fibo-col {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
       color: var(--muted);
-      margin-top: 6px;
+    }
+
+    .fibo-col strong {
+      color: var(--text);
+    }
+
+    .sweet-highlight {
+      color: #fcd34d !important;
+      font-weight: 800;
+    }
+
+    .mtf-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 9px;
       word-break: break-word;
     }
 
@@ -206,8 +403,8 @@
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 10px;
-      padding-top: 10px;
+      margin-top: 9px;
+      padding-top: 9px;
       border-top: 1px solid var(--border);
     }
 
@@ -254,11 +451,11 @@
 <body>
   <div class="topbar">
     <div class="topbar-row">
-      <span class="brand">ALPHA TERMINAL • H4/M15</span>
+      <span class="brand">ALPHA TERMINAL</span>
       <span id="freshness-badge" class="badge">Chargement...</span>
     </div>
     <div class="topbar-row">
-      <span id="updated-text" class="meta-line" style="margin-top:0;">Dernière MAJ : —</span>
+      <span id="updated-text" class="mtf-meta" style="margin-top:0;">Dernière MAJ : —</span>
       <span id="winrate-badge" class="badge">Suivi : 0 validé</span>
     </div>
   </div>
@@ -268,13 +465,13 @@
   <div class="tabs">
     <button class="tab-btn active" data-tab="ia">Synthèse IA</button>
     <button class="tab-btn" data-tab="setups">Setups</button>
-    <button class="tab-btn" data-tab="news">News & Eco</button>
+    <button class="tab-btn" data-tab="news">News &amp; Eco</button>
   </div>
 
   <section id="tab-ia">
     <div class="card">
-      <div class="card-header">
-        <span class="asset-title">Synthèse IA</span>
+      <div class="card-top" style="margin-bottom:8px;">
+        <span class="asset-sym">Synthèse IA</span>
         <span id="ai-model-badge" class="badge">—</span>
       </div>
       <div id="ai-summary" class="synthesis-box">Chargement...</div>
@@ -286,14 +483,14 @@
 
   <section id="tab-news" class="hidden">
     <div class="card">
-      <div class="card-header">
-        <span class="asset-title">Actualités récentes (&lt; 48h)</span>
+      <div class="card-top" style="margin-bottom:6px;">
+        <span class="asset-sym">Actualités récentes (&lt; 48h)</span>
       </div>
       <div id="headlines-list">Chargement...</div>
     </div>
     <div class="card">
-      <div class="card-header">
-        <span class="asset-title">Calendrier économique (Impact fort)</span>
+      <div class="card-top" style="margin-bottom:6px;">
+        <span class="asset-sym">Calendrier économique (Impact fort)</span>
       </div>
       <div id="events-list">Chargement...</div>
     </div>
@@ -302,6 +499,15 @@
   <script>
     const STORAGE_KEY = "alpha_terminal_setup_state_v1";
     const STALE_MINUTES_THRESHOLD = 60;
+
+    const ASSET_NAMES = {
+      XAUUSD: "Or (XAUUSD)",
+      NAS100: "Nasdaq 100",
+      BTCUSD: "Bitcoin (BTCUSD)",
+      EURUSD: "Euro / Dollar",
+      GBPUSD: "Livre / Dollar",
+      USDJPY: "Dollar / Yen"
+    };
 
     let stateData = null;
     let savedChecks = {};
@@ -336,6 +542,37 @@
         .trim();
     }
 
+    function getConfClass(scoreVal) {
+      const n = Number(scoreVal);
+      if (Number.isNaN(n)) return "conf-mid";
+      if (n >= 70) return "conf-high";
+      if (n >= 50) return "conf-mid";
+      return "conf-low";
+    }
+
+    function buildSparklineSvg(values, isBull) {
+      if (!Array.isArray(values) || values.length < 2) {
+        return "";
+      }
+      const w = 112;
+      const h = 36;
+      const pad = 3;
+      const min = Math.min(...values);
+      const max = Math.max(...values);
+      const span = max - min || 1;
+      const pts = values.map((v, idx) => {
+        const x = pad + (idx / (values.length - 1)) * (w - pad * 2);
+        const y = h - pad - ((v - min) / span) * (h - pad * 2);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(" ");
+      const stroke = isBull ? "#22c55e" : "#ef4444";
+      return `
+        <svg class="sparkline-wrap" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
+          <polyline fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${pts}" />
+        </svg>
+      `;
+    }
+
     function updateFreshnessBadge(updatedAtIso) {
       const badge = document.getElementById("freshness-badge");
       const updatedText = document.getElementById("updated-text");
@@ -368,14 +605,25 @@
     function updateWinrateSummary() {
       let wins = 0;
       let losses = 0;
+      let watched = 0;
+      let entered = 0;
       Object.values(savedChecks).forEach((flags) => {
-        if (flags && flags.tp) wins += 1;
-        if (flags && flags.sl) losses += 1;
+        if (!flags) return;
+        if (flags.tp) wins += 1;
+        if (flags.sl) losses += 1;
+        if (flags.watched) watched += 1;
+        if (flags.entered) entered += 1;
       });
       const total = wins + losses;
       const pct = total > 0 ? Math.round((wins / total) * 100) : 0;
+      const extra = [];
+      if (watched > 0) extra.push(`surveillés: ${watched}`);
+      if (entered > 0) extra.push(`entrés: ${entered}`);
+      const suffix = extra.length ? ` • ${extra.join(" • ")}` : "";
       document.getElementById("winrate-badge").textContent =
-        total > 0 ? `Validés : ${wins}/${total} (${pct}%)` : "Suivi : 0 validé";
+        total > 0
+          ? `Suivi : ${wins}/${total} (${pct}%)${suffix}`
+          : `Suivi : 0 validé${suffix}`;
     }
 
     function renderMacro(macro) {
@@ -406,8 +654,8 @@
         if (!data || data.error) {
           return `
             <div class="card">
-              <div class="card-header"><span class="asset-title">${sym}</span></div>
-              <div class="meta-line">Erreur : ${(data && data.error) || "Données indisponibles"}</div>
+              <div class="card-top"><span class="asset-sym">${sym}</span></div>
+              <div class="mtf-meta">Erreur : ${(data && data.error) || "Données indisponibles"}</div>
             </div>
           `;
         }
@@ -416,46 +664,95 @@
         const key = getSetupKey(sym, setup);
         const flags = savedChecks[key] || { watched: false, entered: false, tp: false, sl: false };
 
-        const bias = setup.bias || data.trend_h4 || "—";
-        const biasClass = bias === "BULLISH" ? "bias-bull" : "bias-bear";
+        const bias = setup.bias || data.trend_h4 || "BULLISH";
+        const isBull = bias === "BULLISH";
+        const biasClass = isBull ? "bias-bull" : "bias-bear";
+        const biasArrow = isBull ? "↑ BULLISH" : "↓ BEARISH";
+
         const score = setup.confidence_score ?? data.confidence_score ?? "—";
+        const confClass = getConfClass(score);
+
+        const price = Number(data.price);
+        const ote618 = Number(data.ote_618);
+        const ote786 = Number(data.ote_786);
+        const oteLow = Math.min(ote618, ote786);
+        const oteHigh = Math.max(ote618, ote786);
+        const inOteZone = !Number.isNaN(price) && !Number.isNaN(oteLow) && !Number.isNaN(oteHigh) && price >= oteLow && price <= oteHigh;
+
+        const zoneBadgeText = inOteZone ? "DANS LA ZONE OTE" : "HORS ZONE (ATTENTE REPLI)";
+        const actionText = isBull ? "ACHAT (OTE)" : "VENTE (OTE)";
+        const actionClass = isBull ? "action-buy" : "action-sell";
+
+        const slVal = setup.sl_ref ?? data.sl_ref ?? "—";
+        const tp1Val = setup.tp1_ref ?? data.tp1_ref ?? "—";
+        const tp2Val = setup.tp2_ref ?? data.tp2_ref ?? "—";
         const rr = setup.rr_tp1 != null ? `1:${setup.rr_tp1}` : "—";
-        const distPct = setup.distance_entry_pct != null ? `${setup.distance_entry_pct}%` : "—";
+        const sparklineSvg = buildSparklineSvg(data.sparkline, isBull);
 
         return `
           <div class="card">
-            <div class="card-header">
+            <div class="card-top">
               <div>
-                <span class="asset-title">${sym}</span>
-                <span class="badge ${biasClass}" style="margin-left:6px;">${bias}</span>
+                <div class="asset-header-line">
+                  <span class="asset-sym">${sym}</span>
+                  <span class="asset-sub">${ASSET_NAMES[sym] || ""}</span>
+                </div>
+                <span class="conf-badge ${confClass}">CONFIANCE ${score}/100</span>
+                <div class="spot-price">${data.price ?? "—"}</div>
               </div>
-              <span class="score-pill">Score ${score}/100</span>
-            </div>
-
-            <div class="grid-2">
-              <div class="kv">
-                <div class="kv-label">Spot / Entrée réf.</div>
-                <div class="kv-val">${data.price} <span style="color:var(--accent);">→ ${setup.entry_ref ?? "—"}</span></div>
-              </div>
-              <div class="kv">
-                <div class="kv-label">R:R (TP1) / Écart entrée</div>
-                <div class="kv-val">${rr} <span style="color:var(--muted); font-size:0.78rem;">(${distPct})</span></div>
-              </div>
-              <div class="kv">
-                <div class="kv-label">SL réf.</div>
-                <div class="kv-val neg">${setup.sl_ref ?? data.sl_ref ?? "—"}</div>
-              </div>
-              <div class="kv">
-                <div class="kv-label">TP1 / TP2 réf.</div>
-                <div class="kv-val pos">${setup.tp1_ref ?? "—"} / ${setup.tp2_ref ?? "—"}</div>
+              <div class="card-right">
+                <span class="bias-pill ${biasClass}">${biasArrow}</span>
+                ${sparklineSvg}
               </div>
             </div>
 
-            <div class="meta-line">
-              OTE 0.705 : <strong>${data.ote_705}</strong> (${data.ote_618} - ${data.ote_786}) • ${data.fvg_h1 || ""}
+            <div class="struct-pills">
+              <span class="struct-pill">H4 High: ${data.swing_high_h4 ?? "—"}</span>
+              <span class="struct-pill">H4 Low: ${data.swing_low_h4 ?? "—"}</span>
             </div>
-            <div class="meta-line">
-              OB : ${setup.ob ? `${setup.ob.type} [${setup.ob.low} - ${setup.ob.high}]` : "—"} • ID : <code>${key}</code>
+
+            ${data.fvg_h1 ? `<div class="fvg-pill">${data.fvg_h1}</div>` : ""}
+
+            <div class="plan-box">
+              <div class="plan-title">PLAN TECHNIQUE (OTE / H4-H1)</div>
+              <div class="plan-status-row">
+                <span class="zone-status-badge ${inOteZone ? "in-zone" : ""}">${zoneBadgeText}</span>
+                <span class="action-label ${actionClass}">${actionText}</span>
+              </div>
+
+              <div class="grid-2">
+                <div class="kv ote-box">
+                  <div class="kv-label">ZONE OTE</div>
+                  <div class="kv-val">${data.ote_786 ?? "—"} - ${data.ote_618 ?? "—"}</div>
+                </div>
+                <div class="kv sl-box">
+                  <div class="kv-label">STOP LOSS</div>
+                  <div class="kv-val neg">${slVal}</div>
+                </div>
+                <div class="kv tp-box">
+                  <div class="kv-label">TP 1</div>
+                  <div class="kv-val pos">${tp1Val}</div>
+                </div>
+                <div class="kv tp-box">
+                  <div class="kv-label">TP 2</div>
+                  <div class="kv-val pos">${tp2Val}</div>
+                </div>
+              </div>
+
+              <div class="fibo-footer">
+                <div class="fibo-col">
+                  <div>0.618 : <strong>${data.ote_618 ?? "—"}</strong></div>
+                  <div>0.786 : <strong>${data.ote_786 ?? "—"}</strong></div>
+                </div>
+                <div class="fibo-col" style="text-align:right;">
+                  <div>0.705 (Sweet) : <strong class="sweet-highlight">${data.ote_705 ?? "—"}</strong></div>
+                  <div>R:R (TP1) : <strong>${rr}</strong></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mtf-meta">
+              OB M15 : ${setup.ob ? `${setup.ob.type} [${setup.ob.low} - ${setup.ob.high}]` : "—"} • Entrée réf. : <strong>${setup.entry_ref ?? "—"}</strong> • ID : <code>${key}</code>
             </div>
 
             <div class="tracker-row" data-setup-key="${key}">
@@ -523,7 +820,7 @@
       const eList = document.getElementById("events-list");
 
       if (!headlines || !headlines.length) {
-        hList.innerHTML = `<div class="meta-line">Aucune actualité de moins de 48h trouvée.</div>`;
+        hList.innerHTML = `<div class="mtf-meta">Aucune actualité de moins de 48h trouvée.</div>`;
       } else {
         hList.innerHTML = headlines.map((h) => `
           <div class="news-item">
@@ -534,7 +831,7 @@
       }
 
       if (!events || !events.length) {
-        eList.innerHTML = `<div class="meta-line">Aucun événement USD/EUR à fort impact cette semaine.</div>`;
+        eList.innerHTML = `<div class="mtf-meta">Aucun événement USD/EUR à fort impact cette semaine.</div>`;
       } else {
         eList.innerHTML = events.map((ev) => `
           <div class="news-item">
