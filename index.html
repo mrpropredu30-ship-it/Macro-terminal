@@ -117,7 +117,7 @@
 
     .tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 6px;
       margin-bottom: 12px;
     }
@@ -127,10 +127,13 @@
       color: var(--muted);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 9px 8px;
-      font-size: 0.82rem;
+      padding: 9px 4px;
+      font-size: 0.75rem;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .tab-btn.active {
@@ -518,6 +521,147 @@
     .hidden {
       display: none;
     }
+
+    /* ===== Onglet Structure ===== */
+    .st-assets {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      margin-bottom: 10px;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .st-assets::-webkit-scrollbar { display: none; }
+    .st-chip {
+      flex: 0 0 auto;
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .st-chip.on {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+    }
+    .st-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .st-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .st-big { font-size: 1.25rem; font-weight: 800; }
+    .st-sub { font-size: 0.76rem; color: var(--muted); }
+    .st-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 0;
+      border-top: 1px solid rgba(37, 46, 64, 0.7);
+      font-size: 0.82rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .st-row:first-of-type { border-top: 0; }
+    .st-row .k { color: var(--muted); }
+    .st-row .v { text-align: right; font-weight: 700; white-space: nowrap; }
+    .st-pct {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-left: 6px;
+      white-space: nowrap;
+    }
+    .st-now { color: var(--accent); }
+    .st-bar {
+      position: relative;
+      height: 10px;
+      border-radius: 6px;
+      background: linear-gradient(90deg, var(--green) 0 50%, var(--red) 50% 100%);
+      opacity: 0.85;
+      margin: 20px 0 6px;
+    }
+    .st-bar .ote {
+      position: absolute;
+      top: -3px;
+      height: 16px;
+      border: 1.5px solid #fff;
+      border-radius: 4px;
+    }
+    .st-bar .dot {
+      position: absolute;
+      top: -5px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid var(--card);
+      transform: translateX(-50%);
+    }
+    .st-ends {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .st-layers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+    .st-layer {
+      font-size: 0.72rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .st-layer.on {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+    .st-chart { width: 100%; display: block; }
+    table.st-mtf { width: 100%; border-collapse: collapse; font-size: 0.72rem; }
+    .st-mtf th {
+      text-align: left;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.66rem;
+      padding: 5px 3px;
+      border-bottom: 1px solid var(--border);
+    }
+    .st-mtf td {
+      padding: 7px 3px;
+      border-bottom: 1px solid rgba(37, 46, 64, 0.7);
+    }
+    .st-sec {
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin: 10px 0 2px;
+    }
+    .st-note {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+    .amb { color: var(--amber); }
   </style>
 </head>
 <body>
@@ -537,6 +681,7 @@
   <div class="tabs">
     <button class="tab-btn active" data-tab="ia">Synthèse IA</button>
     <button class="tab-btn" data-tab="setups">Setups</button>
+    <button class="tab-btn" data-tab="struct">Structure</button>
     <button class="tab-btn" data-tab="news">News &amp; Eco</button>
   </div>
 
@@ -552,6 +697,12 @@
   </section>
 
   <section id="tab-setups" class="hidden"></section>
+
+  <section id="tab-struct" class="hidden">
+    <div id="st-assets" class="st-assets"></div>
+    <label class="st-toggle"><span>Afficher les prix MT5 (avec ton décalage)</span><input type="checkbox" id="st-mt5"></label>
+    <div id="st-body"><div class="card">Chargement...</div></div>
+  </section>
 
   <section id="tab-news" class="hidden">
     <div class="card">
@@ -1046,8 +1197,8 @@
       } else {
         hList.innerHTML = headlines.map((h) => `
           <div class="news-item">
-            <div class="news-title">${h.title}</div>
-            <div class="news-meta">${h.published || ""} • ${h.source || ""}</div>
+            <div class="news-title">${esc(h.title)}</div>
+            <div class="news-meta">${esc(h.published || "")} • ${esc(h.source || "")}</div>
           </div>
         `).join("");
       }
@@ -1057,8 +1208,8 @@
       } else {
         eList.innerHTML = events.map((ev) => `
           <div class="news-item">
-            <div class="news-title">[${ev.country}] ${ev.title}</div>
-            <div class="news-meta">${ev.date || ""} • Prév : ${ev.forecast || "—"} • Préc : ${ev.previous || "—"}</div>
+            <div class="news-title">[${esc(ev.country)}] ${esc(ev.title)}</div>
+            <div class="news-meta">${esc(ev.date || "")} • Prév : ${esc(ev.forecast || "—")} • Préc : ${esc(ev.previous || "—")}</div>
           </div>
         `).join("");
       }
@@ -1072,7 +1223,321 @@
       renderSynthesis(stateData.ai_synthesis);
       renderSetups(stateData.tech, stateData.events);
       renderNews(stateData.headlines, stateData.events);
+      try {
+        renderStructure();
+      } catch (_) {
+        document.getElementById("st-body").innerHTML = `<div class="card">Erreur d'affichage de la structure.</div>`;
+      }
     }
+
+    // ================= ONGLET STRUCTURE =================
+    const ST_KEY = "alpha_terminal_structure_v1";
+    const ST_LAYERS = [
+      ["zones", "S/R"],
+      ["fvg", "FVG"],
+      ["ob", "OB"],
+      ["liq", "Liquidité"],
+      ["ote", "OTE"],
+      ["piv", "Pivots"],
+      ["poc", "POC"],
+      ["plan", "Plan"]
+    ];
+    let stPrefs = { asset: "XAUUSD", mt5: true, layers: ["zones", "liq", "ote", "plan"] };
+    try {
+      stPrefs = Object.assign(stPrefs, JSON.parse(localStorage.getItem(ST_KEY) || "{}"));
+    } catch (_) {}
+
+    function stSave() {
+      try {
+        localStorage.setItem(ST_KEY, JSON.stringify(stPrefs));
+      } catch (_) {}
+    }
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[c]));
+    }
+
+    function stPx(sym, x) {
+      const n = Number(x);
+      if (x === null || x === undefined || Number.isNaN(n)) return "—";
+      const dec = getDecimalsForAsset(sym, x);
+      return (n + (stPrefs.mt5 ? getOffsetForAsset(sym) : 0)).toLocaleString("fr-FR", {
+        minimumFractionDigits: dec,
+        maximumFractionDigits: dec
+      });
+    }
+
+    function stPct(x, p) {
+      const n = Number(x), q = Number(p);
+      if (Number.isNaN(n) || !q) return "";
+      const v = ((n - q) / q) * 100;
+      return `${v >= 0 ? "+" : ""}${v.toFixed(2)} %`;
+    }
+
+    function stAgo(iso) {
+      const t = Date.parse(iso);
+      if (Number.isNaN(t)) return "";
+      const h = Math.round((Date.now() - t) / 3600000);
+      if (h < 1) return "il y a moins d'1 h";
+      if (h < 48) return `il y a ${h} h`;
+      return `il y a ${Math.round(h / 24)} jours`;
+    }
+
+    function stCls(txt) {
+      return /hauss/i.test(txt || "") ? "pos" : /baiss/i.test(txt || "") ? "neg" : /compress/i.test(txt || "") ? "amb" : "";
+    }
+
+    function stRow(k, v, sub, cls) {
+      return `<div class="st-row"><span class="k">${k}</span><span class="v ${cls || ""}">${v}${sub ? `<span class="st-pct">${sub}</span>` : ""}</span></div>`;
+    }
+
+    function stChart(sym, st, setup) {
+      const bars = (st.ohlc_h4 || []).filter((b) => Array.isArray(b) && b[2] != null && b[3] != null).slice(-90);
+      if (bars.length < 10) return `<div class="st-note">Pas assez de bougies pour le graphique.</div>`;
+      const W = 360, H = 250, X1 = 296, PAD = 8;
+      let lo = Math.min(...bars.map((b) => b[3])), hi = Math.max(...bars.map((b) => b[2]));
+      const sp = hi - lo || 1;
+      lo -= sp * 0.05;
+      hi += sp * 0.05;
+      const y = (v) => H - PAD - ((v - lo) / (hi - lo)) * (H - PAD * 2);
+      const inR = (v) => v != null && !Number.isNaN(Number(v)) && Number(v) >= lo && Number(v) <= hi;
+      const bw = X1 / bars.length;
+      const on = (k) => stPrefs.layers.includes(k);
+      const out = [];
+
+      for (let i = 0; i <= 4; i++) {
+        const v = lo + ((hi - lo) * i) / 4;
+        out.push(`<line x1="0" x2="${X1}" y1="${y(v)}" y2="${y(v)}" stroke="#252e40"/><text x="${W - 2}" y="${y(v) + 3}" text-anchor="end" fill="#8b9bb4" font-size="9">${esc(stPx(sym, v))}</text>`);
+      }
+
+      const band = (a, b, col, lab, x0 = 0) => {
+        if (a == null || b == null) return;
+        const t = Math.min(hi, Math.max(a, b)), u = Math.max(lo, Math.min(a, b));
+        if (t <= u) return;
+        out.push(`<rect x="${x0}" y="${y(t)}" width="${X1 - x0}" height="${Math.max(2, y(u) - y(t))}" fill="${col}" fill-opacity="0.15" stroke="${col}" stroke-opacity="0.5"/>`);
+        if (lab && y(u) - y(t) >= 12) out.push(`<text x="${x0 + 3}" y="${y(t) + 10}" fill="${col}" font-size="9">${lab}</text>`);
+      };
+
+      const line = (v, col, lab, dash) => {
+        if (!inR(v)) return;
+        out.push(`<line x1="0" x2="${X1}" y1="${y(v)}" y2="${y(v)}" stroke="${col}" stroke-width="1.2" stroke-dasharray="${dash || ""}"/><text x="${X1 - 3}" y="${y(v) - 3}" text-anchor="end" fill="${col}" font-size="9">${esc(lab)}</text>`);
+      };
+
+      const xOf = (iso) => {
+        const i = bars.findIndex((b) => b[0] >= iso);
+        return i < 0 ? X1 - bw * 3 : i * bw;
+      };
+
+      if (on("ote") && st.leg && Array.isArray(st.leg.ote)) band(st.leg.ote[0], st.leg.ote[1], "#a855f7", "OTE");
+      if (on("zones") && st.zones) {
+        [...(st.zones.resistances || []), ...(st.zones.supports || []), ...(st.zones.en_cours || [])]
+          .forEach((z) => band(z.low, z.high, z.type === "support" ? "#22c55e" : z.type === "resistance" ? "#ef4444" : "#f59e0b", ""));
+      }
+      if (on("fvg")) (st.fvg || []).filter((z) => z.tf === "H4").forEach((z) => band(z.low, z.high, z.type.includes("haussier") ? "#38bdf8" : "#f472b6", `FVG ${z.tf}`, Math.min(X1 - 30, xOf(z.time))));
+      if (on("ob")) (st.ob || []).forEach((z) => band(z.low, z.high, z.type.includes("haussier") ? "#22c55e" : "#ef4444", "OB H4", X1 * 0.55));
+      if (on("liq") && st.liquidity) [...(st.liquidity.above || []).slice(0, 2), ...(st.liquidity.below || []).slice(0, 2)].forEach((l) => line(l.price, "#f59e0b", l.label, "2 3"));
+      if (on("piv") && st.reperes) {
+        const p = st.reperes.pivots_semaine || {};
+        ["R1", "P", "S1"].forEach((k) => line(p[k], "#8b9bb4", `${k} hebdo`, "6 4"));
+      }
+      if (on("poc") && st.reperes && st.reperes.profil) line(st.reperes.profil.poc_prec, "#fb923c", "POC sem. préc.", "4 2");
+      if (on("plan") && setup) {
+        line(setup.entry_ref, "#38bdf8", "Entrée");
+        line(setup.sl_ref, "#ef4444", "SL");
+        line(setup.tp1_ref, "#22c55e", "TP1");
+      }
+
+      bars.forEach((b, i) => {
+        const [, o, h, l, c] = b;
+        if (o == null || c == null) return;
+        const x = i * bw + bw / 2, col = c >= o ? "#22c55e" : "#ef4444";
+        out.push(`<line x1="${x}" x2="${x}" y1="${y(h)}" y2="${y(l)}" stroke="${col}"/><rect x="${x - bw * 0.35}" y="${y(Math.max(o, c))}" width="${bw * 0.7}" height="${Math.max(1, Math.abs(y(o) - y(c)))}" fill="${col}"/>`);
+      });
+
+      if (inR(st.price)) {
+        out.push(`<line x1="0" x2="${X1}" y1="${y(st.price)}" y2="${y(st.price)}" stroke="#fff" stroke-dasharray="1 2"/><rect x="${X1 + 1}" y="${y(st.price) - 8}" width="${W - X1 - 1}" height="16" rx="3" fill="#22c55e"/><text x="${W - 3}" y="${y(st.price) + 4}" text-anchor="end" fill="#0b0e14" font-size="9" font-weight="700">${esc(stPx(sym, st.price))}</text>`);
+      }
+
+      return `<svg class="st-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Graphique H4 avec calques">${out.join("")}</svg>`;
+    }
+
+    function stEvents(sym) {
+      const ccy = ASSET_CURRENCIES[sym] || ["USD"];
+      const stats = (stateData.event_stats && stateData.event_stats[sym]) || {};
+      const evs = (stateData.events || []).filter((e) => e && ccy.includes(String(e.country).toUpperCase())).slice(0, 8);
+      if (!evs.length) return `<div class="st-note">Aucune publication à fort impact prévue pour cet actif.</div>`;
+      return evs.map((e) => {
+        const arr = stats[`${e.country}|${e.title}`] || [];
+        let txt = "Pas encore assez d'historique mesuré";
+        if (arr.length >= 3) {
+          const avg = arr.reduce((a, b) => a + b, 0) / arr.length;
+          txt = `Habituellement ±${avg.toFixed(2)} % en 15 min · max ${Math.max(...arr).toFixed(2)} % · sur ${arr.length} publications`;
+        }
+        const d = Date.parse(e.date);
+        const when = Number.isNaN(d) ? esc(e.date || "") : new Date(d).toLocaleString("fr-FR", { weekday: "short", day: "2-digit", hour: "2-digit", minute: "2-digit" });
+        return `<div class="news-item"><div class="news-title">[${esc(e.country)}] ${esc(e.title)} <span class="st-sub">${when}</span></div><div class="news-meta">${txt}</div></div>`;
+      }).join("");
+    }
+
+    function renderStructure() {
+      const tech = (stateData && stateData.tech) || {};
+      const syms = Object.keys(tech);
+      if (!syms.includes(stPrefs.asset) && syms.length) stPrefs.asset = syms[0];
+      const sym = stPrefs.asset;
+      document.getElementById("st-assets").innerHTML = syms.map((s) => `<button class="st-chip ${s === sym ? "on" : ""}" data-st-asset="${esc(s)}">${esc(s)}</button>`).join("");
+      document.getElementById("st-mt5").checked = !!stPrefs.mt5;
+      const body = document.getElementById("st-body");
+      const data = tech[sym] || {};
+      const st = data.structure;
+      if (!st || st.error) {
+        body.innerHTML = `<div class="card"><div class="mtf-meta">Structure pas encore disponible pour ${esc(sym)}${st && st.error ? ` (${esc(st.error)})` : ""}. Elle apparaîtra au prochain passage du moteur.</div></div>`;
+        bindStructure();
+        return;
+      }
+
+      const P = (x) => esc(stPx(sym, x));
+      const price = st.price;
+      const bull = st.trend === "BULLISH";
+      const setup = (data.mtf_setups && data.mtf_setups.H4_M15) || null;
+      const leg = st.leg || {};
+      const oteArr = Array.isArray(leg.ote) ? leg.ote : [leg.low, leg.high];
+      const posC = Math.max(0, Math.min(100, Number(leg.pos) || 50));
+      const left = (v) => Math.max(0, Math.min(100, ((Number(v) - Number(leg.low)) / ((Number(leg.high) - Number(leg.low)) || 1)) * 100));
+      const disc = Number(leg.pos) < 50;
+      const zoneTxt = disc
+        ? `Zone basse (discount) · ${Math.round(leg.pos)} %${bull ? " : bon marché pour acheter" : " : tard pour vendre"}`
+        : `Zone haute (premium) · ${Math.round(leg.pos)} %${bull ? " : cher pour acheter" : " : bon prix pour vendre"}`;
+      const sig = st.signal;
+      const sigTxt = sig
+        ? `Dernier signal : ${sig.kind === "CHoCH" ? "retournement" : "cassure"} ${sig.dir === "BULLISH" ? "haussier" : "baissier"} (${sig.kind}) de ${P(sig.level)}, ${stAgo(sig.time)}`
+        : "Pas de cassure de structure récente.";
+
+      const zs0 = st.zones || { resistances: [], supports: [] };
+      let summary = `Structure ${bull ? "haussière" : "baissière"} en 4 h. Le prix est dans la ${disc ? "moitié basse (discount)" : "moitié haute (premium)"} de la jambe en cours`;
+      if (zs0.resistances && zs0.resistances[0]) summary += ` ; résistance la plus proche ${stPx(sym, zs0.resistances[0].low)} – ${stPx(sym, zs0.resistances[0].high)} (${stPct(zs0.resistances[0].low, price)})`;
+      if (zs0.supports && zs0.supports[0]) summary += `, support ${stPx(sym, zs0.supports[0].low)} – ${stPx(sym, zs0.supports[0].high)} (${stPct(zs0.supports[0].high, price)})`;
+      summary += ".";
+
+      const liq = st.liquidity || { above: [], below: [] };
+      const liqHtml = [...(liq.above || [])].reverse().map((l) => stRow(esc(l.label), P(l.price), stPct(l.price, price), "pos")).join("")
+        + `<div class="st-row st-now"><span>— prix actuel</span><span class="v">${P(price)}</span></div>`
+        + (liq.below || []).map((l) => stRow(esc(l.label), P(l.price), stPct(l.price, price), "neg")).join("");
+
+      const zr = (z, lab, cls) => stRow(`<span class="${cls}">${lab}</span><div class="st-sub">${z.reactions ? `${z.reactions} réactions · ` : ""}${z.last_touch ? stAgo(z.last_touch) : esc(z.tf || "")}</div>`, `${P(z.low)} – ${P(z.high)}`, stPct((Number(z.low) + Number(z.high)) / 2, price));
+      const zones = st.zones || { resistances: [], supports: [], en_cours: [] };
+      const zonesHtml = [
+        ...(zones.resistances || []).map((z) => zr(z, "Résistance", "neg")),
+        ...(zones.en_cours || []).map((z) => zr(z, "Zone en cours", "amb")),
+        ...(zones.supports || []).map((z) => zr(z, "Support", "pos")),
+      ].join("") || `<div class="st-note">Aucune zone avec au moins 2 réactions.</div>`;
+
+      const imbHtml = [
+        ...(st.ob || []).map((z) => stRow(`<span class="${z.type.includes("haussier") ? "pos" : "neg"}">Order block ${z.type.includes("haussier") ? "haussier" : "baissier"}</span><div class="st-sub">${esc(z.tf)}</div>`, `${P(z.low)} – ${P(z.high)}`, stPct((Number(z.low) + Number(z.high)) / 2, price))),
+        ...(st.fvg || []).map((z) => stRow(`<span class="${z.type.includes("haussier") ? "pos" : "neg"}">FVG ${z.type.includes("haussier") ? "haussier" : "baissier"}</span><div class="st-sub">${esc(z.tf)} · non comblé</div>`, `${P(z.low)} – ${P(z.high)}`, stPct((Number(z.low) + Number(z.high)) / 2, price))),
+      ].join("");
+
+      const rp = st.reperes || {};
+      const pw = rp.pivots_semaine || {}, pj = rp.pivots_jour || {};
+      const prof = rp.profil;
+      const repHtml = `
+        <div class="st-sec">Pivots de la semaine</div>
+        ${stRow('<span class="neg">Pivot R1</span>', P(pw.R1), stPct(pw.R1, price))}
+        ${stRow("Pivot P", P(pw.P), stPct(pw.P, price))}
+        ${stRow('<span class="pos">Pivot S1</span>', P(pw.S1), stPct(pw.S1, price))}
+        <div class="st-sec">Pivots du jour</div>
+        ${stRow("R1 / P / S1", `${P(pj.R1)} / ${P(pj.P)} / ${P(pj.S1)}`)}
+        <div class="st-sec">Plages</div>
+        ${rp.plage_20 ? stRow("Plage 20 séances", `${P(rp.plage_20[0])} – ${P(rp.plage_20[1])}`) : ""}
+        ${rp.plage_60 ? stRow("Plage 60 séances", `${P(rp.plage_60[0])} – ${P(rp.plage_60[1])}`) : ""}
+        ${rp.nwog ? stRow("Gap hebdo (NWOG)", `${P(rp.nwog[0])} – ${P(rp.nwog[1])}`) : ""}
+        ${prof ? `<div class="st-sec">Profil de marché</div>
+          ${stRow("Valeur sem. préc.", `${P(prof.val_prec[0])} – ${P(prof.val_prec[1])}`)}
+          ${stRow("POC sem. préc.", P(prof.poc_prec), stPct(prof.poc_prec, price))}
+          ${prof.val_cours ? stRow("Valeur en cours", `${P(prof.val_cours[0])} – ${P(prof.val_cours[1])}`) : ""}
+          ${prof.poc_nu ? stRow('<span class="amb">POC nu</span>', P(prof.poc_nu), stPct(prof.poc_nu, price)) : ""}
+          <div class="st-note">${esc(prof.lecture)}</div>` : ""}`;
+
+      const TF_SHORT = { "Mensuel": "Mois", "Hebdomadaire": "Sem.", "Journalier": "Jour" };
+      const MA_SHORT = { "Au-dessus": "↑ dessus", "En dessous": "↓ dessous" };
+      const mtfHtml = (st.mtf || []).map((m) => `<tr><td><strong>${esc(TF_SHORT[m.tf] || m.tf)}</strong></td><td class="${stCls(m.structure)}">${esc(m.structure)}</td><td class="${stCls(m.elan)}">${esc(m.elan)}</td><td>${m.rsi ?? "—"}</td><td>${esc(m.volatilite)}</td><td>${esc(MA_SHORT[m.ma200] || "—")}</td></tr>`).join("");
+
+      body.innerHTML = `
+        <div class="card">
+          <div class="card-top">
+            <div>
+              <div class="asset-header-line"><span class="asset-sym">${esc(sym)}</span><span class="asset-sub">${esc(ASSET_NAMES[sym] || "")}</span></div>
+              <div class="st-big ${bull ? "pos" : "neg"}" style="margin-top:4px;">${bull ? "Haussière" : "Baissière"} <span class="st-sub">· structure 4 h</span></div>
+            </div>
+            <div style="text-align:right;"><div class="st-sub">${stPrefs.mt5 ? "Prix MT5 est." : "Prix Yahoo"}</div><div class="spot-price" style="margin-top:0;">${P(price)}</div></div>
+          </div>
+          <div class="synthesis-box" style="margin-top:8px;">${esc(summary)}</div>
+        </div>
+
+        <div class="card">
+          <div class="st-label">Graphique 4 h · calques</div>
+          <div class="st-layers">${ST_LAYERS.map(([k, lab]) => `<button class="st-layer ${stPrefs.layers.includes(k) ? "on" : ""}" data-st-layer="${k}">${lab}</button>`).join("")}</div>
+          ${stChart(sym, st, setup)}
+          <div class="st-note">Plan = niveaux de l'onglet Setups. Bougies Yahoo, décalées si « prix MT5 » est coché.</div>
+        </div>
+
+        <div class="card">
+          <div class="st-label">Structure 4 h</div>
+          <div class="st-sub">${sigTxt}</div>
+          <div class="st-label" style="margin-top:12px;">Position dans la jambe</div>
+          <div class="st-bar"><div class="ote" style="left:${left(oteArr[0])}%;width:${Math.max(2, left(oteArr[1]) - left(oteArr[0]))}%"></div><div class="dot" style="left:${posC}%"></div></div>
+          <div class="st-ends"><span>${P(leg.low)}</span><span class="st-sub">éq. ${P(leg.eq)}</span><span>${P(leg.high)}</span></div>
+          <div style="margin-top:8px;font-weight:700;" class="${disc === bull ? "pos" : "amb"}">${zoneTxt}${leg.in_ote ? " · dans l'OTE" : ""}</div>
+          <div class="st-sub">OTE (62–79 %) ${P(oteArr[0])} – ${P(oteArr[1])}</div>
+        </div>
+
+        <div class="card"><div class="st-label">Liquidité la plus proche</div>${liqHtml}</div>
+
+        <div class="card"><div class="st-label">Zones les plus proches</div>${zonesHtml}
+          ${imbHtml ? `<div class="st-sec">Order blocks et FVG</div>${imbHtml}` : ""}</div>
+
+        <div class="card"><div class="st-label">Repères</div>${repHtml}</div>
+
+        <div class="card"><div class="st-label">À venir · 7 jours</div>${stEvents(sym)}
+          <div class="st-note">Le mouvement habituel se mesure automatiquement à chaque publication : il faut 3 publications avant d'afficher une moyenne.</div></div>
+
+        <div class="card">
+          <div class="st-label">Lecture multi-unités de temps</div>
+          <div class="st-sub" style="margin-bottom:6px;">${esc(st.mtf_text || "")}</div>
+          <table class="st-mtf"><thead><tr><th>UT</th><th>Structure</th><th>Élan</th><th>RSI</th><th>Volat.</th><th>Moy. 200</th></tr></thead><tbody>${mtfHtml}</tbody></table>
+        </div>
+        <div class="st-note">Calculs automatiques à partir des bougies Yahoo. Ne constitue pas un conseil en investissement.</div>`;
+      bindStructure();
+    }
+
+    function bindStructure() {
+      document.querySelectorAll("[data-st-asset]").forEach((b) => {
+        b.onclick = () => {
+          stPrefs.asset = b.getAttribute("data-st-asset");
+          stSave();
+          renderStructure();
+        };
+      });
+      document.querySelectorAll("[data-st-layer]").forEach((b) => {
+        b.onclick = () => {
+          const k = b.getAttribute("data-st-layer");
+          stPrefs.layers = stPrefs.layers.includes(k) ? stPrefs.layers.filter((x) => x !== k) : [...stPrefs.layers, k];
+          stSave();
+          renderStructure();
+        };
+      });
+    }
+
+    document.getElementById("st-mt5").addEventListener("change", (e) => {
+      stPrefs.mt5 = e.target.checked;
+      stSave();
+      if (stateData) renderStructure();
+    });
 
     async function loadData() {
       try {
@@ -1080,7 +1545,7 @@
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         stateData = await res.json();
         renderAll();
-      } catch (err) {
+      } catch (_) {
         const badge = document.getElementById("freshness-badge");
         if (!stateData) {
           badge.textContent = "Erreur chargement data.json";
@@ -1096,9 +1561,9 @@
         document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         const target = btn.getAttribute("data-tab");
-        document.getElementById("tab-ia").classList.toggle("hidden", target !== "ia");
-        document.getElementById("tab-setups").classList.toggle("hidden", target !== "setups");
-        document.getElementById("tab-news").classList.toggle("hidden", target !== "news");
+        ["ia", "setups", "struct", "news"].forEach((t) => {
+          document.getElementById(`tab-${t}`).classList.toggle("hidden", target !== t);
+        });
       });
     });
 
