@@ -1,6 +1,7 @@
 import calendar
 import json
 import os
+import time
 from datetime import datetime, timedelta, timezone
 
 import feedparser
@@ -572,29 +573,38 @@ def generate_ai_synthesis(macro, headlines, events, tech):
     last_error = "Erreur synthèse IA lors de l'appel API"
 
     for model_name in models:
-        try:
-            url = (
-                "https://generativelanguage.googleapis.com/v1beta/models/"
-                f"{model_name}:generateContent?key={api_key}"
-            )
-            resp = requests.post(url, json=payload, timeout=30)
-            if resp.status_code == 200:
-                data = resp.json()
-                text = data["candidates"][0]["content"]["parts"][0]["text"]
-                return {"status": "ok", "model": model_name, "summary": text}
+        for attempt in range(2):
             try:
-                err_msg = resp.json().get("error", {}).get("message", "")
-            except Exception:
-                err_msg = ""
-            err_text = f"Erreur synthèse IA (HTTP {resp.status_code} sur {model_name}) : {err_msg}".strip()
-            if first_error is None:
-                first_error = err_text
-            last_error = err_text
-        except Exception as e:
-            err_text = f"Erreur synthèse IA ({model_name}) : {e}"
-            if first_error is None:
-                first_error = err_text
-            last_error = err_text
+                url = (
+                    "https://generativelanguage.googleapis.com/v1beta/models/"
+                    f"{model_name}:generateContent?key={api_key}"
+                )
+                resp = requests.post(url, json=payload, timeout=30)
+                if resp.status_code == 200:
+                    data = resp.json()
+                    text = data["candidates"][0]["content"]["parts"][0]["text"]
+                    return {"status": "ok", "model": model_name, "summary": text}
+                if resp.status_code in (429, 503) and attempt == 0:
+                    time.sleep(3)
+                    continue
+                try:
+                    err_msg = resp.json().get("error", {}).get("message", "")
+                except Exception:
+                    err_msg = ""
+                err_text = f"Erreur synthèse IA (HTTP {resp.status_code} sur {model_name}) : {err_msg}".strip()
+                if first_error is None:
+                    first_error = err_text
+                last_error = err_text
+                break
+            except Exception as e:
+                if attempt == 0:
+                    time.sleep(3)
+                    continue
+                err_text = f"Erreur synthèse IA ({model_name}) : {e}"
+                if first_error is None:
+                    first_error = err_text
+                last_error = err_text
+                break
 
     return {"status": "error", "summary": first_error or last_error}
 
