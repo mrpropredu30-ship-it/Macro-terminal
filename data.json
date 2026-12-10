@@ -1,20 +1,40 @@
 {
-  "updated_at": "2026-12-10T12:10:15.595242+00:00",
+  "updated_at": "2026-12-10T12:29:19.894450+00:00",
   "macro": {
     "DXY": {
-      "price": 104.855,
-      "change_24h": 0.25
+      "price": 104.784,
+      "change_24h": 0.18
     },
     "US10Y": {
       "price": 4.937,
       "change_24h": -1.54
     },
     "VIX": {
-      "price": 21.41,
-      "change_24h": -4.97
+      "price": 21.56,
+      "change_24h": -1.51
     }
   },
   "headlines": [
+    {
+      "title": "Analysis-Investors brace for growth risks as Fed signals more rate hikes",
+      "published": "10/12 12:14 UTC",
+      "source": "Macro/Market"
+    },
+    {
+      "title": "Brokerages bump up rate-hike forecasts on hawkish Fed stance",
+      "published": "10/12 12:13 UTC",
+      "source": "Macro/Market"
+    },
+    {
+      "title": "NeoTerrex Upsizes Oversubscribed Private Placement to $1.38 Million",
+      "published": "10/12 12:07 UTC",
+      "source": "Macro/Market"
+    },
+    {
+      "title": "Nuvau Grows Thundermine from a Historical Gold Showing into an Extensive High-Grade Gold System at Matagami; Latest 2026 Results Include 110.60 g/t Au over 1.25 m and 67.61 g/t Au over 1.40 m",
+      "published": "10/12 12:06 UTC",
+      "source": "Macro/Market"
+    },
     {
       "title": "Silver Acadia Trenching Program Highlights Gold and VMS Potential at Goldstrike and Sedex",
       "published": "10/12 12:00 UTC",
@@ -51,28 +71,8 @@
       "source": "Macro/Market"
     },
     {
-      "title": "Brazil’s lower house backs tax hike for banks, tech firms in fiscal push",
-      "published": "10/12 11:49 UTC",
-      "source": "Macro/Market"
-    },
-    {
-      "title": "Turkey’s central bank holds rate steady at 36% in December",
-      "published": "10/12 11:47 UTC",
-      "source": "Macro/Market"
-    },
-    {
-      "title": "Eldorado Gold Reports Inaugural 42.5 Million Tonne Inferred Mineral Resource Estimate at Saskatchewan Project",
-      "published": "10/12 11:45 UTC",
-      "source": "Macro/Market"
-    },
-    {
-      "title": "IRS raises 401(k) limits for 2027. Here’s how eligible workers can invest over $55,000 across 3 tax-advantaged accounts",
-      "published": "10/12 11:45 UTC",
-      "source": "Macro/Market"
-    },
-    {
-      "title": "'To be blunt, this is not good': Fox Business host reacts to economy losing 6,000 jobs in November. Protect yourself",
-      "published": "10/12 11:45 UTC",
+      "title": "BULGOLD Announces Grant of Stock Options",
+      "published": "10/12 12:00 UTC",
       "source": "Macro/Market"
     }
   ],
@@ -115,7 +115,7 @@
   ],
   "tech": {
     "XAUUSD": {
-      "price": 3803.6,
+      "price": 3807.6,
       "trend_h4": "BULLISH",
       "confidence_score": 51,
       "swing_high_h4": 3881.2,
@@ -124,7 +124,7 @@
       "ote_705": 3720.95,
       "ote_786": 3702.54,
       "fvg_h1": "FVG Baissier H1 [3812.4 - 3836.2]",
-      "sl_ref": 3642.43,
+      "sl_ref": 3642.1,
       "tp1_ref": 3881.2,
       "tp2_ref": 3943.03,
       "sparkline": [
@@ -167,15 +167,15 @@
         3783.4,
         3801.3,
         3804.4,
-        3803.6
+        3807.6
       ],
       "mtf_setups": {
         "H4_M15": {
           "setup_id": "BULLISH_3881.2_3653.9",
           "pair": "H4/M15",
-          "price": 3803.6,
-          "rr_tp1": 2.04,
-          "distance_entry_pct": -2.17,
+          "price": 3807.6,
+          "rr_tp1": 2.03,
+          "distance_entry_pct": -2.28,
           "bias": "BULLISH",
           "confidence_score": 51,
           "ob": {
@@ -184,24 +184,24 @@
             "high": 3796.5
           },
           "liq_above": [
-            3803.6,
-            3812.4,
-            3819.4
+            3808.2,
+            3815.6,
+            3823.1
           ],
           "liq_below": [
-            3803.4,
-            3796.5,
-            3788.7
+            3806.2,
+            3799.3,
+            3790.8
           ],
           "entry_ref": 3720.95,
-          "sl_ref": 3642.43,
+          "sl_ref": 3642.1,
           "tp1_ref": 3881.2,
           "tp2_ref": 3943.03
         }
       }
     },
     "NAS100": {
-      "price": 26669.5,
+      "price": 26641.2,
       "trend_h4": "BEARISH",
       "confidence_score": 58,
       "swing_high_h4": 27792.8,
@@ -210,7 +210,7 @@
       "ote_705": 27355.3,
       "ote_786": 27475.4,
       "fvg_h1": "FVG Baissier H1 [26644.8 - 26800.5]",
-      "sl_ref": 27868.7,
+      "sl_ref": 27870.5,
       "tp1_ref": 26310.0,
       "tp2_ref": 25906.7,
       "sparkline": [
@@ -253,41 +253,41 @@
         26560.8,
         26634.5,
         26664.2,
-        26669.5
+        26641.2
       ],
       "mtf_setups": {
         "H4_M15": {
           "setup_id": "BEARISH_27792.8_26310.0",
           "pair": "H4/M15",
-          "price": 26669.5,
-          "rr_tp1": 2.04,
-          "distance_entry_pct": 2.57,
+          "price": 26641.2,
+          "rr_tp1": 2.03,
+          "distance_entry_pct": 2.68,
           "bias": "BEARISH",
           "confidence_score": 58,
           "ob": {
             "type": "OB Baissier",
-            "low": 26700.2,
-            "high": 26768.8
+            "low": 26623.2,
+            "high": 26674.0
           },
           "liq_above": [
-            26671.2,
-            26722.2,
-            26821.5
+            26644.8,
+            26696.0,
+            26758.2
           ],
           "liq_below": [
-            26647.5,
-            26594.5,
-            26544.0
+            26638.8,
+            26585.0,
+            26536.2
           ],
           "entry_ref": 27355.3,
-          "sl_ref": 27868.7,
+          "sl_ref": 27870.5,
           "tp1_ref": 26310.0,
           "tp2_ref": 25906.7
         }
       }
     },
     "BTCUSD": {
-      "price": 48222.0,
+      "price": 48175.0,
       "trend_h4": "BULLISH",
       "confidence_score": 58,
       "swing_high_h4": 51013.0,
@@ -296,7 +296,7 @@
       "ote_705": 44649.0,
       "ote_786": 43918.0,
       "fvg_h1": "FVG Baissier H1 [47947.0 - 48373.0]",
-      "sl_ref": 41748.0,
+      "sl_ref": 41746.0,
       "tp1_ref": 51013.0,
       "tp2_ref": 53469.0,
       "sparkline": [
@@ -339,15 +339,15 @@
         47747.0,
         47894.0,
         48230.0,
-        48222.0
+        48175.0
       ],
       "mtf_setups": {
         "H4_M15": {
           "setup_id": "BULLISH_51013.0_41986.0",
           "pair": "H4/M15",
-          "price": 48222.0,
+          "price": 48175.0,
           "rr_tp1": 2.19,
-          "distance_entry_pct": -7.41,
+          "distance_entry_pct": -7.32,
           "bias": "BULLISH",
           "confidence_score": 58,
           "ob": {
@@ -356,24 +356,24 @@
             "high": 47882.0
           },
           "liq_above": [
-            48224.0,
-            48313.0,
-            48425.0
+            48241.0,
+            48425.0,
+            48544.0
           ],
           "liq_below": [
-            48125.0,
+            48147.0,
             47962.0,
             47831.0
           ],
           "entry_ref": 44649.0,
-          "sl_ref": 41748.0,
+          "sl_ref": 41746.0,
           "tp1_ref": 51013.0,
           "tp2_ref": 53469.0
         }
       }
     },
     "EURUSD": {
-      "price": 1.08696,
+      "price": 1.08731,
       "trend_h4": "BULLISH",
       "confidence_score": 51,
       "swing_high_h4": 1.09004,
@@ -382,7 +382,7 @@
       "ote_705": 1.08265,
       "ote_786": 1.08181,
       "fvg_h1": "FVG Baissier H1 [1.08707 - 1.08814]",
-      "sl_ref": 1.07899,
+      "sl_ref": 1.07896,
       "tp1_ref": 1.09004,
       "tp2_ref": 1.09289,
       "sparkline": [
@@ -425,40 +425,40 @@
         1.08684,
         1.08755,
         1.08648,
-        1.08684
+        1.08731
       ],
       "mtf_setups": {
         "H4_M15": {
           "setup_id": "BULLISH_1.09004_1.07956",
           "pair": "H4/M15",
-          "price": 1.08696,
-          "rr_tp1": 2.02,
-          "distance_entry_pct": -0.4,
+          "price": 1.08731,
+          "rr_tp1": 2.0,
+          "distance_entry_pct": -0.43,
           "bias": "BULLISH",
           "confidence_score": 51,
           "ob": {
             "type": "OB Haussier",
-            "low": 1.08719,
-            "high": 1.08743
+            "low": 1.08648,
+            "high": 1.08719
           },
           "liq_above": [
-            1.08707,
-            1.08909
+            1.08731,
+            1.08932
           ],
           "liq_below": [
-            1.08696,
+            1.08719,
             1.08495,
             1.08295
           ],
           "entry_ref": 1.08265,
-          "sl_ref": 1.07899,
+          "sl_ref": 1.07896,
           "tp1_ref": 1.09004,
           "tp2_ref": 1.09289
         }
       }
     },
     "GBPUSD": {
-      "price": 1.30203,
+      "price": 1.30271,
       "trend_h4": "BULLISH",
       "confidence_score": 63,
       "swing_high_h4": 1.30623,
@@ -467,7 +467,7 @@
       "ote_705": 1.29614,
       "ote_786": 1.29499,
       "fvg_h1": "FVG Haussier H1 [1.30283 - 1.30305]",
-      "sl_ref": 1.29135,
+      "sl_ref": 1.29132,
       "tp1_ref": 1.30623,
       "tp2_ref": 1.31013,
       "sparkline": [
@@ -510,40 +510,40 @@
         1.3031,
         1.30314,
         1.30198,
-        1.30188
+        1.30271
       ],
       "mtf_setups": {
         "H4_M15": {
           "setup_id": "BULLISH_1.30623_1.29192",
           "pair": "H4/M15",
-          "price": 1.30203,
-          "rr_tp1": 2.11,
-          "distance_entry_pct": -0.45,
+          "price": 1.30271,
+          "rr_tp1": 2.09,
+          "distance_entry_pct": -0.5,
           "bias": "BULLISH",
           "confidence_score": 63,
           "ob": {
             "type": "OB Haussier",
-            "low": 1.30297,
-            "high": 1.30336
+            "low": 1.30193,
+            "high": 1.30261
           },
           "liq_above": [
-            1.30203,
-            1.30438
+            1.30271,
+            1.30507
           ],
           "liq_below": [
-            1.30202,
-            1.29946,
-            1.2971
+            1.30264,
+            1.30025,
+            1.29772
           ],
           "entry_ref": 1.29614,
-          "sl_ref": 1.29135,
+          "sl_ref": 1.29132,
           "tp1_ref": 1.30623,
           "tp2_ref": 1.31013
         }
       }
     },
     "USDJPY": {
-      "price": 161.157,
+      "price": 161.132,
       "trend_h4": "BULLISH",
       "confidence_score": 78,
       "swing_high_h4": 161.682,
@@ -595,15 +595,15 @@
         161.049,
         161.112,
         161.195,
-        161.153
+        161.132
       ],
       "mtf_setups": {
         "H4_M15": {
           "setup_id": "BULLISH_161.682_160.142",
           "pair": "H4/M15",
-          "price": 161.157,
+          "price": 161.132,
           "rr_tp1": 2.03,
-          "distance_entry_pct": -0.35,
+          "distance_entry_pct": -0.33,
           "bias": "BULLISH",
           "confidence_score": 78,
           "ob": {
@@ -612,13 +612,13 @@
             "high": 161.183
           },
           "liq_above": [
-            161.166,
+            161.132,
             161.682
           ],
           "liq_below": [
-            161.149,
-            160.858,
-            160.553
+            161.13,
+            160.781,
+            160.461
           ],
           "entry_ref": 160.596,
           "sl_ref": 160.06,
@@ -631,6 +631,6 @@
   "ai_synthesis": {
     "status": "ok",
     "model": "gemini-3.5-flash-lite",
-    "summary": "Voici une analyse macroéconomique et technique concise des principaux actifs, basée sur les données fournies :\n\n---\n\n### **Contexte Macroéconomique Global**\n* **Indicateurs clés :** Le Dollar Index ($DXY$) se renforce légèrement à 104,85 (+0,25 %), tandis que le rendement obligataire américain à 10 ans ($US10Y$) recule à 4,937 %. Le $VIX$ baisse de près de 5 % (21,41), traduisant une diminution de la volatilité et un appétit pour le risque modéré.\n* **Inflation et Emploi (USA) :** Les récents chiffres de l'inflation (CPI) montrent une décélération mensuelle (-0,1 %) mais une glissade annuelle persistante (CPI global à 3,7 %, Core à 2,9 %). Le marché surveille de près les signaux de faiblesse de l'emploi américain (-6k emplois en novembre), pesant sur les perspectives de la Fed.\n\n---\n\n### **Analyses par Actif**\n\n#### **1. XAUUSD (Or)**\n* **Macro :** Le repli des rendements du Trésor soutient les métaux précieux, confortés par un flux constant de nouvelles positives sur l'exploration aurifère.\n* **Technique (H4) :** **BULLISH** (Confiance : 51 %)\n  * **Prix actuel :** 3803,6 $\n  * **Zones clés :** Le prix teste la zone intermédiaire. Un retour vers l'OTE de 70,5% (3720,95 $) offrirait un meilleur point d'entrée haussier.\n  * **Objectifs :** TP1 : 3881,2 $ | TP2 : 3943,0 $ — **Stop Loss :** 3642,4 $\n\n#### **2. NAS100**\n* **Macro :** Pressions fiscales et régulatrices sur les valeurs technologiques (notamment au Brésil), sur fond d'incertitudes économiques générales.\n* **Technique (H4) :** **BEARISH** (Confiance : 58 %)\n  * **Prix actuel :** 26 669,5\n  * **Zones clés :** Tendance baissière de fond. Une correction technique vers la zone OTE (27 355 $) ou l'Order Block baissier (26 700 - 26 768) pourrait être exploitée pour vendre.\n  * **Objectifs :** TP1 : 26 310,0 | TP2 : 25 906,7 — **Stop Loss :** 27 868,7\n\n#### **3. BTCUSD (Bitcoin)**\n* **Macro :** Évolue dans un climat de consolidation macro, corrélé modérément au appétit pour le risque global et aux limites de placement institutionnel (IRS 401k).\n* **Technique (H4) :** **BULLISH** (Confiance : 58 %)\n  * **Prix actuel :** 48 222 $\n  * **Zones clés :** Soutenu par un Order Block haussier (47 798 - 47 882 $). L'OTE à 44 649 $ reste une cible idéale de retranchement en cas de correction plus profonde.\n  * **Objectifs :** TP1 : 51 013 $ | TP2 : 53 469 $ — **Stop Loss :** 41 748 $\n\n#### **4. EURUSD**\n* **Macro :** La légère fermeté du $DXY$ limite les velléités haussières de la monnaie unique, malgré un dollar globalement prudent.\n* **Technique (H4) :** **BULLISH** (Confiance : 51 %)\n  * **Prix actuel :** 1,0869\n  * **Zones clés :** Évolution juste sous un FVG baissier H1 (1,0870 - 1,0881). Un repli vers l'OTE 70,5 % (1,0826) est préférable pour viser le swing high.\n  * **Objectifs :** TP1 : 1,0900 | TP2 : 1,0928 — **Stop Loss :** 1,0789\n\n#### **5. GBPUSD**\n* **Macro :** Soutenu par une dynamique locale correcte, malgré des perspectives de croissance du PIB britannique fragiles (0,1 % attendu).\n* **Technique (H4) :** **BULLISH** (Confiance : 63 %)\n  * **Prix actuel :** 1,3020\n  * **Zones clés :** Structure solide. Chercher une respiration vers l'OTE à 1,2961 ou l'OB haussier (1,3029) pour un ratio risque/rendement optimal (RR > 2).\n  * **Objectifs :** TP1 : 1,3062 | TP2 : 1,3101 — **Stop Loss :** 1,2913\n\n#### **6. USDJPY**\n* **Macro :** Le dollar reste fort face au yen, maintenant la paire sur des sommets historiques récents.\n* **Technique (H4) :** **BULLISH** (Confiance forte : 78 %)\n  * **Prix actuel :** 161,15\n  * **Zones clés :** Forte impulsion haussière. Un léger retranchement vers l'OTE à 160,59 offre un setup d'achat de haute probabilité.\n  * **Objectifs :** TP1 : 161,68 | TP2 : 162,10 — **Stop Loss :** 160,06"
+    "summary": "Voici une analyse macroéconomique et technique concise pour les actifs demandés.\n\n### 🌍 Contexte Macroéconomique Global\n* **Indicateurs US :** Le dollar (DXY) se maintient fermement à 104,78 (+0,18 %) tandis que les rendements à 10 ans (US10Y) refluent légèrement à 4,937 %. Le VIX reste modéré à 21,56.\n* **Inflation & Fed :** Les derniers chiffres de l'inflation US (CPI) montrent un ralentissement mensuel (CPI m/m à -0,1 %), mais le CPI global reste élevé en glissement annuel à 3,7 % (Core à 2,9 %). Le ton de la Fed reste restrictif (*hawkish*), alimentant les craintes de resserrement prolongé et de risques sur la croissance.\n\n---\n\n### 📊 Analyses Techniques par Actif\n\n#### 1. XAUUSD (Or)\n* **Macro :** Soutenu par les incertitudes sur la croissance et l'inflation persistante, malgré un DXY résilient.\n* **technique (H4) :** **Haussier** (Confiance : 51%). Le prix évolue autour de 3807,60 $. \n* **Stratégie :** Attendre un retour sur la zone OTE / Order Block haussier (autour de 3720 $ - 3790 $) pour viser le swing high à 3881,20 $. Stop-loss sous 3642,10 $.\n\n#### 2. NAS100 (Nasdaq)\n* **Macro :** Pénalisé par la perspective de taux directeurs plus élevés plus longtemps, pèse sur les valorisations technologiques.\n* **Technique (H4) :** **Baissier** (Confiance : 58%). Prix actuel : 26 641,20.\n* **Stratégie :** Tendance baissière confirmée. Recherche de vente sur rebond technique vers l'Order Block baissier / OTE (27 355) pour cibler le support de 26 310, puis 25 906. Stop-loss au-dessus de 27 870.\n\n#### 3. BTCUSD (Bitcoin)\n* **Macro :** Évolue au rythme de l'appétit pour le risque global et de la liquidité en USD.\n* **Technique (H4) :** **Haussier** (Confiance : 58%). Prix actuel : 48 175 $.\n* **Stratégie :** Biais acheteur à moyen terme. Privilégier les achats sur repli vers la zone de retranchement OTE (autour de 44 649 $ - 47 800 $) avec un objectif principal sur le sommet à 51 013 $. Stop-loss sous 41 746 $.\n\n#### 4. EURUSD\n* **Macro :** Évolue dans l'ombre d'un dollar fort stimulé par la politique prudente de la Fed.\n* **Technique (H4) :** **Haussier** (Confiance : 51%). Prix actuel : 1,0873.\n* **Stratégie :** Consolidation haussière. Un test de la zone OTE / OB (vers 1,0826 - 1,0864) offre un point d'entrée intéressant pour viser 1,0900. Stop-loss sous 1,0789.\n\n#### 5. GBPUSD\n* **Macro :** Tempéré par des publications de croissance au Royaume-Uni mitigées (GDP m/m à 0,1 %) face à un billet vert dominant.\n* **Technique (H4) :** **Haussier** (Confiance : 63%). Prix actuel : 1,3027.\n* **Stratégie :** L'un des indices de confiance les plus solides. Attendre une correction mineure vers l'OB haussier (1,3019 - 1,3026) ou l'OTE (1,2961) pour viser 1,3062. Stop-loss sous 1,2913.\n\n#### 6. USDJPY\n* **Macro :** Porté par le différentiel de taux toujours favorable au dollar face à un yen sous pression.\n* **Technique (H4) :** **Haussier** (Confiance forte : 78%). Prix actuel : 161,13.\n* **Stratégie :** Forte dynamique acheteuse. Entrée possible sur le support immédiat / OB haussier (161,09 - 161,18) ou repli sur l'OTE (160,59) pour cibler le récent sommet à 161,68. Stop-loss strict sous 160,06."
   }
 }
