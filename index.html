@@ -116,18 +116,20 @@
     .neg { color: var(--red); }
 
     .tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      display: flex;
+      flex-wrap: wrap;
       gap: 6px;
       margin-bottom: 12px;
     }
 
     .tab-btn {
+      flex: 1 1 calc(33.33% - 6px);
+      min-width: 92px;
       background: var(--card);
       color: var(--muted);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 9px 4px;
+      padding: 9px 6px;
       font-size: 0.75rem;
       font-weight: 700;
       cursor: pointer;
@@ -474,6 +476,30 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .auto-trade {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      font-size: 0.76rem;
+      line-height: 1.45;
+    }
+    .auto-trade .at-title { font-weight: 800; font-size: 0.8rem; }
+    .auto-trade .at-levels { color: var(--muted); margin-top: 3px; font-variant-numeric: tabular-nums; }
+    .auto-trade.at-win { border-color: rgba(34,197,94,0.55); background: rgba(34,197,94,0.1); }
+    .auto-trade.at-loss { border-color: rgba(239,68,68,0.55); background: rgba(239,68,68,0.1); }
+    .auto-trade.at-open { border-color: rgba(245,158,11,0.55); background: rgba(245,158,11,0.1); }
+    .auto-stats {
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 0.8rem;
+      line-height: 1.6;
+    }
+    .auto-stats strong { font-variant-numeric: tabular-nums; }
+
     .tracker-row {
       display: flex;
       flex-wrap: wrap;
@@ -707,6 +733,7 @@
   <div class="tabs">
     <button class="tab-btn active" data-tab="ia">Synthèse IA</button>
     <button class="tab-btn" data-tab="setups">Setups</button>
+    <button class="tab-btn" data-tab="results">Résultats</button>
     <button class="tab-btn" data-tab="struct">Structure</button>
     <button class="tab-btn" data-tab="news">News &amp; Eco</button>
   </div>
@@ -723,6 +750,10 @@
   </section>
 
   <section id="tab-setups" class="hidden"></section>
+
+  <section id="tab-results" class="hidden">
+    <div id="results-content"><div class="card">Chargement des résultats...</div></div>
+  </section>
 
   <section id="tab-struct" class="hidden">
     <div id="st-assets" class="st-assets"></div>
@@ -750,6 +781,8 @@
     const OFFSET_STORAGE_KEY = "alpha_terminal_offsets_v1";
     const STALE_MINUTES_THRESHOLD = 60;
     const REFRESH_INTERVAL_MS = 60000;
+
+    const PRIORITY_ASSETS = ["XAUUSD", "NAS100", "BTCUSD"];
 
     const ASSET_NAMES = {
       XAUUSD: "Or (XAUUSD)",
@@ -792,6 +825,19 @@
       savedOffsets = Object.assign({}, DEFAULT_OFFSETS, parsedOffsets || {});
     } catch (_) {
       savedOffsets = Object.assign({}, DEFAULT_OFFSETS);
+    }
+
+    function orderSymbols(keys) {
+      const arr = Array.from(keys || []);
+      arr.sort((a, b) => {
+        const ia = PRIORITY_ASSETS.indexOf(a);
+        const ib = PRIORITY_ASSETS.indexOf(b);
+        if (ia !== -1 && ib !== -1) return ia - ib;
+        if (ia !== -1) return -1;
+        if (ib !== -1) return 1;
+        return 0;
+      });
+      return arr;
     }
 
     function persistChecks() {
@@ -937,6 +983,12 @@
     }
 
     function updateWinrateSummary() {
+      const ats = stateData && stateData.trade_stats && stateData.trade_stats.total;
+      if (ats && ats.wins + ats.losses > 0) {
+        document.getElementById("winrate-badge").textContent =
+          `Auto : ${ats.wins}/${ats.wins + ats.losses} (${ats.pct}%)`;
+        return;
+      }
       let wins = 0;
       let losses = 0;
       const perAsset = {};
@@ -957,9 +1009,9 @@
 
       const total = wins + losses;
       const pct = total > 0 ? Math.round((wins / total) * 100) : 0;
-      const assetParts = Object.entries(perAsset)
-        .filter(([, st]) => st.w + st.l > 0)
-        .map(([sym, st]) => `${sym}: ${st.w}/${st.w + st.l}`);
+      const assetParts = orderSymbols(Object.keys(perAsset))
+        .filter((sym) => perAsset[sym].w + perAsset[sym].l > 0)
+        .map((sym) => `${sym}: ${perAsset[sym].w}/${perAsset[sym].w + perAsset[sym].l}`);
 
       const detail = assetParts.length ? ` (${assetParts.join(", ")})` : "";
       document.getElementById("winrate-badge").textContent =
@@ -986,13 +1038,106 @@
       }).join("");
     }
 
+    function fmtTradeDate(iso) {
+      if (!iso) return "";
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return "";
+      return d.toLocaleString("fr-FR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+    }
+
+    function autoTradeHtml(sym, setup, offset, decimals) {
+      const log = (stateData && stateData.trade_log) || {};
+      const t = setup && setup.setup_id ? log[`${sym}__${setup.setup_id}`] : null;
+      if (!t) {
+        return `<div class="auto-trade"><div class="at-title">🤖 Suivi auto : enregistrement au prochain cycle…</div></div>`;
+      }
+      let cls = "", title = "";
+      if (t.status === "pending") {
+        title = "⏳ EN ATTENTE — entrée pas encore touchée";
+      } else if (t.status === "entered") {
+        cls = "at-open"; title = `🟡 ENTRÉ (${fmtTradeDate(t.entered_at)}) — en cours`;
+      } else if (t.status === "tp1") {
+        cls = "at-win"; title = `✅ TP1 atteint (${fmtTradeDate(t.tp1_at)}) — vise TP2`;
+      } else {
+        const when = fmtTradeDate(t.closed_at);
+        const map = {
+          TP2: ["at-win", `🏆 TP2 ATTEINT (${when})`],
+          TP1: ["at-win", `✅ TP1 atteint, clôturé (${when})`],
+          TP1_SL: ["at-win", `✅ TP1 atteint puis SL touché (${when})`],
+          SL: ["at-loss", `❌ SL TOUCHÉ (${when})`],
+          MANQUE: ["", `⚪ Manqué : TP1 atteint sans retour sur l'entrée (${when})`],
+          EXPIRE: ["", "⚪ Expiré : entrée jamais touchée"],
+          EXPIRE_ENTRE: ["", "⚪ Expiré après entrée, sans TP ni SL"],
+          REMPLACE: ["", "⚪ Remplacé par un nouveau setup"]
+        };
+        const m = map[t.result] || ["", "⚪ Clôturé"];
+        cls = m[0]; title = m[1];
+      }
+      const f = (v) => applyOffset(v, offset, decimals);
+      return `
+        <div class="auto-trade ${cls}">
+          <div class="at-title">🤖 ${title}</div>
+          <div class="at-levels">Niveaux figés le ${fmtTradeDate(t.created_at)} — MT5 : entrée ${f(t.entry)} • SL ${f(t.sl)} • TP1 ${f(t.tp1)} • TP2 ${f(t.tp2)}</div>
+        </div>`;
+    }
+
+    function autoStatsHtml() {
+      const st = stateData && stateData.trade_stats;
+      if (!st || !st.total) {
+        return `<div class="card"><div class="mtf-meta">Aucune statistique automatique enregistrée pour le moment.</div></div>`;
+      }
+      const pctTxt = (b) => (b && b.pct != null ? `${b.pct}%` : "—");
+      const pctColor = (b) => (!b || b.pct == null ? "var(--muted)" : b.pct >= 50 ? "#22c55e" : "#ef4444");
+      const t = st.total;
+      const n = t.wins + t.losses;
+      const tp2Pct = n > 0 ? Math.round((t.tp2 / n) * 100) : null;
+
+      const row = (label, b) => {
+        const nb = b ? b.wins + b.losses : 0;
+        return `
+          <div style="display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px solid var(--border);">
+            <span>${label}</span>
+            <span><strong style="color:${pctColor(b)}">${pctTxt(b)}</strong>
+              <span style="color:var(--muted)"> (${b ? b.wins : 0} réussis / ${nb} terminés${b && b.pending + b.open > 0 ? ` • ${b.pending + b.open} en cours` : ""})</span></span>
+          </div>`;
+      };
+
+      const symKeys = orderSymbols(Object.keys(ASSET_NAMES));
+      Object.keys(st.per_sym || {}).forEach((k) => { if (!symKeys.includes(k)) symKeys.push(k); });
+      const perAsset = symKeys.map((k) => row(k, (st.per_sym || {})[k])).join("");
+
+      const band = st.score_band || 70;
+      const hi = st.by_score && st.by_score.high, lo = st.by_score && st.by_score.low;
+
+      return `
+        <div class="auto-stats">
+          <div><strong>🤖 Résultats &amp; statistiques automatiques</strong></div>
+          <div style="display:flex;align-items:baseline;gap:10px;margin:6px 0 8px;">
+            <span style="font-size:1.9rem;font-weight:800;color:${pctColor(t)}">${pctTxt(t)}</span>
+            <span>de setups réussis<br><span style="color:var(--muted)">${t.wins} réussis / ${n} terminés${tp2Pct != null ? ` • TP2 : ${tp2Pct}%` : ""}</span></span>
+          </div>
+          <div style="color:var(--muted);margin-bottom:6px;">En attente : ${t.pending} • En cours : ${t.open}</div>
+          <div><strong>Par actif</strong></div>
+          ${perAsset}
+          <div style="margin-top:8px;"><strong>Par score</strong></div>
+          ${row(`Score ≥ ${band}`, hi)}
+          ${row(`Score < ${band}`, lo)}
+          <div style="color:var(--muted);margin-top:8px;">Réussi = TP1 atteint. SL et TP dans la même bougie 5 min : le SL est retenu.</div>
+        </div>`;
+    }
+
+    function renderResults() {
+      document.getElementById("results-content").innerHTML = autoStatsHtml();
+    }
+
     function buildSetupCardsHtml(tech, events) {
-      const entries = Object.entries(tech || {});
-      if (!entries.length) {
+      const orderedSyms = orderSymbols(Object.keys(tech || {}));
+      if (!orderedSyms.length) {
         return `<div class="card">Aucun setup disponible.</div>`;
       }
 
-      return entries.map(([sym, data]) => {
+      return orderedSyms.map((sym) => {
+        const data = tech[sym];
         if (!data || data.error) {
           return `
             <div class="card">
@@ -1134,6 +1279,8 @@
               />
             </div>
 
+            ${autoTradeHtml(sym, setup, offset, decimals)}
+
             <div class="tracker-row" data-setup-key="${key}">
               <label class="tracker-item">
                 <input type="checkbox" data-field="watched" ${flags.watched ? "checked" : ""} />
@@ -1185,21 +1332,38 @@
       });
 
       document.querySelectorAll(".offset-input").forEach((inp) => {
-        inp.onchange = (e) => {
-          const sym = e.target.getAttribute("data-offset-sym");
-          const parsed = Number(e.target.value);
+        const commitOffset = (el) => {
+          const sym = el.getAttribute("data-offset-sym");
+          const parsed = Number(el.value);
           savedOffsets[sym] = Number.isNaN(parsed) ? 0 : parsed;
           persistOffsets();
           renderSetups(stateData && stateData.tech, stateData && stateData.events);
+        };
+        inp.onchange = (e) => commitOffset(e.target);
+        inp.onkeydown = (e) => {
+          if (e.key === "Enter") {
+            e.target.blur();
+            commitOffset(e.target);
+          }
         };
       });
     }
 
     function renderSetups(tech, events) {
+      const activeOffsetInput = document.activeElement && document.activeElement.classList
+        && document.activeElement.classList.contains("offset-input")
+        ? document.activeElement.getAttribute("data-offset-sym")
+        : null;
+
       const cardsHtml = buildSetupCardsHtml(tech, events);
       document.getElementById("tab-setups").innerHTML = cardsHtml;
       document.getElementById("ia-setup-cards").innerHTML = cardsHtml;
       bindTrackerListeners();
+
+      if (activeOffsetInput) {
+        const targetInp = document.querySelector(`.offset-input[data-offset-sym="${activeOffsetInput}"]`);
+        if (targetInp) targetInp.focus();
+      }
     }
 
     function renderSynthesis(aiSynthesis) {
@@ -1230,7 +1394,7 @@
       }
 
       if (!events || !events.length) {
-        eList.innerHTML = `<div class="mtf-meta">Aucun événement USD/EUR à fort impact cette semaine.</div>`;
+        eList.innerHTML = `<div class="mtf-meta">Aucun événement USD/EUR/GBP/JPY à fort impact cette semaine.</div>`;
       } else {
         eList.innerHTML = events.map((ev) => `
           <div class="news-item">
@@ -1248,6 +1412,7 @@
       renderMacro(stateData.macro);
       renderSynthesis(stateData.ai_synthesis);
       renderSetups(stateData.tech, stateData.events);
+      renderResults();
       renderNews(stateData.headlines, stateData.events);
       try {
         renderStructure();
@@ -1335,7 +1500,14 @@
         M15: st.ohlc_m15
       };
       const activeTf = tfMap[stPrefs.tf] ? stPrefs.tf : "H4";
-      const bars = (tfMap[activeTf] || st.ohlc_h4 || []).filter((b) => Array.isArray(b) && b[2] != null && b[3] != null).slice(-90);
+      const pxOff = stPrefs.mt5 ? getOffsetForAsset(sym) : 0;
+      const shPx = (v) => (v == null || Number.isNaN(Number(v)) ? null : Number(v) + pxOff);
+
+      const bars = (tfMap[activeTf] || st.ohlc_h4 || [])
+        .filter((b) => Array.isArray(b) && b[2] != null && b[3] != null)
+        .slice(-90)
+        .map((b) => [b[0], shPx(b[1]), shPx(b[2]), shPx(b[3]), shPx(b[4])]);
+
       if (bars.length < 10) return `<div class="st-note">Pas assez de bougies ${esc(activeTf)} pour le graphique (relance une MAJ si besoin).</div>`;
       const W = 360, H = 250, X1 = 296, PAD = 8;
       let lo = Math.min(...bars.map((b) => b[3])), hi = Math.max(...bars.map((b) => b[2]));
@@ -1350,20 +1522,24 @@
 
       for (let i = 0; i <= 4; i++) {
         const v = lo + ((hi - lo) * i) / 4;
-        out.push(`<line x1="0" x2="${X1}" y1="${y(v)}" y2="${y(v)}" stroke="#252e40"/><text x="${W - 2}" y="${y(v) + 3}" text-anchor="end" fill="#8b9bb4" font-size="9">${esc(stPx(sym, v))}</text>`);
+        const dec = getDecimalsForAsset(sym, v);
+        const labPx = Number(v).toLocaleString("fr-FR", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+        out.push(`<line x1="0" x2="${X1}" y1="${y(v)}" y2="${y(v)}" stroke="#252e40"/><text x="${W - 2}" y="${y(v) + 3}" text-anchor="end" fill="#8b9bb4" font-size="9">${esc(labPx)}</text>`);
       }
 
       const band = (a, b, col, lab, x0 = 0) => {
-        if (a == null || b == null) return;
-        const t = Math.min(hi, Math.max(a, b)), u = Math.max(lo, Math.min(a, b));
+        const sa = shPx(a), sb = shPx(b);
+        if (sa == null || sb == null) return;
+        const t = Math.min(hi, Math.max(sa, sb)), u = Math.max(lo, Math.min(sa, sb));
         if (t <= u) return;
         out.push(`<rect x="${x0}" y="${y(t)}" width="${X1 - x0}" height="${Math.max(2, y(u) - y(t))}" fill="${col}" fill-opacity="0.15" stroke="${col}" stroke-opacity="0.5"/>`);
         if (lab && y(u) - y(t) >= 12) out.push(`<text x="${x0 + 3}" y="${y(t) + 10}" fill="${col}" font-size="9">${lab}</text>`);
       };
 
       const line = (v, col, lab, dash) => {
-        if (!inR(v)) return;
-        out.push(`<line x1="0" x2="${X1}" y1="${y(v)}" y2="${y(v)}" stroke="${col}" stroke-width="1.2" stroke-dasharray="${dash || ""}"/><text x="${X1 - 3}" y="${y(v) - 3}" text-anchor="end" fill="${col}" font-size="9">${esc(lab)}</text>`);
+        const sv = shPx(v);
+        if (!inR(sv)) return;
+        out.push(`<line x1="0" x2="${X1}" y1="${y(sv)}" y2="${y(sv)}" stroke="${col}" stroke-width="1.2" stroke-dasharray="${dash || ""}"/><text x="${X1 - 3}" y="${y(sv) - 3}" text-anchor="end" fill="${col}" font-size="9">${esc(lab)}</text>`);
       };
 
       const xOf = (iso) => {
@@ -1400,8 +1576,9 @@
         out.push(`<line x1="${x}" x2="${x}" y1="${y(h)}" y2="${y(l)}" stroke="${col}"/><rect x="${x - bw * 0.35}" y="${y(Math.max(o, c))}" width="${bw * 0.7}" height="${Math.max(1, Math.abs(y(o) - y(c)))}" fill="${col}"/>`);
       });
 
-      if (inR(st.price)) {
-        out.push(`<line x1="0" x2="${X1}" y1="${y(st.price)}" y2="${y(st.price)}" stroke="#fff" stroke-dasharray="1 2"/><rect x="${X1 + 1}" y="${y(st.price) - 8}" width="${W - X1 - 1}" height="16" rx="3" fill="#22c55e"/><text x="${W - 3}" y="${y(st.price) + 4}" text-anchor="end" fill="#0b0e14" font-size="9" font-weight="700">${esc(stPx(sym, st.price))}</text>`);
+      const curSh = shPx(st.price);
+      if (inR(curSh)) {
+        out.push(`<line x1="0" x2="${X1}" y1="${y(curSh)}" y2="${y(curSh)}" stroke="#fff" stroke-dasharray="1 2"/><rect x="${X1 + 1}" y="${y(curSh) - 8}" width="${W - X1 - 1}" height="16" rx="3" fill="#22c55e"/><text x="${W - 3}" y="${y(curSh) + 4}" text-anchor="end" fill="#0b0e14" font-size="9" font-weight="700">${esc(stPx(sym, st.price))}</text>`);
       }
 
       return `<svg class="st-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Graphique ${esc(activeTf)} avec calques">${out.join("")}</svg>`;
@@ -1427,7 +1604,7 @@
 
     function renderStructure() {
       const tech = (stateData && stateData.tech) || {};
-      const syms = Object.keys(tech);
+      const syms = orderSymbols(Object.keys(tech));
       if (!syms.includes(stPrefs.asset) && syms.length) stPrefs.asset = syms[0];
       const sym = stPrefs.asset;
       const activeTf = ST_TFS.some(([k]) => k === stPrefs.tf) ? stPrefs.tf : "H4";
@@ -1613,7 +1790,7 @@
         document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         const target = btn.getAttribute("data-tab");
-        ["ia", "setups", "struct", "news"].forEach((t) => {
+        ["ia", "setups", "results", "struct", "news"].forEach((t) => {
           document.getElementById(`tab-${t}`).classList.toggle("hidden", target !== t);
         });
       });
