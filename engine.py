@@ -633,6 +633,16 @@ def volume_profile(df_part, bins=40):
     return {"poc": float((edges[p] + edges[p + 1]) / 2), "val": float(edges[a]), "vah": float(edges[b + 1])}
 
 
+def ohlc_tail(df, ts_fn, r_fn, n=90):
+    if df is None or df.empty:
+        return []
+    sub = df.tail(n)
+    return [
+        [ts_fn(i), r_fn(o), r_fn(h), r_fn(l), r_fn(c)]
+        for i, o, h, l, c in zip(sub.index, sub["Open"], sub["High"], sub["Low"], sub["Close"])
+    ]
+
+
 def build_structure(sym, decimals, df_h4, df_h1, df_m15, df_d, price):
     def r(x):
         try:
@@ -904,17 +914,6 @@ def build_structure(sym, decimals, df_h4, df_h1, df_m15, df_d, price):
         summary += f", support {r(sup[0]['low'])} – {r(sup[0]['high'])} ({pc(sup[0]['high'])})"
     summary += "."
 
-    ohlc = [
-        [ts(i), r(o), r(h), r(l), r(c)]
-        for i, o, h, l, c in zip(
-            df_h4.index[-110:],
-            df_h4["Open"].tail(110),
-            df_h4["High"].tail(110),
-            df_h4["Low"].tail(110),
-            df_h4["Close"].tail(110),
-        )
-    ]
-
     return {
         "price": r(price),
         "trend": trend or "BULLISH",
@@ -935,7 +934,9 @@ def build_structure(sym, decimals, df_h4, df_h1, df_m15, df_d, price):
         "reperes": reperes,
         "mtf": mtf,
         "mtf_text": mtf_text,
-        "ohlc_h4": ohlc,
+        "ohlc_h4": ohlc_tail(df_h4, ts, r, 90),
+        "ohlc_h1": ohlc_tail(df_h1, ts, r, 90),
+        "ohlc_m15": ohlc_tail(df_m15, ts, r, 90),
     }
 
 
