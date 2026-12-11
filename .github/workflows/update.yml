@@ -25,7 +25,7 @@ jobs:
           python-version: "3.11"
 
       - name: Install dependencies
-        run: pip install feedparser pandas requests yfinance
+        run: pip install feedparser numpy pandas requests yfinance
 
       - name: Run engine
         env:
