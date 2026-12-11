@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-11T22:06:34.214792+00:00",
+  "updated_at": "2026-12-11T22:11:31.082354+00:00",
   "macro": {
     "DXY": {
-      "price": 105.503,
-      "change_24h": -0.16
+      "price": 105.493,
+      "change_24h": -0.17
     },
     "US10Y": {
       "price": 4.883,
@@ -79,7 +79,7 @@
   "events": [],
   "tech": {
     "XAUUSD": {
-      "price": 3754.6,
+      "price": 3753.4,
       "trend_h4": "BEARISH",
       "confidence_score": 51,
       "swing_high_h4": 3881.2,
@@ -131,15 +131,15 @@
         3749.0,
         3743.7,
         3742.9,
-        3754.6
+        3753.4
       ],
       "mtf_setups": {
         "H4_M15": {
           "setup_id": "BEARISH_3881.2_3662.3",
           "pair": "H4/M15",
-          "price": 3754.6,
+          "price": 3753.4,
           "rr_tp1": 2.07,
-          "distance_entry_pct": 1.65,
+          "distance_entry_pct": 1.68,
           "bias": "BEARISH",
           "confidence_score": 51,
           "ob": {
@@ -164,7 +164,7 @@
         }
       },
       "structure": {
-        "price": 3754.6,
+        "price": 3753.4,
         "trend": "BEARISH",
         "signal": {
           "kind": "CHoCH",
@@ -172,12 +172,12 @@
           "level": 3740.0,
           "time": "2026-12-10T17:00:00+00:00"
         },
-        "summary": "Structure baissière en 4 h. Le prix est dans la moitié basse (discount) de la jambe en cours ; résistance la plus proche 3796.86 – 3863.44 (+1.13 %), support 3647.16 – 3712.74 (-1.11 %).",
+        "summary": "Structure baissière en 4 h. Le prix est dans la moitié basse (discount) de la jambe en cours ; résistance la plus proche 3796.86 – 3863.44 (+1.16 %), support 3647.16 – 3712.74 (-1.08 %).",
         "leg": {
           "low": 3662.3,
           "high": 3881.2,
           "eq": 3771.75,
-          "pos": 42.2,
+          "pos": 41.6,
           "ote": [
             3798.02,
             3835.23
@@ -393,7 +393,7 @@
           {
             "structure": "Haussière",
             "elan": "Neutre",
-            "rsi": 45.8,
+            "rsi": 45.7,
             "volatilite": "Élevée",
             "ma200": "En dessous",
             "tf": "Journalier"
@@ -401,7 +401,7 @@
           {
             "structure": "Baissière",
             "elan": "Haussier fort",
-            "rsi": 49.0,
+            "rsi": 48.8,
             "volatilite": "Normale",
             "ma200": "En dessous",
             "tf": "4 h"
@@ -409,7 +409,7 @@
           {
             "structure": "Compression",
             "elan": "Haussier",
-            "rsi": 55.7,
+            "rsi": 55.4,
             "volatilite": "Normale",
             "ma200": "Au-dessus",
             "tf": "1 h"
@@ -417,7 +417,7 @@
           {
             "structure": "Haussière",
             "elan": "Haussier fort",
-            "rsi": 63.3,
+            "rsi": 62.3,
             "volatilite": "Faible",
             "ma200": "En dessous",
             "tf": "15 min"
@@ -1051,9 +1051,9 @@
           [
             "2026-12-11T21:00:00+00:00",
             3742.8,
-            3754.8,
+            3755.0,
             3742.1,
-            3754.6
+            3753.4
           ]
         ],
         "ohlc_h1": [
@@ -1683,9 +1683,9 @@
           [
             "2026-12-11T21:00:00+00:00",
             3742.8,
-            3754.8,
+            3755.0,
             3742.1,
-            3754.6
+            3753.4
           ]
         ],
         "ohlc_m15": [
@@ -2315,15 +2315,15 @@
           [
             "2026-12-11T21:45:00+00:00",
             3750.9,
-            3754.8,
+            3755.0,
             3750.4,
-            3754.6
+            3753.4
           ]
         ]
       }
     },
     "NAS100": {
-      "price": 26346.0,
+      "price": 26348.2,
       "trend_h4": "BEARISH",
       "confidence_score": 52,
       "swing_high_h4": 27058.0,
@@ -2375,15 +2375,15 @@
         26431.0,
         26351.5,
         26316.5,
-        26346.0
+        26348.2
       ],
       "mtf_setups": {
         "H4_M15": {
           "setup_id": "BEARISH_27058.0_25638.2",
           "pair": "H4/M15",
-          "price": 26346.0,
+          "price": 26348.2,
           "rr_tp1": 1.98,
-          "distance_entry_pct": 1.11,
+          "distance_entry_pct": 1.1,
           "bias": "BEARISH",
           "confidence_score": 52,
           "ob": {
@@ -2397,8 +2397,8 @@
             26453.0
           ],
           "liq_below": [
-            26338.5,
-            26278.5,
+            26346.5,
+            26299.0,
             26213.5
           ],
           "entry_ref": 26639.2,
@@ -2408,7 +2408,7 @@
         }
       },
       "structure": {
-        "price": 26346.0,
+        "price": 26348.2,
         "trend": "BEARISH",
         "signal": {
           "kind": "CHoCH",
@@ -2416,12 +2416,12 @@
           "level": 26310.0,
           "time": "2026-12-10T17:00:00+00:00"
         },
-        "summary": "Structure baissière en 4 h. Le prix est dans la moitié basse (discount) de la jambe en cours ; résistance la plus proche 26702.1 – 27186.1 (+1.35 %), support 24927.4 – 25076.6 (-4.82 %).",
+        "summary": "Structure baissière en 4 h. Le prix est dans la moitié haute (premium) de la jambe en cours ; résistance la plus proche 26702.1 – 27186.1 (+1.34 %), support 24927.4 – 25076.6 (-4.83 %).",
         "leg": {
           "low": 25638.2,
           "high": 27058.0,
           "eq": 26348.1,
-          "pos": 49.9,
+          "pos": 50.0,
           "ote": [
             26518.5,
             26759.9
@@ -2615,7 +2615,7 @@
           {
             "structure": "Range",
             "elan": "Baissier, s'essouffle",
-            "rsi": 41.3,
+            "rsi": 41.4,
             "volatilite": "Élevée",
             "ma200": null,
             "tf": "Hebdomadaire"
@@ -2639,7 +2639,7 @@
           {
             "structure": "Haussière",
             "elan": "Baissier",
-            "rsi": 56.6,
+            "rsi": 56.7,
             "volatilite": "Normale",
             "ma200": "En dessous",
             "tf": "1 h"
@@ -2647,7 +2647,7 @@
           {
             "structure": "Range",
             "elan": "Neutre",
-            "rsi": 53.9,
+            "rsi": 54.1,
             "volatilite": "Faible",
             "ma200": "Au-dessus",
             "tf": "15 min"
@@ -3283,7 +3283,7 @@
             26317.5,
             26370.2,
             26277.2,
-            26346.0
+            26348.2
           ]
         ],
         "ohlc_h1": [
@@ -3915,7 +3915,7 @@
             26317.5,
             26370.2,
             26277.2,
-            26346.0
+            26348.2
           ]
         ],
         "ohlc_m15": [
@@ -4547,13 +4547,13 @@
             26341.8,
             26357.2,
             26336.8,
-            26346.0
+            26348.2
           ]
         ]
       }
     },
     "BTCUSD": {
-      "price": 46654.0,
+      "price": 46573.0,
       "trend_h4": "BEARISH",
       "confidence_score": 58,
       "swing_high_h4": 51013.0,
@@ -4562,7 +4562,7 @@
       "ote_705": 49428.0,
       "ote_786": 49863.0,
       "fvg_h1": "FVG Baissier H1 [46649.0 - 46690.0]",
-      "sl_ref": 51238.0,
+      "sl_ref": 51241.0,
       "tp1_ref": 45639.0,
       "tp2_ref": 44177.0,
       "sparkline": [
@@ -4605,15 +4605,15 @@
         46614.0,
         46501.0,
         46698.0,
-        46654.0
+        46573.0
       ],
       "mtf_setups": {
         "H4_M15": {
           "setup_id": "BEARISH_51013.0_45639.0",
           "pair": "H4/M15",
-          "price": 46654.0,
+          "price": 46573.0,
           "rr_tp1": 2.09,
-          "distance_entry_pct": 5.95,
+          "distance_entry_pct": 6.13,
           "bias": "BEARISH",
           "confidence_score": 58,
           "ob": {
@@ -4622,23 +4622,23 @@
             "high": 46857.0
           },
           "liq_above": [
+            46599.0,
             46694.0,
-            46779.0,
-            46895.0
+            46779.0
           ],
           "liq_below": [
-            46649.0,
-            46560.0,
-            46475.0
+            46569.0,
+            46480.0,
+            46388.0
           ],
           "entry_ref": 49428.0,
-          "sl_ref": 51238.0,
+          "sl_ref": 51241.0,
           "tp1_ref": 45639.0,
           "tp2_ref": 44177.0
         }
       },
       "structure": {
-        "price": 46654.0,
+        "price": 46573.0,
         "trend": "BULLISH",
         "signal": {
           "kind": "CHoCH",
@@ -4646,12 +4646,12 @@
           "level": 48129.0,
           "time": "2026-12-09T04:00:00+00:00"
         },
-        "summary": "Structure haussière en 4 h. Le prix est dans la moitié basse (discount) de la jambe en cours ; résistance la plus proche 50631.0 – 51144.0 (+8.52 %), support 45508.0 – 46650.0 (-0.01 %).",
+        "summary": "Structure haussière en 4 h. Le prix est dans la moitié basse (discount) de la jambe en cours ; résistance la plus proche 50631.0 – 51144.0 (+8.71 %).",
         "leg": {
           "low": 46175.0,
           "high": 51013.0,
           "eq": 48594.0,
-          "pos": 9.9,
+          "pos": 8.2,
           "ote": [
             47191.0,
             48014.0
@@ -4682,16 +4682,16 @@
               "last_touch": "2026-12-02T00:00:00+00:00"
             }
           ],
-          "supports": [
+          "supports": [],
+          "en_cours": [
             {
-              "type": "support",
+              "type": "en_cours",
               "low": 45508.0,
               "high": 46650.0,
               "reactions": 4,
               "last_touch": "2026-12-11T12:00:00+00:00"
             }
-          ],
-          "en_cours": []
+          ]
         },
         "fvg": [
           {
@@ -4811,7 +4811,7 @@
             "poc_prec": 52934.0,
             "val_cours": [
               46311.0,
-              48998.0
+              48863.0
             ],
             "poc_cours": 46646.0,
             "poc_nu": 52934.0,
@@ -4822,7 +4822,7 @@
           {
             "structure": "Range",
             "elan": "Baissier",
-            "rsi": 44.2,
+            "rsi": 44.1,
             "volatilite": "Normale",
             "ma200": null,
             "tf": "Mensuel"
@@ -4830,7 +4830,7 @@
           {
             "structure": "Haussière",
             "elan": "Baissier fort",
-            "rsi": 26.6,
+            "rsi": 26.5,
             "volatilite": "Normale",
             "ma200": null,
             "tf": "Hebdomadaire"
@@ -4838,7 +4838,7 @@
           {
             "structure": "Baissière",
             "elan": "Neutre",
-            "rsi": 29.9,
+            "rsi": 29.8,
             "volatilite": "Élevée",
             "ma200": "En dessous",
             "tf": "Journalier"
@@ -4846,7 +4846,7 @@
           {
             "structure": "Range",
             "elan": "Neutre",
-            "rsi": 43.0,
+            "rsi": 42.5,
             "volatilite": "Faible",
             "ma200": "En dessous",
             "tf": "4 h"
@@ -4854,15 +4854,15 @@
           {
             "structure": "Baissière",
             "elan": "Baissier",
-            "rsi": 46.3,
+            "rsi": 45.2,
             "volatilite": "Normale",
             "ma200": "En dessous",
             "tf": "1 h"
           },
           {
             "structure": "Baissière",
-            "elan": "Haussier fort",
-            "rsi": 50.6,
+            "elan": "Haussier",
+            "rsi": 47.5,
             "volatilite": "Faible",
             "ma200": "En dessous",
             "tf": "15 min"
@@ -5498,7 +5498,7 @@
             46611.0,
             46779.0,
             46388.0,
-            46654.0
+            46573.0
           ]
         ],
         "ohlc_h1": [
@@ -6129,8 +6129,8 @@
             "2026-12-11T22:00:00+00:00",
             46697.0,
             46697.0,
-            46628.0,
-            46654.0
+            46554.0,
+            46573.0
           ]
         ],
         "ohlc_m15": [
@@ -6761,8 +6761,8 @@
             "2026-12-11T22:00:00+00:00",
             46697.0,
             46697.0,
-            46628.0,
-            46654.0
+            46554.0,
+            46573.0
           ]
         ]
       }
@@ -13383,8 +13383,8 @@
   "ai_synthesis": {
     "status": "ok",
     "model": "gemini-3.5-flash-lite",
-    "summary": "Voici une analyse macro et technique concise pour les actifs demandés, basée sur les données actuelles (Macro : DXY à 105.50, US10Y à 4.88%, VIX à 23.25).\n\n---\n\n### **1. XAUUSD (Or)**\n*   **Macro :** Un VIX élevé (23.25) témoigne de l'aversion au risque, mais la fermeté globale du dollar (DXY) et des rendements obligataires limite les élans haussiers de l'or.\n*   **Technique (H4 / M15) :** Tendance **Baissière** (Confiance : 51%). Le prix évolue sous les zones de retranchement OTE.\n    *   *Stratégie :* Vente potentielle sur rebond vers les zones de résistance / Order Block baissier (autour de 3744-3749 ou plus haut sur l'OTE).\n    *   *Objectifs :* TP1 à 3662.3, TP2 à 3602.76.\n    *   *Stop Loss :* Au-dessus de 3891.02.\n\n### **2. NAS100**\n*   **Macro :** Les marchés actions se reprennent légèrement (pause dans la vente de valeurs technologiques), mais la persistance des craintes inflationnistes et des taux directeurs maintient une pression baissière de fond.\n*   **Technique (H4 / M15) :** Tendance **Baissière** (Confiance : 52%). Prix actuel : 26 346.\n    *   *Stratégie :* Recherche de positions vendeuses sur retrachement vers la zone OTE (~26 639) ou l'Order Block baissier (26 365 - 26 411).\n    *   *Objectifs :* TP1 à 25 638.2, TP2 à 25 252.1.\n    *   *Stop Loss :* Au-dessus de 27 143.7.\n\n### **3. BTCUSD (Bitcoin)**\n*   **Macro :** Sentiment de marché partagé entre appels de plancher par certains institutionnels et avertissements persistants sur le risque macroéconomique global.\n*   **Technique (H4 / M15) :** Tendance **Baissière** (Confiance : 58%). Prix actuel : 46 654.\n    *   *Stratégie :* Vente sur correction vers l'Order Block baissier (46 760 - 46 857) ou la zone OTE (~49 428).\n    *   *Objectifs :* TP1 à 45 639.0, TP2 à 44 177.0.\n    *   *Stop Loss :* Au-dessus de 51 238.0.\n\n### **4. EURUSD**\n*   **Macro :** Le dollar enchaîne les victoires hebdomadaires face à l'euro, soutenu par les anticipations de politique monétaire de la Fed et des taux US toujours attractifs (US10Y à 4.88%).\n*   **Technique (H4 / M15) :** Tendance **Baissière** solide (Confiance : 63%). Prix actuel : 1.0791.\n    *   *Stratégie :* Vente sur test de l'Order Block baissier ou de la zone OTE (~1.0858).\n    *   *Objectifs :* TP1 à 1.07585, TP2 à 1.07199.\n    *   *Stop Loss :* Au-dessus de 1.09063.\n\n### **5. GBPUSD**\n*   **Macro :** À l'image de l'EUR, la livre sterling subit la force du billet vert et les incertitudes macroéconomiques globales.\n*   **Technique (H4 / M15) :** Tendance **Baissière** (Confiance : 63%). Prix actuel : 1.29179.\n    *   *Stratégie :* Vente privilégiée sur rebond vers l'Order Block baissier (1.2914 - 1.2917) ou la zone OTE (~1.3013).\n    *   *Objectifs :* TP1 à 1.28979, TP2 à 1.28532.\n    *   *Stop Loss :* Au-dessus de 1.30687.\n\n### **6. USDJPY**\n*   **Macro :** Le différentiel de taux entre les États-Unis et le Japon continue de porter la paire, malgré les risques d'intervention.\n*   **Technique (H4 / M15) :** Tendance **Haussière** (Confiance : 63%). Prix actuel : 161.37.\n    *   *Stratégie :* Achat sur repli vers l'Order Block haussier (161.27 - 161.33) ou la zone OTE (~160.61).\n    *   *Objectifs :* TP1 à 161.743, TP2 à 162.178.\n    *   *Stop Loss :* En dessous de 160.069.",
-    "last_ok_at": "2026-12-11T22:06:34.195069+00:00"
+    "summary": "Voici une analyse macro et technique concise pour les 6 actifs demandés, basée sur les données fournies :\n\n### **Contexte Macroéconomique Global**\n*   **Indicateurs :** Le Dollar Index ($DXY$ à 105.49, -0.17%) et le rendement obligataire américain à 10 ans ($US10Y$ à 4.88%, -2.05%) marquent une légère pause baissière mais restent sur des niveaux fermes. Le $VIX$ est en hausse notable à 23.25 (+9.57%), traduisant une aversion au risque persistante.\n*   **Marchés & Actualités :** Le secteur technologique tente de souffler après une semaine difficile, soutenu par les résultats et la baisse du pétrole. Les inquiétudes persistent toutefois autour de la trajectoire de l'inflation et de la politique de la Réserve Fédérale, tandis que le dollar se dirige vers sa huitième semaine consécutive de hausse face à l'euro.\n\n---\n\n### **Analyses par Actif**\n\n#### **1. XAUUSD (Or)**\n*   **Technique :** Tendance H4 **Baissière** (Confiance : 51%). Le prix évolue à 3753.4, sous la zone OTE 618-786 (3797.58 - 3834.36). Un Order Block (OB) baissier est identifié autour de 3744-3749.\n*   **Stratégie :** Biais baissier ciblant le swing low à 3662.3 (TP1) puis 3602.76 (TP2). Stop-loss de référence au-dessus de 3891.02.\n\n#### **2. NAS100**\n*   **Technique :** Tendance H4 **Baissière** (Confiance : 52%). Prix actuel à 26348.2, testant un FVG haussier H1. La structure globale reste sous pression vendeuse avec un objectif initial sur le support majeur.\n*   **Stratégie :** Vente privilégiée vers la zone OTE (autour de 26639.2) ou sur rebond technique, avec un TP1 fixé sur le swing low à 25638.2 et un SL au-dessus de 27143.7.\n\n#### **3. BTCUSD**\n*   **Technique :** Tendance H4 **Baissière** (Confiance : 58%). Prix à 46573.0, sous un FVG baissier H1 (46649 - 46690). Malgré quelques débats sur un potentiel plancher de marché, la structure technique à court/moyen terme demeure orientée à la baisse.\n*   **Stratégie :** Poursuite de la correction baissière vis-à-vis du swing low à 45639.0 (TP1) et 44177.0 (TP2). Invalidation au-dessus de 51241.0.\n\n#### **4. EURUSD**\n*   **Technique :** Tendance H4 **Baissière** (Confiance : 63%). À 1.0791, la paire subit la force du dollar (en route pour sa 8ème semaine de hausse). Un OB baissier se situe entre 1.0786 et 1.0789.\n*   **Stratégie :** Vente sur les retraits vers les zones de résistance/OTE (1.0858) pour viser le support de 1.07585 (TP1) puis 1.07199 (TP2). SL au-dessus de 1.09063.\n\n#### **5. GBPUSD**\n*   **Technique :** Tendance H4 **Baissière** (Confiance : 63%). Évoluant à 1.29179, la livre sterling est pénalisée par la solidité du billet vert. Un OB baissier est présent à 1.2914 - 1.2917.\n*   **Stratégie :** Maintien du biais vendeur en direction du swing low à 1.28979 (TP1) et 1.28532 (TP2). Stop-loss de référence à 1.30687.\n\n#### **6. USDJPY**\n*   **Technique :** Tendance H4 **Haussière** (Confiance : 63%). Seul actif de la liste en tendance acheteuse, cotant à 161.37. Le prix s'appuie sur un OB haissier (161.27 - 161.33).\n*   **Stratégie :** Achat sur repli vers la zone OTE (autour de 160.61) pour viser le retest du swing high à 161.743 (TP1) et 162.178 (TP2). Stop-loss sous 160.069.",
+    "last_ok_at": "2026-12-11T22:11:31.056434+00:00"
   },
   "trade_log": {
     "XAUUSD__BEARISH_3881.2_3662.3": {
@@ -13436,7 +13436,7 @@
       "entered_at": null,
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": "2026-12-11T22:06:34.195090+00:00"
+      "last_eval_at": "2026-12-11T22:11:31.056453+00:00"
     },
     "EURUSD__BEARISH_1.09004_1.07585": {
       "sym": "EURUSD",
@@ -13453,7 +13453,7 @@
       "entered_at": null,
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": "2026-12-11T22:06:34.195090+00:00"
+      "last_eval_at": "2026-12-11T22:11:31.056453+00:00"
     },
     "GBPUSD__BEARISH_1.30623_1.28979": {
       "sym": "GBPUSD",
@@ -13470,7 +13470,7 @@
       "entered_at": null,
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": "2026-12-11T22:06:34.195090+00:00"
+      "last_eval_at": "2026-12-11T22:11:31.056453+00:00"
     },
     "USDJPY__BULLISH_161.743_160.142": {
       "sym": "USDJPY",
