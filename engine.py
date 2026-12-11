@@ -33,6 +33,7 @@ MACRO_TICKERS = {
 NEWS_MAX_AGE_HOURS = 48
 
 M15_CACHE = {}
+M5_CACHE = {}
 ASSET_CCY = {
     "XAUUSD": ["USD"],
     "NAS100": ["USD"],
@@ -1013,6 +1014,13 @@ def analyze_technicals(sym, ticker, decimals, macro):
 
     M15_CACHE[sym] = df_m15
     try:
+        df_m5 = dl(ticker, "5d", "5m")
+        if df_m5 is not None and not df_m5.empty:
+            M5_CACHE[sym] = df_m5
+    except Exception:
+        pass
+
+    try:
         df_d = dl(ticker, "2y", "1d")
         structure = build_structure(sym, decimals, df_h4, df_h1, df_m15, df_d, current_price)
     except Exception as e:
@@ -1037,6 +1045,335 @@ def analyze_technicals(sym, ticker, decimals, macro):
         },
         "structure": structure,
     }
+
+
+def _to_utc_ts(idx_val):
+    t = pd.Timestamp(idx_val)
+    if t.tzinfo is None:
+        return t.tz_localize("UTC")
+    return t.tz_convert("UTC")
+
+
+def _evaluate_trade_on_bars(trade, df_bars, now_utc):
+    """Évalue un trade sur les bougies 5m (ou M15) depuis last_eval_at."""
+    if df_bars is None or df_bars.empty:
+        return trade
+
+    bias = trade.get("bias", "BULLISH")
+    entry = float(trade["entry"])
+    sl = float(trade["sl"])
+    tp1 = float(trade["tp1"])
+    tp2 = float(trade["tp2"])
+
+    last_eval_str = trade.get("last_eval_at") or trade.get("created_at")
+    try:
+        since_ts = _to_utc_ts(last_eval_str)
+    except Exception:
+        since_ts = _to_utc_ts(df_bars.index[0])
+
+    idx_utc = pd.DatetimeIndex([_to_utc_ts(x) for x in df_bars.index])
+    mask = idx_utc >= since_ts
+    sub = df_bars.loc[mask]
+    sub_times = idx_utc[mask]
+
+    if sub.empty:
+        return trade
+
+    status = trade.get("status", "pending")
+    result = trade.get("result")
+    entered_at = trade.get("entered_at")
+    tp1_at = trade.get("tp1_at")
+    closed_at = trade.get("closed_at")
+
+    for bar_time, row in zip(sub_times, sub.itertuples(index=False)):
+        bh = float(row.High)
+        bl = float(row.Low)
+        iso_t = bar_time.isoformat()
+
+        if status in ("closed",):
+            break
+
+        if status == "pending":
+            # Si TP1 est touché avant l'entrée, le setup est manqué
+            if bias == "BULLISH" and bh >= tp1:
+                status = "closed"
+                result = "MANQUE"
+                closed_at = iso_t
+                break
+            if bias == "BEARISH" and bl <= tp1:
+                status = "closed"
+                result = "MANQUE"
+                closed_at = iso_t
+                break
+
+            # Vérifie si l'entrée est touchée
+            if bl <= entry <= bh:
+                status = "entered"
+                entered_at = iso_t
+                # Dans la même bougie : si SL et TP1 sont tous deux touchés, SL prioritaire
+                if bias == "BULLISH":
+                    if bl <= sl and bh >= tp1:
+                        status = "closed"
+                        result = "SL"
+                        closed_at = iso_t
+                        break
+                    if bl <= sl:
+                        status = "closed"
+                        result = "SL"
+                        closed_at = iso_t
+                        break
+                    if bh >= tp2:
+                        tp1_at = tp1_at or iso_t
+                        status = "closed"
+                        result = "TP2"
+                        closed_at = iso_t
+                        break
+                    if bh >= tp1:
+                        status = "tp1"
+                        tp1_at = iso_t
+                else:
+                    if bh >= sl and bl <= tp1:
+                        status = "closed"
+                        result = "SL"
+                        closed_at = iso_t
+                        break
+                    if bh >= sl:
+                        status = "closed"
+                        result = "SL"
+                        closed_at = iso_t
+                        break
+                    if bl <= tp2:
+                        tp1_at = tp1_at or iso_t
+                        status = "closed"
+                        result = "TP2"
+                        closed_at = iso_t
+                        break
+                    if bl <= tp1:
+                        status = "tp1"
+                        tp1_at = iso_t
+
+        elif status == "entered":
+            if bias == "BULLISH":
+                if bl <= sl and bh >= tp1:
+                    status = "closed"
+                    result = "SL"
+                    closed_at = iso_t
+                    break
+                if bl <= sl:
+                    status = "closed"
+                    result = "SL"
+                    closed_at = iso_t
+                    break
+                if bh >= tp2:
+                    tp1_at = tp1_at or iso_t
+                    status = "closed"
+                    result = "TP2"
+                    closed_at = iso_t
+                    break
+                if bh >= tp1:
+                    status = "tp1"
+                    tp1_at = iso_t
+            else:
+                if bh >= sl and bl <= tp1:
+                    status = "closed"
+                    result = "SL"
+                    closed_at = iso_t
+                    break
+                if bh >= sl:
+                    status = "closed"
+                    result = "SL"
+                    closed_at = iso_t
+                    break
+                if bl <= tp2:
+                    tp1_at = tp1_at or iso_t
+                    status = "closed"
+                    result = "TP2"
+                    closed_at = iso_t
+                    break
+                if bl <= tp1:
+                    status = "tp1"
+                    tp1_at = iso_t
+
+        elif status == "tp1":
+            if bias == "BULLISH":
+                if bh >= tp2:
+                    status = "closed"
+                    result = "TP2"
+                    closed_at = iso_t
+                    break
+                if bl <= sl:
+                    status = "closed"
+                    result = "TP1_SL"
+                    closed_at = iso_t
+                    break
+            else:
+                if bl <= tp2:
+                    status = "closed"
+                    result = "TP2"
+                    closed_at = iso_t
+                    break
+                if bh >= sl:
+                    status = "closed"
+                    result = "TP1_SL"
+                    closed_at = iso_t
+                    break
+
+    # Expiration après 72h si toujours en attente ou entré sans issue
+    try:
+        created_dt = _to_utc_ts(trade.get("created_at"))
+        if status in ("pending", "entered") and (now_utc - created_dt) > timedelta(hours=72):
+            closed_at = now_utc.isoformat()
+            if status == "pending":
+                status = "closed"
+                result = "EXPIRE"
+            else:
+                status = "closed"
+                result = "TP1" if tp1_at else "EXPIRE_ENTRE"
+    except Exception:
+        pass
+
+    trade["status"] = status
+    trade["result"] = result
+    trade["entered_at"] = entered_at
+    trade["tp1_at"] = tp1_at
+    trade["closed_at"] = closed_at
+    trade["last_eval_at"] = now_utc.isoformat()
+    return trade
+
+
+def compute_trade_stats(trade_log, score_band=70):
+    """Calcule les statistiques globales, par actif et par bande de score."""
+    def empty_bucket():
+        return {"wins": 0, "losses": 0, "tp2": 0, "pending": 0, "open": 0, "pct": None}
+
+    def finalize_bucket(b):
+        done = b["wins"] + b["losses"]
+        b["pct"] = round((b["wins"] / done) * 100) if done > 0 else None
+        return b
+
+    total = empty_bucket()
+    per_sym = {sym: empty_bucket() for sym in ASSETS.keys()}
+    by_score = {"high": empty_bucket(), "low": empty_bucket()}
+
+    win_results = {"TP1", "TP2", "TP1_SL"}
+    loss_results = {"SL"}
+
+    for _, t in (trade_log or {}).items():
+        if not isinstance(t, dict):
+            continue
+        sym = t.get("sym") or "AUTRE"
+        if sym not in per_sym:
+            per_sym[sym] = empty_bucket()
+
+        sc = t.get("confidence_score")
+        try:
+            sc_num = float(sc)
+        except (TypeError, ValueError):
+            sc_num = 50.0
+        score_bucket_key = "high" if sc_num >= score_band else "low"
+
+        status = t.get("status", "pending")
+        res = t.get("result")
+
+        buckets = [total, per_sym[sym], by_score[score_bucket_key]]
+        for b in buckets:
+            if status == "pending":
+                b["pending"] += 1
+            elif status in ("entered", "tp1"):
+                b["open"] += 1
+            elif status == "closed":
+                if res in win_results:
+                    b["wins"] += 1
+                    if res == "TP2":
+                        b["tp2"] += 1
+                elif res in loss_results:
+                    b["losses"] += 1
+
+    finalize_bucket(total)
+    for k in per_sym:
+        finalize_bucket(per_sym[k])
+    finalize_bucket(by_score["high"])
+    finalize_bucket(by_score["low"])
+
+    return {
+        "total": total,
+        "per_sym": per_sym,
+        "by_score": by_score,
+        "score_band": score_band,
+    }
+
+
+def update_trade_log(existing, tech):
+    """Enregistre et met à jour automatiquement les setups H4_M15."""
+    log = dict(existing.get("trade_log", {}) or {}) if isinstance(existing, dict) else {}
+    now_utc = datetime.now(timezone.utc)
+    now_iso = now_utc.isoformat()
+
+    active_ids_by_sym = {}
+    for sym, data in (tech or {}).items():
+        if not isinstance(data, dict) or data.get("error"):
+            continue
+        setup = (data.get("mtf_setups") or {}).get("H4_M15")
+        if not isinstance(setup, dict) or setup.get("error"):
+            continue
+
+        sid = setup.get("setup_id")
+        entry = setup.get("entry_ref")
+        sl = setup.get("sl_ref")
+        tp1 = setup.get("tp1_ref")
+        tp2 = setup.get("tp2_ref")
+        if not sid or entry is None or sl is None or tp1 is None or tp2 is None:
+            continue
+
+        key = f"{sym}__{sid}"
+        active_ids_by_sym[sym] = key
+
+        if key not in log:
+            # Marque comme remplacé les anciens trades encore ouverts/en attente sur le même actif
+            for old_k, old_t in log.items():
+                if old_k != key and old_t.get("sym") == sym and old_t.get("status") in ("pending", "entered"):
+                    old_t["status"] = "closed"
+                    old_t["result"] = "REMPLACE"
+                    old_t["closed_at"] = now_iso
+
+            log[key] = {
+                "sym": sym,
+                "setup_id": sid,
+                "bias": setup.get("bias") or data.get("trend_h4") or "BULLISH",
+                "confidence_score": setup.get("confidence_score", data.get("confidence_score", 50)),
+                "entry": float(entry),
+                "sl": float(sl),
+                "tp1": float(tp1),
+                "tp2": float(tp2),
+                "status": "pending",
+                "result": None,
+                "created_at": now_iso,
+                "entered_at": None,
+                "tp1_at": None,
+                "closed_at": None,
+                "last_eval_at": now_iso,
+            }
+
+    for k, trade in list(log.items()):
+        if not isinstance(trade, dict):
+            continue
+        sym = trade.get("sym")
+        if trade.get("status") in ("pending", "entered", "tp1"):
+            bars = M5_CACHE.get(sym)
+            if bars is None or bars.empty:
+                bars = M15_CACHE.get(sym)
+            log[k] = _evaluate_trade_on_bars(trade, bars, now_utc)
+
+    # Garde les 250 entrées les plus récentes
+    if len(log) > 250:
+        sorted_items = sorted(
+            log.items(),
+            key=lambda kv: kv[1].get("created_at", "") if isinstance(kv[1], dict) else "",
+        )
+        log = dict(sorted_items[-250:])
+
+    stats = compute_trade_stats(log, score_band=70)
+    return log, stats
 
 
 def update_event_stats(existing, events):
@@ -1209,6 +1546,12 @@ def main():
         synthesis["last_ok_at"] = datetime.now(timezone.utc).isoformat()
 
     try:
+        trade_log, trade_stats = update_trade_log(existing if isinstance(existing, dict) else {}, tech)
+    except Exception:
+        trade_log = existing.get("trade_log", {}) if isinstance(existing, dict) else {}
+        trade_stats = existing.get("trade_stats", {}) if isinstance(existing, dict) else {}
+
+    try:
         event_log, event_stats = update_event_stats(existing if isinstance(existing, dict) else {}, events)
     except Exception:
         event_log = existing.get("event_log", []) if isinstance(existing, dict) else []
@@ -1221,6 +1564,8 @@ def main():
         "events": events,
         "tech": tech,
         "ai_synthesis": synthesis,
+        "trade_log": trade_log,
+        "trade_stats": trade_stats,
         "event_log": event_log,
         "event_stats": event_stats,
     }
