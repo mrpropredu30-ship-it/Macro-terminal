@@ -1,20 +1,30 @@
 {
-  "updated_at": "2026-12-11T08:22:51.474189+00:00",
+  "updated_at": "2026-12-11T08:59:33.845277+00:00",
   "macro": {
     "DXY": {
-      "price": 105.218,
-      "change_24h": 0.4
+      "price": 105.11,
+      "change_24h": 0.3
     },
     "US10Y": {
       "price": 4.929,
       "change_24h": -1.77
     },
     "VIX": {
-      "price": 26.25,
-      "change_24h": 17.5
+      "price": 27.27,
+      "change_24h": 24.35
     }
   },
   "headlines": [
+    {
+      "title": "European shares head for weekly loss as hawkish Fed outlook, AI concerns weigh",
+      "published": "11/12 08:36 UTC",
+      "source": "Macro/Market"
+    },
+    {
+      "title": "UBS Global Wealth Management sees two more Fed rate hikes in 2027",
+      "published": "11/12 08:30 UTC",
+      "source": "Macro/Market"
+    },
     {
       "title": "Stocks slide on AI financing worries, boosting US bonds",
       "published": "11/12 08:06 UTC",
@@ -61,25 +71,15 @@
       "source": "Macro/Market"
     },
     {
-      "title": "Standard Chartered says Bank of England to raise interest rates next week",
-      "published": "11/12 06:00 UTC",
-      "source": "Macro/Market"
-    },
-    {
       "title": "Cramer's Margin Warning Extends to Bitcoin as Leverage Meets a Hiking Fed",
       "published": "11/12 06:00 UTC",
-      "source": "Macro/Market"
-    },
-    {
-      "title": "Snowline Gold (TSX:SGD) Expands Yukon Claims, Is The Premium Already Priced In?",
-      "published": "11/12 05:28 UTC",
       "source": "Macro/Market"
     }
   ],
   "events": [],
   "tech": {
     "XAUUSD": {
-      "price": 3735.6,
+      "price": 3735.3,
       "trend_h4": "BULLISH",
       "confidence_score": 63,
       "swing_high_h4": 3881.2,
@@ -88,7 +88,7 @@
       "ote_705": 3721.09,
       "ote_786": 3702.7,
       "fvg_h1": "FVG Haussier H1 [3667.0 - 3667.6]",
-      "sl_ref": 3643.95,
+      "sl_ref": 3643.86,
       "tp1_ref": 3881.2,
       "tp2_ref": 3942.97,
       "sparkline": [
@@ -131,40 +131,40 @@
         3673.7,
         3685.1,
         3721.2,
-        3735.6
+        3735.3
       ],
       "mtf_setups": {
         "H4_M15": {
           "setup_id": "BULLISH_3881.2_3654.1",
           "pair": "H4/M15",
-          "price": 3735.6,
-          "rr_tp1": 2.08,
-          "distance_entry_pct": -0.39,
+          "price": 3735.3,
+          "rr_tp1": 2.07,
+          "distance_entry_pct": -0.38,
           "bias": "BULLISH",
           "confidence_score": 63,
           "ob": {
             "type": "OB Haussier",
-            "low": 3683.1,
-            "high": 3691.1
+            "low": 3727.7,
+            "high": 3735.1
           },
           "liq_above": [
             3735.7,
-            3747.8,
+            3749.6,
             3761.4
           ],
           "liq_below": [
-            3728.4,
-            3720.2,
-            3712.1
+            3732.0,
+            3725.2,
+            3718.0
           ],
           "entry_ref": 3721.09,
-          "sl_ref": 3643.95,
+          "sl_ref": 3643.86,
           "tp1_ref": 3881.2,
           "tp2_ref": 3942.97
         }
       },
       "structure": {
-        "price": 3735.6,
+        "price": 3735.3,
         "trend": "BEARISH",
         "signal": {
           "kind": "CHoCH",
@@ -172,12 +172,12 @@
           "level": 3740.0,
           "time": "2026-12-10T17:00:00+00:00"
         },
-        "summary": "Structure baissière en 4 h. Le prix est dans la moitié basse (discount) de la jambe en cours ; résistance la plus proche 3796.55 – 3865.05 (+1.63 %), support 3646.85 – 3713.05 (-0.60 %).",
+        "summary": "Structure baissière en 4 h. Le prix est dans la moitié basse (discount) de la jambe en cours ; résistance la plus proche 3796.53 – 3865.07 (+1.64 %), support 3646.83 – 3713.07 (-0.60 %).",
         "leg": {
           "low": 3662.7,
           "high": 3881.2,
           "eq": 3771.95,
-          "pos": 33.4,
+          "pos": 33.2,
           "ote": [
             3798.17,
             3835.31
@@ -188,22 +188,22 @@
           "resistances": [
             {
               "type": "resistance",
-              "low": 3796.55,
-              "high": 3865.05,
+              "low": 3796.53,
+              "high": 3865.07,
               "reactions": 8,
               "last_touch": "2026-12-10T13:00:00+00:00"
             },
             {
               "type": "resistance",
-              "low": 3864.05,
-              "high": 3934.25,
+              "low": 3864.03,
+              "high": 3934.27,
               "reactions": 8,
               "last_touch": "2026-12-09T21:00:00+00:00"
             },
             {
               "type": "resistance",
-              "low": 3973.75,
-              "high": 4043.95,
+              "low": 3973.73,
+              "high": 4043.97,
               "reactions": 10,
               "last_touch": "2026-11-10T13:00:00+00:00"
             }
@@ -211,22 +211,22 @@
           "supports": [
             {
               "type": "support",
-              "low": 3646.85,
-              "high": 3713.05,
+              "low": 3646.83,
+              "high": 3713.07,
               "reactions": 6,
               "last_touch": "2026-12-04T05:00:00+00:00"
             },
             {
               "type": "support",
-              "low": 3566.85,
-              "high": 3620.15,
+              "low": 3566.83,
+              "high": 3620.17,
               "reactions": 3,
               "last_touch": "2026-12-02T01:00:00+00:00"
             },
             {
               "type": "support",
-              "low": 3495.85,
-              "high": 3521.95,
+              "low": 3495.83,
+              "high": 3521.97,
               "reactions": 2,
               "last_touch": "2026-11-20T17:00:00+00:00"
             }
@@ -234,8 +234,8 @@
           "en_cours": [
             {
               "type": "en_cours",
-              "low": 3724.25,
-              "high": 3778.65,
+              "low": 3724.23,
+              "high": 3778.67,
               "reactions": 5,
               "last_touch": "2026-12-09T17:00:00+00:00"
             }
@@ -409,7 +409,7 @@
           {
             "structure": "Range",
             "elan": "Haussier fort",
-            "rsi": 51.4,
+            "rsi": 51.3,
             "volatilite": "Normale",
             "ma200": "En dessous",
             "tf": "1 h"
@@ -417,7 +417,7 @@
           {
             "structure": "Range",
             "elan": "Haussier fort",
-            "rsi": 74.4,
+            "rsi": 73.6,
             "volatilite": "Normale",
             "ma200": "En dessous",
             "tf": "15 min"
@@ -1051,9 +1051,9 @@
           [
             "2026-12-11T05:00:00+00:00",
             3672.4,
-            3735.7,
+            3738.0,
             3667.2,
-            3735.6
+            3735.3
           ]
         ],
         "ohlc_h1": [
@@ -1683,33 +1683,12 @@
           [
             "2026-12-11T08:00:00+00:00",
             3721.1,
-            3735.7,
+            3738.0,
             3720.2,
-            3735.6
+            3735.3
           ]
         ],
         "ohlc_m15": [
-          [
-            "2026-12-10T08:00:00+00:00",
-            3788.5,
-            3790.9,
-            3778.1,
-            3783.3
-          ],
-          [
-            "2026-12-10T08:15:00+00:00",
-            3782.8,
-            3789.3,
-            3779.1,
-            3786.8
-          ],
-          [
-            "2026-12-10T08:30:00+00:00",
-            3786.9,
-            3799.0,
-            3786.7,
-            3796.3
-          ],
           [
             "2026-12-10T08:45:00+00:00",
             3796.2,
@@ -2317,24 +2296,45 @@
             3721.1,
             3735.7,
             3720.2,
-            3735.6
+            3732.6
+          ],
+          [
+            "2026-12-11T08:15:00+00:00",
+            3733.1,
+            3735.1,
+            3727.7,
+            3730.8
+          ],
+          [
+            "2026-12-11T08:30:00+00:00",
+            3730.5,
+            3737.1,
+            3729.5,
+            3731.5
+          ],
+          [
+            "2026-12-11T08:45:00+00:00",
+            3732.6,
+            3738.0,
+            3732.0,
+            3735.3
           ]
         ]
       }
     },
     "NAS100": {
-      "price": 25731.0,
+      "price": 25757.8,
       "trend_h4": "BEARISH",
       "confidence_score": 70,
       "swing_high_h4": 27333.0,
-      "swing_low_h4": 25702.2,
-      "ote_618": 26710.1,
-      "ote_705": 26851.9,
-      "ote_786": 26984.0,
+      "swing_low_h4": 25638.2,
+      "ote_618": 26685.6,
+      "ote_705": 26833.0,
+      "ote_786": 26970.3,
       "fvg_h1": "FVG Baissier H1 [26039.2 - 26060.5]",
-      "sl_ref": 27397.4,
-      "tp1_ref": 25702.2,
-      "tp2_ref": 25258.7,
+      "sl_ref": 27401.1,
+      "tp1_ref": 25638.2,
+      "tp2_ref": 25177.3,
       "sparkline": [
         26865.2,
         26732.8,
@@ -2375,15 +2375,15 @@
         25808.2,
         25816.8,
         25750.0,
-        25731.0
+        25757.8
       ],
       "mtf_setups": {
         "H4_M15": {
-          "setup_id": "BEARISH_27333.0_25702.2",
+          "setup_id": "BEARISH_27333.0_25638.2",
           "pair": "H4/M15",
-          "price": 25731.0,
-          "rr_tp1": 2.11,
-          "distance_entry_pct": 4.36,
+          "price": 25757.8,
+          "rr_tp1": 2.1,
+          "distance_entry_pct": 4.17,
           "bias": "BEARISH",
           "confidence_score": 70,
           "ob": {
@@ -2392,21 +2392,23 @@
             "high": 25817.0
           },
           "liq_above": [
-            25755.2,
-            25810.2,
-            25858.8
+            25779.5,
+            25829.8,
+            25876.8
           ],
           "liq_below": [
-            25724.8
+            25757.5,
+            25702.2,
+            25638.2
           ],
-          "entry_ref": 26851.9,
-          "sl_ref": 27397.4,
-          "tp1_ref": 25702.2,
-          "tp2_ref": 25258.7
+          "entry_ref": 26833.0,
+          "sl_ref": 27401.1,
+          "tp1_ref": 25638.2,
+          "tp2_ref": 25177.3
         }
       },
       "structure": {
-        "price": 25731.0,
+        "price": 25757.8,
         "trend": "BEARISH",
         "signal": {
           "kind": "CHoCH",
@@ -2414,15 +2416,15 @@
           "level": 26310.0,
           "time": "2026-12-10T17:00:00+00:00"
         },
-        "summary": "Structure baissière en 4 h. Le prix est dans la moitié basse (discount) de la jambe en cours ; résistance la plus proche 26265.0 – 26703.5 (+2.08 %), support 24931.5 – 25072.5 (-2.56 %).",
+        "summary": "Structure baissière en 4 h. Le prix est dans la moitié basse (discount) de la jambe en cours ; résistance la plus proche 26264.4 – 26704.1 (+1.97 %), support 24930.9 – 25073.1 (-2.66 %).",
         "leg": {
-          "low": 25702.2,
+          "low": 25638.2,
           "high": 27058.0,
-          "eq": 26380.1,
-          "pos": 2.1,
+          "eq": 26348.1,
+          "pos": 8.4,
           "ote": [
-            26542.8,
-            26773.3
+            26518.5,
+            26759.9
           ],
           "in_ote": false
         },
@@ -2430,22 +2432,22 @@
           "resistances": [
             {
               "type": "resistance",
-              "low": 26265.0,
-              "high": 26703.5,
+              "low": 26264.4,
+              "high": 26704.1,
               "reactions": 8,
               "last_touch": "2026-12-09T21:00:00+00:00"
             },
             {
               "type": "resistance",
-              "low": 26706.2,
-              "high": 27103.0,
+              "low": 26705.6,
+              "high": 27103.6,
               "reactions": 8,
               "last_touch": "2026-12-10T13:00:00+00:00"
             },
             {
               "type": "resistance",
-              "low": 27092.0,
-              "high": 27470.0,
+              "low": 27091.4,
+              "high": 27470.6,
               "reactions": 7,
               "last_touch": "2026-12-04T13:00:00+00:00"
             }
@@ -2453,8 +2455,8 @@
           "supports": [
             {
               "type": "support",
-              "low": 24931.5,
-              "high": 25072.5,
+              "low": 24930.9,
+              "high": 25073.1,
               "reactions": 2,
               "last_touch": "2026-11-25T13:00:00+00:00"
             }
@@ -2577,10 +2579,10 @@
             ],
             "poc_prec": 27098.4,
             "val_cours": [
-              26411.1,
-              26836.5
+              26379.1,
+              26823.7
             ],
-            "poc_cours": 26641.5,
+            "poc_cours": 26619.9,
             "poc_nu": null,
             "lecture": "Prix sous la zone de valeur précédente : le marché a quitté l'équilibre par le bas."
           }
@@ -2589,7 +2591,7 @@
           {
             "structure": "Haussière",
             "elan": "Baissier fort",
-            "rsi": 52.8,
+            "rsi": 52.9,
             "volatilite": "Normale",
             "ma200": null,
             "tf": "Mensuel"
@@ -2597,7 +2599,7 @@
           {
             "structure": "Range",
             "elan": "Baissier, s'essouffle",
-            "rsi": 39.2,
+            "rsi": 39.3,
             "volatilite": "Élevée",
             "ma200": null,
             "tf": "Hebdomadaire"
@@ -2605,7 +2607,7 @@
           {
             "structure": "Range",
             "elan": "Baissier fort",
-            "rsi": 37.9,
+            "rsi": 38.1,
             "volatilite": "Élevée",
             "ma200": "En dessous",
             "tf": "Journalier"
@@ -2613,29 +2615,29 @@
           {
             "structure": "Baissière",
             "elan": "Baissier fort",
-            "rsi": 28.4,
+            "rsi": 28.8,
             "volatilite": "Normale",
             "ma200": "En dessous",
             "tf": "4 h"
           },
           {
-            "structure": "Compression",
-            "elan": "Baissier fort",
-            "rsi": 31.3,
+            "structure": "Range",
+            "elan": "Baissier",
+            "rsi": 32.3,
             "volatilite": "Normale",
             "ma200": "En dessous",
             "tf": "1 h"
           },
           {
-            "structure": "Range",
-            "elan": "Baissier fort",
-            "rsi": 36.3,
+            "structure": "Baissière",
+            "elan": "Neutre",
+            "rsi": 43.1,
             "volatilite": "Faible",
             "ma200": "En dessous",
             "tf": "15 min"
           }
         ],
-        "mtf_text": "Tendance haussière en mensuel, range en hebdomadaire, journalier, 15 min, tendance baissière en 4 h, compression en 1 h.",
+        "mtf_text": "Tendance haussière en mensuel, range en hebdomadaire, journalier, 1 h, tendance baissière en 4 h, 15 min.",
         "ohlc_h4": [
           [
             "2026-11-19T05:00:00+00:00",
@@ -3264,8 +3266,8 @@
             "2026-12-11T05:00:00+00:00",
             25822.8,
             25858.8,
-            25702.2,
-            25731.0
+            25638.2,
+            25757.8
           ]
         ],
         "ohlc_h1": [
@@ -3895,33 +3897,12 @@
           [
             "2026-12-11T08:00:00+00:00",
             25745.8,
-            25755.2,
-            25702.2,
-            25731.0
+            25795.2,
+            25638.2,
+            25757.8
           ]
         ],
         "ohlc_m15": [
-          [
-            "2026-12-10T08:00:00+00:00",
-            26592.0,
-            26637.0,
-            26582.0,
-            26591.8
-          ],
-          [
-            "2026-12-10T08:15:00+00:00",
-            26590.0,
-            26605.5,
-            26537.5,
-            26547.5
-          ],
-          [
-            "2026-12-10T08:30:00+00:00",
-            26549.8,
-            26569.0,
-            26493.2,
-            26509.0
-          ],
           [
             "2026-12-10T08:45:00+00:00",
             26506.8,
@@ -4529,13 +4510,34 @@
             25745.8,
             25755.2,
             25702.2,
-            25731.0
+            25732.8
+          ],
+          [
+            "2026-12-11T08:15:00+00:00",
+            25728.0,
+            25733.0,
+            25638.2,
+            25689.0
+          ],
+          [
+            "2026-12-11T08:30:00+00:00",
+            25687.5,
+            25795.2,
+            25686.5,
+            25760.2
+          ],
+          [
+            "2026-12-11T08:45:00+00:00",
+            25760.0,
+            25790.2,
+            25753.8,
+            25757.8
           ]
         ]
       }
     },
     "BTCUSD": {
-      "price": 46277.0,
+      "price": 46470.0,
       "trend_h4": "BULLISH",
       "confidence_score": 68,
       "swing_high_h4": 51015.0,
@@ -4544,7 +4546,7 @@
       "ote_705": 46644.0,
       "ote_786": 46142.0,
       "fvg_h1": "FVG Baissier H1 [46804.0 - 46972.0]",
-      "sl_ref": 44593.0,
+      "sl_ref": 44578.0,
       "tp1_ref": 51015.0,
       "tp2_ref": 52702.0,
       "sparkline": [
@@ -4587,40 +4589,40 @@
         46579.0,
         46806.0,
         46255.0,
-        46277.0
+        46470.0
       ],
       "mtf_setups": {
         "H4_M15": {
           "setup_id": "BULLISH_51015.0_44815.0",
           "pair": "H4/M15",
-          "price": 46277.0,
-          "rr_tp1": 2.13,
-          "distance_entry_pct": 0.79,
+          "price": 46470.0,
+          "rr_tp1": 2.12,
+          "distance_entry_pct": 0.37,
           "bias": "BULLISH",
           "confidence_score": 68,
           "ob": {
             "type": "OB Haussier",
-            "low": 46453.0,
-            "high": 46598.0
+            "low": 46176.0,
+            "high": 46492.0
           },
           "liq_above": [
-            46380.0,
             46492.0,
-            46598.0
+            46577.0,
+            46685.0
           ],
           "liq_below": [
-            46249.0,
-            46165.0,
-            46071.0
+            46453.0,
+            46367.0,
+            46249.0
           ],
           "entry_ref": 46644.0,
-          "sl_ref": 44593.0,
+          "sl_ref": 44578.0,
           "tp1_ref": 51015.0,
           "tp2_ref": 52702.0
         }
       },
       "structure": {
-        "price": 46277.0,
+        "price": 46470.0,
         "trend": "BULLISH",
         "signal": {
           "kind": "CHoCH",
@@ -4628,12 +4630,12 @@
           "level": 48124.0,
           "time": "2026-12-09T04:00:00+00:00"
         },
-        "summary": "Structure haussière en 4 h. Le prix est dans la moitié basse (discount) de la jambe en cours ; résistance la plus proche 50615.0 – 51162.0 (+9.37 %).",
+        "summary": "Structure haussière en 4 h. Le prix est dans la moitié basse (discount) de la jambe en cours ; résistance la plus proche 50611.0 – 51166.0 (+8.91 %).",
         "leg": {
           "low": 46165.0,
           "high": 51015.0,
           "eq": 48590.0,
-          "pos": 2.3,
+          "pos": 6.3,
           "ote": [
             47184.0,
             48008.0
@@ -4644,22 +4646,22 @@
           "resistances": [
             {
               "type": "resistance",
-              "low": 50615.0,
-              "high": 51162.0,
+              "low": 50611.0,
+              "high": 51166.0,
               "reactions": 2,
               "last_touch": "2026-12-09T16:00:00+00:00"
             },
             {
               "type": "resistance",
-              "low": 57082.0,
-              "high": 58383.0,
+              "low": 57078.0,
+              "high": 58387.0,
               "reactions": 3,
               "last_touch": "2026-11-30T20:00:00+00:00"
             },
             {
               "type": "resistance",
-              "low": 58509.0,
-              "high": 59622.0,
+              "low": 58506.0,
+              "high": 59625.0,
               "reactions": 4,
               "last_touch": "2026-12-02T00:00:00+00:00"
             }
@@ -4668,8 +4670,8 @@
           "en_cours": [
             {
               "type": "en_cours",
-              "low": 45924.0,
-              "high": 46667.0,
+              "low": 45920.0,
+              "high": 46670.0,
               "reactions": 3,
               "last_touch": "2026-12-08T16:00:00+00:00"
             }
@@ -4789,9 +4791,9 @@
             "poc_prec": 52429.0,
             "val_cours": [
               46104.0,
-              49076.0
+              48947.0
             ],
-            "poc_cours": 47461.0,
+            "poc_cours": 46556.0,
             "poc_nu": 52429.0,
             "lecture": "Prix sous la zone de valeur précédente : le marché a quitté l'équilibre par le bas."
           }
@@ -4800,7 +4802,7 @@
           {
             "structure": "Range",
             "elan": "Baissier",
-            "rsi": 44.0,
+            "rsi": 44.1,
             "volatilite": "Normale",
             "ma200": null,
             "tf": "Mensuel"
@@ -4808,7 +4810,7 @@
           {
             "structure": "Haussière",
             "elan": "Baissier fort",
-            "rsi": 26.2,
+            "rsi": 26.4,
             "volatilite": "Normale",
             "ma200": null,
             "tf": "Hebdomadaire"
@@ -4816,37 +4818,37 @@
           {
             "structure": "Baissière",
             "elan": "Neutre",
-            "rsi": 29.5,
+            "rsi": 29.7,
             "volatilite": "Élevée",
             "ma200": "En dessous",
             "tf": "Journalier"
           },
           {
-            "structure": "Compression",
+            "structure": "Range",
             "elan": "Baissier, s'essouffle",
-            "rsi": 40.1,
+            "rsi": 41.4,
             "volatilite": "Normale",
             "ma200": "En dessous",
             "tf": "4 h"
           },
           {
             "structure": "Baissière",
-            "elan": "Baissier",
-            "rsi": 32.3,
-            "volatilite": "Faible",
+            "elan": "Baissier, s'essouffle",
+            "rsi": 36.1,
+            "volatilite": "Normale",
             "ma200": "En dessous",
             "tf": "1 h"
           },
           {
             "structure": "Baissière",
-            "elan": "Baissier fort",
-            "rsi": 36.5,
-            "volatilite": "Faible",
+            "elan": "Neutre",
+            "rsi": 43.3,
+            "volatilite": "Normale",
             "ma200": "En dessous",
             "tf": "15 min"
           }
         ],
-        "mtf_text": "Range en mensuel, tendance haussière en hebdomadaire, tendance baissière en journalier, 1 h, 15 min, compression en 4 h.",
+        "mtf_text": "Range en mensuel, 4 h, tendance haussière en hebdomadaire, tendance baissière en journalier, 1 h, 15 min.",
         "ohlc_h4": [
           [
             "2026-11-26T12:00:00+00:00",
@@ -5474,9 +5476,9 @@
           [
             "2026-12-11T08:00:00+00:00",
             46256.0,
-            46419.0,
+            46839.0,
             46233.0,
-            46277.0
+            46470.0
           ]
         ],
         "ohlc_h1": [
@@ -6106,26 +6108,12 @@
           [
             "2026-12-11T08:00:00+00:00",
             46256.0,
-            46419.0,
+            46839.0,
             46233.0,
-            46277.0
+            46470.0
           ]
         ],
         "ohlc_m15": [
-          [
-            "2026-12-10T10:00:00+00:00",
-            47755.0,
-            47909.0,
-            47732.0,
-            47773.0
-          ],
-          [
-            "2026-12-10T10:15:00+00:00",
-            47769.0,
-            47880.0,
-            47726.0,
-            47860.0
-          ],
           [
             "2026-12-10T10:30:00+00:00",
             47862.0,
@@ -6738,15 +6726,29 @@
           [
             "2026-12-11T08:15:00+00:00",
             46374.0,
-            46380.0,
+            46577.0,
             46249.0,
-            46277.0
+            46561.0
+          ],
+          [
+            "2026-12-11T08:30:00+00:00",
+            46589.0,
+            46839.0,
+            46548.0,
+            46683.0
+          ],
+          [
+            "2026-12-11T08:45:00+00:00",
+            46688.0,
+            46726.0,
+            46434.0,
+            46470.0
           ]
         ]
       }
     },
     "EURUSD": {
-      "price": 1.08284,
+      "price": 1.08366,
       "trend_h4": "BEARISH",
       "confidence_score": 66,
       "swing_high_h4": 1.09004,
@@ -6755,7 +6757,7 @@
       "ote_705": 1.08585,
       "ote_786": 1.087,
       "fvg_h1": "FVG Haussier H1 [1.07747 - 1.07759]",
-      "sl_ref": 1.09064,
+      "sl_ref": 1.09067,
       "tp1_ref": 1.07585,
       "tp2_ref": 1.07199,
       "sparkline": [
@@ -6798,15 +6800,15 @@
         1.07782,
         1.07817,
         1.0812,
-        1.08284
+        1.08366
       ],
       "mtf_setups": {
         "H4_M15": {
           "setup_id": "BEARISH_1.09004_1.07585",
           "pair": "H4/M15",
-          "price": 1.08284,
-          "rr_tp1": 2.09,
-          "distance_entry_pct": 0.28,
+          "price": 1.08366,
+          "rr_tp1": 2.07,
+          "distance_entry_pct": 0.2,
           "bias": "BEARISH",
           "confidence_score": 66,
           "ob": {
@@ -6815,23 +6817,23 @@
             "high": 1.07735
           },
           "liq_above": [
-            1.08342,
+            1.08378,
             1.08589,
             1.0879
           ],
           "liq_below": [
-            1.08284,
-            1.08085,
+            1.08331,
+            1.08131,
             1.07887
           ],
           "entry_ref": 1.08585,
-          "sl_ref": 1.09064,
+          "sl_ref": 1.09067,
           "tp1_ref": 1.07585,
           "tp2_ref": 1.07199
         }
       },
       "structure": {
-        "price": 1.08284,
+        "price": 1.08366,
         "trend": "BEARISH",
         "signal": {
           "kind": "CHoCH",
@@ -6839,12 +6841,12 @@
           "level": 1.08178,
           "time": "2026-12-10T12:00:00+00:00"
         },
-        "summary": "Structure baissière en 4 h. Le prix est dans la moitié basse (discount) de la jambe en cours ; résistance la plus proche 1.08347 – 1.08714 (+0.06 %), support 1.07914 – 1.08232 (-0.05 %).",
+        "summary": "Structure baissière en 4 h. Le prix est dans la moitié haute (premium) de la jambe en cours ; résistance la plus proche 1.08712 – 1.09046 (+0.32 %), support 1.07914 – 1.08233 (-0.12 %).",
         "leg": {
           "low": 1.07585,
           "high": 1.09004,
           "eq": 1.08294,
-          "pos": 49.3,
+          "pos": 55.0,
           "ote": [
             1.08464,
             1.08706
@@ -6855,36 +6857,44 @@
           "resistances": [
             {
               "type": "resistance",
-              "low": 1.08347,
-              "high": 1.08714,
-              "reactions": 6,
-              "last_touch": "2026-12-09T04:00:00+00:00"
-            },
-            {
-              "type": "resistance",
-              "low": 1.08713,
+              "low": 1.08712,
               "high": 1.09046,
               "reactions": 4,
               "last_touch": "2026-12-09T20:00:00+00:00"
             },
             {
               "type": "resistance",
-              "low": 1.09236,
-              "high": 1.09391,
+              "low": 1.09235,
+              "high": 1.09392,
               "reactions": 2,
               "last_touch": "2026-12-01T08:00:00+00:00"
+            },
+            {
+              "type": "resistance",
+              "low": 1.09534,
+              "high": 1.09957,
+              "reactions": 9,
+              "last_touch": "2026-11-27T04:00:00+00:00"
             }
           ],
           "supports": [
             {
               "type": "support",
               "low": 1.07914,
-              "high": 1.08232,
+              "high": 1.08233,
               "reactions": 4,
               "last_touch": "2026-12-09T16:00:00+00:00"
             }
           ],
-          "en_cours": []
+          "en_cours": [
+            {
+              "type": "en_cours",
+              "low": 1.08347,
+              "high": 1.08715,
+              "reactions": 6,
+              "last_touch": "2026-12-09T04:00:00+00:00"
+            }
+          ]
         },
         "fvg": [
           {
@@ -6923,11 +6933,11 @@
             "time": "2026-12-10T13:00:00+00:00"
           },
           {
-            "type": "fvg_haussier",
+            "type": "fvg_baissier",
             "tf": "H1",
-            "low": 1.07817,
-            "high": 1.0812,
-            "time": "2026-12-11T07:00:00+00:00"
+            "low": 1.08707,
+            "high": 1.08814,
+            "time": "2026-12-10T07:00:00+00:00"
           }
         ],
         "ob": [
@@ -7022,7 +7032,7 @@
           {
             "structure": "Baissière",
             "elan": "Baissier fort",
-            "rsi": 39.3,
+            "rsi": 39.5,
             "volatilite": "Normale",
             "ma200": null,
             "tf": "Mensuel"
@@ -7030,15 +7040,15 @@
           {
             "structure": "Range",
             "elan": "Baissier fort",
-            "rsi": 23.9,
+            "rsi": 24.5,
             "volatilite": "Normale",
             "ma200": null,
             "tf": "Hebdomadaire"
           },
           {
             "structure": "Baissière",
-            "elan": "Neutre",
-            "rsi": 32.3,
+            "elan": "Haussier",
+            "rsi": 32.9,
             "volatilite": "Normale",
             "ma200": "En dessous",
             "tf": "Journalier"
@@ -7046,7 +7056,7 @@
           {
             "structure": "Range",
             "elan": "Haussier fort",
-            "rsi": 47.1,
+            "rsi": 49.0,
             "volatilite": "Élevée",
             "ma200": "En dessous",
             "tf": "4 h"
@@ -7054,7 +7064,7 @@
           {
             "structure": "Haussière",
             "elan": "Haussier fort",
-            "rsi": 58.4,
+            "rsi": 60.8,
             "volatilite": "Normale",
             "ma200": "En dessous",
             "tf": "1 h"
@@ -7062,7 +7072,7 @@
           {
             "structure": "Haussière",
             "elan": "Haussier fort",
-            "rsi": 88.2,
+            "rsi": 88.3,
             "volatilite": "Normale",
             "ma200": "En dessous",
             "tf": "15 min"
@@ -7696,9 +7706,9 @@
           [
             "2026-12-11T08:00:00+00:00",
             1.08155,
-            1.08284,
+            1.08366,
             1.0812,
-            1.08284
+            1.08366
           ]
         ],
         "ohlc_h1": [
@@ -8328,26 +8338,12 @@
           [
             "2026-12-11T08:00:00+00:00",
             1.08155,
-            1.08284,
+            1.08366,
             1.0812,
-            1.08284
+            1.08366
           ]
         ],
         "ohlc_m15": [
-          [
-            "2026-12-10T10:00:00+00:00",
-            1.08696,
-            1.08707,
-            1.08648,
-            1.08684
-          ],
-          [
-            "2026-12-10T10:15:00+00:00",
-            1.08731,
-            1.08743,
-            1.08719,
-            1.08719
-          ],
           [
             "2026-12-10T10:30:00+00:00",
             1.08696,
@@ -8960,15 +8956,29 @@
           [
             "2026-12-11T08:15:00+00:00",
             1.08237,
-            1.08284,
+            1.08331,
             1.0819,
-            1.08284
+            1.08331
+          ],
+          [
+            "2026-12-11T08:30:00+00:00",
+            1.08284,
+            1.08342,
+            1.08284,
+            1.08319
+          ],
+          [
+            "2026-12-11T08:45:00+00:00",
+            1.08295,
+            1.08366,
+            1.08295,
+            1.08366
           ]
         ]
       }
     },
     "GBPUSD": {
-      "price": 1.29503,
+      "price": 1.2969,
       "trend_h4": "BEARISH",
       "confidence_score": 66,
       "swing_high_h4": 1.30623,
@@ -8977,7 +8987,7 @@
       "ote_705": 1.30138,
       "ote_786": 1.30271,
       "fvg_h1": "FVG Haussier H1 [1.29057 - 1.29062]",
-      "sl_ref": 1.30685,
+      "sl_ref": 1.30692,
       "tp1_ref": 1.28979,
       "tp2_ref": 1.28532,
       "sparkline": [
@@ -9020,15 +9030,15 @@
         1.29101,
         1.29149,
         1.29452,
-        1.29503
+        1.2969
       ],
       "mtf_setups": {
         "H4_M15": {
           "setup_id": "BEARISH_1.30623_1.28979",
           "pair": "H4/M15",
-          "price": 1.29503,
-          "rr_tp1": 2.12,
-          "distance_entry_pct": 0.49,
+          "price": 1.2969,
+          "rr_tp1": 2.09,
+          "distance_entry_pct": 0.35,
           "bias": "BEARISH",
           "confidence_score": 66,
           "ob": {
@@ -9037,22 +9047,23 @@
             "high": 1.29046
           },
           "liq_above": [
-            1.29503,
-            1.29762,
-            1.30005
+            1.29697,
+            1.29944,
+            1.30193
           ],
           "liq_below": [
-            1.29463,
-            1.29201
+            1.2965,
+            1.2941,
+            1.29152
           ],
           "entry_ref": 1.30138,
-          "sl_ref": 1.30685,
+          "sl_ref": 1.30692,
           "tp1_ref": 1.28979,
           "tp2_ref": 1.28532
         }
       },
       "structure": {
-        "price": 1.29503,
+        "price": 1.2969,
         "trend": "BEARISH",
         "signal": {
           "kind": "CHoCH",
@@ -9060,12 +9071,12 @@
           "level": 1.29724,
           "time": "2026-12-10T12:00:00+00:00"
         },
-        "summary": "Structure baissière en 4 h. Le prix est dans la moitié basse (discount) de la jambe en cours ; résistance la plus proche 1.29679 – 1.3007 (+0.14 %).",
+        "summary": "Structure baissière en 4 h. Le prix est dans la moitié basse (discount) de la jambe en cours ; résistance la plus proche 1.29979 – 1.30403 (+0.22 %).",
         "leg": {
           "low": 1.28979,
           "high": 1.30564,
           "eq": 1.29771,
-          "pos": 33.1,
+          "pos": 44.9,
           "ote": [
             1.29961,
             1.30231
@@ -9076,30 +9087,45 @@
           "resistances": [
             {
               "type": "resistance",
-              "low": 1.29679,
-              "high": 1.3007,
-              "reactions": 6,
-              "last_touch": "2026-12-09T16:00:00+00:00"
-            },
-            {
-              "type": "resistance",
-              "low": 1.30069,
-              "high": 1.30508,
+              "low": 1.29979,
+              "high": 1.30403,
               "reactions": 8,
-              "last_touch": "2026-12-07T20:00:00+00:00"
+              "last_touch": "2026-12-09T04:00:00+00:00"
             },
             {
               "type": "resistance",
-              "low": 1.30578,
-              "high": 1.31009,
-              "reactions": 6,
+              "low": 1.30416,
+              "high": 1.30855,
+              "reactions": 4,
               "last_touch": "2026-12-09T12:00:00+00:00"
+            },
+            {
+              "type": "resistance",
+              "low": 1.30873,
+              "high": 1.3101,
+              "reactions": 3,
+              "last_touch": "2026-12-01T08:00:00+00:00"
             }
           ],
           "supports": [],
-          "en_cours": []
+          "en_cours": [
+            {
+              "type": "en_cours",
+              "low": 1.29497,
+              "high": 1.29959,
+              "reactions": 6,
+              "last_touch": "2026-12-09T16:00:00+00:00"
+            }
+          ]
         },
         "fvg": [
+          {
+            "type": "fvg_baissier",
+            "tf": "H4",
+            "low": 1.29545,
+            "high": 1.3008,
+            "time": "2026-12-10T12:00:00+00:00"
+          },
           {
             "type": "fvg_haussier",
             "tf": "H4",
@@ -9110,23 +9136,9 @@
           {
             "type": "fvg_baissier",
             "tf": "H4",
-            "low": 1.29545,
-            "high": 1.3008,
-            "time": "2026-12-10T12:00:00+00:00"
-          },
-          {
-            "type": "fvg_baissier",
-            "tf": "H4",
             "low": 1.3029,
             "high": 1.30664,
             "time": "2026-12-01T12:00:00+00:00"
-          },
-          {
-            "type": "fvg_haussier",
-            "tf": "H1",
-            "low": 1.29151,
-            "high": 1.2941,
-            "time": "2026-12-11T07:00:00+00:00"
           },
           {
             "type": "fvg_baissier",
@@ -9141,6 +9153,13 @@
             "low": 1.29975,
             "high": 1.30127,
             "time": "2026-12-10T13:00:00+00:00"
+          },
+          {
+            "type": "fvg_haussier",
+            "tf": "H1",
+            "low": 1.29151,
+            "high": 1.2941,
+            "time": "2026-12-11T07:00:00+00:00"
           }
         ],
         "ob": [
@@ -9158,16 +9177,16 @@
               "price": 1.30124
             },
             {
+              "label": "Sommets égaux H4",
+              "price": 1.30173
+            },
+            {
               "label": "Haut de la veille",
               "price": 1.30499
             },
             {
               "label": "Sommet H4 du 09/12",
               "price": 1.30623
-            },
-            {
-              "label": "Sommet H4 du 01/12",
-              "price": 1.30919
             }
           ],
           "below": [
@@ -9227,7 +9246,7 @@
           {
             "structure": "Range",
             "elan": "Baissier fort",
-            "rsi": 40.4,
+            "rsi": 40.7,
             "volatilite": "Normale",
             "ma200": null,
             "tf": "Mensuel"
@@ -9235,7 +9254,7 @@
           {
             "structure": "Baissière",
             "elan": "Baissier fort",
-            "rsi": 34.9,
+            "rsi": 35.5,
             "volatilite": "Normale",
             "ma200": null,
             "tf": "Hebdomadaire"
@@ -9243,7 +9262,7 @@
           {
             "structure": "Baissière",
             "elan": "Neutre",
-            "rsi": 32.9,
+            "rsi": 34.2,
             "volatilite": "Normale",
             "ma200": "En dessous",
             "tf": "Journalier"
@@ -9251,7 +9270,7 @@
           {
             "structure": "Range",
             "elan": "Haussier",
-            "rsi": 40.8,
+            "rsi": 45.7,
             "volatilite": "Élevée",
             "ma200": "En dessous",
             "tf": "4 h"
@@ -9259,21 +9278,21 @@
           {
             "structure": "Range",
             "elan": "Haussier fort",
-            "rsi": 51.2,
+            "rsi": 57.6,
             "volatilite": "Normale",
             "ma200": "En dessous",
             "tf": "1 h"
           },
           {
-            "structure": "Haussière",
-            "elan": "Haussier fort",
-            "rsi": 81.6,
+            "structure": "Range",
+            "elan": "Haussier, s'essouffle",
+            "rsi": 82.2,
             "volatilite": "Normale",
             "ma200": "En dessous",
             "tf": "15 min"
           }
         ],
-        "mtf_text": "Range en mensuel, 4 h, 1 h, tendance baissière en hebdomadaire, journalier, tendance haussière en 15 min.",
+        "mtf_text": "Range en mensuel, 4 h, 1 h, 15 min, tendance baissière en hebdomadaire, journalier.",
         "ohlc_h4": [
           [
             "2026-11-20T12:00:00+00:00",
@@ -9901,9 +9920,9 @@
           [
             "2026-12-11T08:00:00+00:00",
             1.29458,
-            1.29503,
+            1.29697,
             1.2941,
-            1.29503
+            1.2969
           ]
         ],
         "ohlc_h1": [
@@ -10533,26 +10552,12 @@
           [
             "2026-12-11T08:00:00+00:00",
             1.29458,
-            1.29503,
+            1.29697,
             1.2941,
-            1.29503
+            1.2969
           ]
         ],
         "ohlc_m15": [
-          [
-            "2026-12-10T10:00:00+00:00",
-            1.30327,
-            1.30368,
-            1.30325,
-            1.30353
-          ],
-          [
-            "2026-12-10T10:15:00+00:00",
-            1.30409,
-            1.30444,
-            1.30387,
-            1.30387
-          ],
           [
             "2026-12-10T10:30:00+00:00",
             1.3037,
@@ -11165,15 +11170,29 @@
           [
             "2026-12-11T08:15:00+00:00",
             1.2947,
-            1.29503,
+            1.29626,
             1.29421,
-            1.29503
+            1.29626
+          ],
+          [
+            "2026-12-11T08:30:00+00:00",
+            1.29591,
+            1.29645,
+            1.29579,
+            1.29579
+          ],
+          [
+            "2026-12-11T08:45:00+00:00",
+            1.29572,
+            1.29697,
+            1.29572,
+            1.2969
           ]
         ]
       }
     },
     "USDJPY": {
-      "price": 161.066,
+      "price": 161.071,
       "trend_h4": "BULLISH",
       "confidence_score": 66,
       "swing_high_h4": 161.743,
@@ -11225,13 +11244,13 @@
         161.564,
         161.448,
         161.225,
-        161.066
+        161.071
       ],
       "mtf_setups": {
         "H4_M15": {
           "setup_id": "BULLISH_161.743_160.142",
           "pair": "H4/M15",
-          "price": 161.066,
+          "price": 161.071,
           "rr_tp1": 2.0,
           "distance_entry_pct": -0.28,
           "bias": "BULLISH",
@@ -11247,8 +11266,8 @@
             161.683
           ],
           "liq_below": [
-            161.03,
-            160.73,
+            161.063,
+            160.748,
             160.367
           ],
           "entry_ref": 160.614,
@@ -11258,7 +11277,7 @@
         }
       },
       "structure": {
-        "price": 161.066,
+        "price": 161.071,
         "trend": "BULLISH",
         "signal": {
           "kind": "BOS",
@@ -11266,12 +11285,12 @@
           "level": 161.682,
           "time": "2026-12-10T12:00:00+00:00"
         },
-        "summary": "Structure haussière en 4 h. Le prix est dans la moitié basse (discount) de la jambe en cours ; résistance la plus proche 161.117 – 161.527 (+0.03 %), support 160.139 – 160.464 (-0.37 %).",
+        "summary": "Structure haussière en 4 h. Le prix est dans la moitié basse (discount) de la jambe en cours ; résistance la plus proche 161.117 – 161.527 (+0.03 %), support 160.139 – 160.464 (-0.38 %).",
         "leg": {
           "low": 160.73,
           "high": 161.743,
           "eq": 161.236,
-          "pos": 33.2,
+          "pos": 33.7,
           "ote": [
             160.943,
             161.115
@@ -11465,7 +11484,7 @@
           {
             "structure": "Haussière",
             "elan": "Neutre",
-            "rsi": 65.7,
+            "rsi": 65.9,
             "volatilite": "Faible",
             "ma200": "Au-dessus",
             "tf": "Journalier"
@@ -11473,7 +11492,7 @@
           {
             "structure": "Haussière",
             "elan": "Baissier fort",
-            "rsi": 50.4,
+            "rsi": 50.5,
             "volatilite": "Normale",
             "ma200": "Au-dessus",
             "tf": "4 h"
@@ -11481,21 +11500,21 @@
           {
             "structure": "Range",
             "elan": "Baissier fort",
-            "rsi": 36.1,
+            "rsi": 36.3,
             "volatilite": "Normale",
             "ma200": "Au-dessus",
             "tf": "1 h"
           },
           {
-            "structure": "Haussière",
-            "elan": "Baissier fort",
-            "rsi": 21.3,
+            "structure": "Range",
+            "elan": "Baissier, s'essouffle",
+            "rsi": 21.4,
             "volatilite": "Normale",
             "ma200": "En dessous",
             "tf": "15 min"
           }
         ],
-        "mtf_text": "Range en mensuel, 1 h, tendance haussière en hebdomadaire, journalier, 4 h, 15 min.",
+        "mtf_text": "Range en mensuel, 1 h, 15 min, tendance haussière en hebdomadaire, journalier, 4 h.",
         "ohlc_h4": [
           [
             "2026-11-20T12:00:00+00:00",
@@ -12125,7 +12144,7 @@
             161.232,
             161.24,
             161.025,
-            161.066
+            161.071
           ]
         ],
         "ohlc_h1": [
@@ -12757,24 +12776,10 @@
             161.232,
             161.24,
             161.025,
-            161.066
+            161.071
           ]
         ],
         "ohlc_m15": [
-          [
-            "2026-12-10T10:00:00+00:00",
-            161.049,
-            161.097,
-            161.044,
-            161.071
-          ],
-          [
-            "2026-12-10T10:15:00+00:00",
-            161.069,
-            161.097,
-            161.05,
-            161.077
-          ],
           [
             "2026-12-10T10:30:00+00:00",
             161.072,
@@ -13389,7 +13394,21 @@
             161.202,
             161.214,
             161.025,
-            161.066
+            161.103
+          ],
+          [
+            "2026-12-11T08:30:00+00:00",
+            161.103,
+            161.194,
+            161.039,
+            161.075
+          ],
+          [
+            "2026-12-11T08:45:00+00:00",
+            161.075,
+            161.128,
+            161.063,
+            161.071
           ]
         ]
       }
@@ -13398,7 +13417,7 @@
   "ai_synthesis": {
     "status": "ok",
     "model": "gemini-3.5-flash-lite",
-    "summary": "Voici l'analyse macroéconomique et technique concise pour les actifs demandés.\n\n### 🌐 **Contexte Macroéconomique Global**\n* **Tendance du Dollar (DXY à 105.21, +0.4%) :** Le dollar règne en maître, porté par un regain d'aversion au risque. \n* **Sentiment de Marché :** Forte volatilité (**VIX à 26.25, +17.5%**) et repli des actions (\"Stocks slide on AI financing worries\") sur fond de craintes liées au financement de l'Intelligence Artificielle. Les investisseurs se réfugient vers les obligations souveraines américaines (**US10Y à 4.929%, -1.77%**).\n\n---\n\n### 📊 **Analyse Technique par Actif**\n\n#### 1. **XAUUSD (Or)**\n* **Macro :** Soutenu par la fuite vers la sécurité (aversion au risque), malgré la fermeté globale du DXY.\n* **Technique (H4 - Haussier | Confiance : 63%) :**\n  * **Prix actuel :** 3735.6\n  * **Setup :** Tendance haussière de fond. Le prix se rapproche de la zone OTE 70.5% (`3721.09`) et de l'Order Block haussier (`3683.1 - 3691.1`).\n  * **Stratégie :** Chercher des achats sur repli vers `3721` (SL : `3643.95` | TP1 : `3881.2` | TP2 : `3942.97`).\n\n#### 2. **NAS100 (Nasdaq)**\n* **Macro :** Directement impacté par le décrochage des valeurs technologiques et les doutes sur le financement de l'IA.\n* **Technique (H4 - Baissier | Confiance : 70%) :**\n  * **Prix actuel :** 25731.0\n  * **Setup :** Forte dynamique baissière alignée avec le sentiment macro. Un retour vers la zone OTE 70.5% (`26851.9`) ou l'OB baissier (`25771 - 25817`) offrirait des opportunités de vente.\n  * **Stratégie :** Vente sur rebond / résistance (SL : `27397.4` | TP1 : `25702.2` | TP2 : `25258.7`).\n\n#### 3. **BTCUSD (Bitcoin)**\n* **Macro :** Soumis à une pression baissière en raison du resserrement des conditions financières et des risques de levier dans un contexte de taux élevés.\n* **Technique (H4 - Haussier | Confiance : 68%) :**\n  * **Prix actuel :** 46277.0\n  * **Setup :** Malgré la structure H4 haussière, le prix teste le support de l'Order Block haussier (`46453 - 46598`) et la zone OTE 78.6% (`46142`).\n  * **Stratégie :** Achat potentiel sur la zone actuelle/OTE (SL : `44593` | TP1 : `51015` | TP2 : `52702`).\n\n#### 4. **EURUSD**\n* **Macro :** Pénalisé par la vigueur du DXY et la fuite vers les actifs américains.\n* **Technique (H4 - Baissier | Confiance : 66%) :**\n  * **Prix actuel :** 1.08284\n  * **Setup :** Tendance baissière respectée. Le prix flirte avec les zones de rechargement de vente (OTE 61.8% à `1.08462`).\n  * **Stratégie :** Vente sur la zone OTE / OB baissier (`1.0770 - 1.0773` pour un swing ou sur retracement plus haut vers `1.0858`) (SL : `1.09064` | TP1 : `1.07585` | TP2 : `1.07199`).\n\n#### 5. **GBPUSD**\n* **Macro :** Économie britannique mitigée (stagnation en octobre), mais anticipations de hausse des taux par la BoE à venir.\n* **Technique (H4 - Baissier | Confiance : 66%) :**\n  * **Prix actuel :** 1.29503\n  * **Setup :** Biais baissier dominant aligné avec la force du dollar. Le prix se dirige vers ses bas de swing.\n  * **Stratégie :** Vente sur correction vers l'OTE 70.5% (`1.30138`) (SL : `1.30685` | TP1 : `1.28979` | TP2 : `1.28532`).\n\n#### 6. **USDJPY**\n* **Macro :** Interrogations persistantes sur la politique de la BoJ et solidité du billet vert.\n* **Technique (H4 - Haussier | Confiance : 66%) :**\n  * **Prix actuel :** 161.066\n  * **Setup :** Tendance haussière toujours en place. Le prix consolide près de l'Order Block haussier (`161.50 - 161.56`).\n  * **Stratégie :** Achat sur repli vers la zone OTE (`160.61`) (SL : `160.05` | TP1 : `161.743` | TP2 : `162.178`)."
+    "summary": "Voici une analyse macro et technique concise pour les actifs demandés, basée sur les données fournies :\n\n### 🌍 Contexte Macroéconomique Global\n* **Dollar US (DXY à 105.11, +0.3%) & Taux (US10Y à 4.929%, -1.77%) :** Le dollar règne en maître, porté par des perspectives de politique monétaire de la Fed jugées restrictives (*hawkish*) et les craintes persistantes autour du financement de l'intelligence artificielle (IA) qui pèsent sur le moral des marchés. Les rendements obligataires américains refluent légèrement.\n* **Sentiment de Marché (VIX à 27.27, +24.35%) :** Forte hausse de la volatilité (\"peur\"). Les actions mondiales reculent en raison des inquiétudes sur les valorisations liées à l'IA et de l'incertitude macroéconomique.\n\n---\n\n### 📊 Analyses Techniques par Actif\n\n#### 1. XAUUSD (Or)\n* **Macro :** Bien que le dollar soit fort, l'aversion au risque généralisée et la volatilité élevée soutiennent traditionnellement le métal précieux.\n* **Technique (H4 - Haussier | Confiance: 63%) :** \n  * Prix actuel : 3735.3 $\n  * Setup : Tendance H4 haussière. Le prix se situe près de la zone OTE 61.8% / Order Block haussier (3727-3735 $).\n  * **Stratégie :** Visiter la zone d'entrée (OTE 70.5% à ~3721 $) pour viser le TP1 à 3881.2 $. Stop-loss sous 3643.86 $.\n\n#### 2. NAS100 (Nasdaq 100)\n* **Macro :** Directement impacté par le \"sell-off\" du secteur technologique et les inquiétudes sur le financement massif des infrastructures d'IA.\n* **Technique (H4 - Baissier | Confiance: 70%) :**\n  * Prix actuel : 25757.8 pts\n  * Setup : Tendance H4 clairement baissière. Le marché teste les récents bas.\n  * **Stratégie :** Recherche de rebonds correctifs vers les zones de résistance / OTE supérieures (ex: 26833 $) pour initier des positions vendeuses. TP1 ciblé à 25638.2 pts, Stop-loss au-dessus de 27401.1 pts.\n\n#### 3. BTCUSD (Bitcoin)\n* **Macro :** Soumis à la pression du renforcement du dollar et aux avertissements sur l'effet de levier combiné à un durcissement de la Fed.\n* **Technique (H4 - Haussier | Confiance: 68%) :**\n  * Prix actuel : 46470 $\n  * Setup : Structure H4 globalement haussière en phase de consolidation/retest d'un Order Block haussier (46176 - 46492 $).\n  * **Stratégie :** Entrée potentielle sur la zone OTE (70.5% à ~46644 $). TP1 majeur à 51015 $, Stop-loss sous 44578 $.\n\n#### 4. EURUSD\n* **Macro :** Pénalisé par la vigueur du DXY et un momentum favorable au billet vert face aux craintes sur la croissance européenne.\n* **Technique (H4 - Baissier | Confiance: 66%) :**\n  * Prix actuel : 1.08366\n  * Setup : Tendance de fond baissière en H4. \n  * **Stratégie :** Vente sur correction technique vers la zone OTE (1.08585) ou un Order Block baissier. TP1 fixé au support de 1.07585, Stop-loss au-dessus de 1.09067.\n\n#### 5. GBPUSD\n* **Macro :** Économie britannique stagnante en octobre malgré la résistance des secteurs liés à l'IA, combinée à la force globale du dollar.\n* **Technique (H4 - Baissier | Confiance: 66%) :**\n  * Prix actuel : 1.2969\n  * Setup : Aligné sur la faiblesse des majeures face au USD. \n  * **Stratégie :** Vente sur rebond vers la zone OTE 70.5% (~1.30138). TP1 aligné sur le swing low à 1.28979, Stop-loss de protection au-dessus de 1.30692.\n\n#### 6. USDJPY\n* **Macro :** Le dollar reste fort, tandis que les interrogations persistent sur la flexibilité future des orientations de la Banque du Japon (BOJ).\n* **Technique (H4 - Haussier | Confiance: 66%) :**\n  * Prix actuel : 161.071\n  * Setup : Tendance H4 haussière. Le prix consolide près des sommets.\n  * **Stratégie :** Achat sur repli dans la zone OTE / Order Block haussier (autour de 160.61 - 161.50). TP1 ciblé à 161.743, Stop-loss sous 160.05."
   },
   "event_log": [
     {
