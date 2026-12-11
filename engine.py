@@ -1110,7 +1110,7 @@ def generate_ai_synthesis(macro, headlines, events, tech):
     last_error = "Erreur synthèse IA lors de l'appel API"
 
     for model_name in models:
-        for attempt in range(2):
+        for attempt in range(3):
             try:
                 url = (
                     "https://generativelanguage.googleapis.com/v1beta/models/"
@@ -1121,8 +1121,8 @@ def generate_ai_synthesis(macro, headlines, events, tech):
                     data = resp.json()
                     text = data["candidates"][0]["content"]["parts"][0]["text"]
                     return {"status": "ok", "model": model_name, "summary": text}
-                if resp.status_code in (429, 503) and attempt == 0:
-                    time.sleep(3)
+                if resp.status_code in (429, 503) and attempt < 2:
+                    time.sleep(6)
                     continue
                 try:
                     err_msg = resp.json().get("error", {}).get("message", "")
@@ -1182,6 +1182,31 @@ def main():
 
     tech_for_ai = {s: {k: v for k, v in (d or {}).items() if k != "structure"} for s, d in tech.items()}
     synthesis = generate_ai_synthesis(macro, headlines, events, tech_for_ai)
+
+    # Si Gemini est en panne, on garde la dernière bonne analyse au lieu de l'écraser par l'erreur
+    prev_ai = existing.get("ai_synthesis", {}) if isinstance(existing, dict) else {}
+    if synthesis.get("status") != "ok" and prev_ai.get("summary"):
+        last_ok = prev_ai.get("last_ok_at") or (existing.get("updated_at") if prev_ai.get("status") == "ok" else None)
+        if prev_ai.get("status") == "ok" or prev_ai.get("last_ok_at"):
+            stamp = ""
+            try:
+                stamp = datetime.fromisoformat(last_ok).astimezone(timezone(timedelta(hours=1))).strftime("%d/%m %H:%M")
+            except Exception:
+                pass
+            summary_old = prev_ai["summary"]
+            marker = "⚠️ IA indisponible (surcharge Google), dernière analyse"
+            if not summary_old.startswith(marker):
+                summary_old = f"{marker}{' de ' + stamp if stamp else ''} :\n\n" + summary_old
+            else:
+                summary_old = prev_ai["summary"]
+            synthesis = {
+                "status": "stale",
+                "model": "ancienne analyse",
+                "last_ok_at": last_ok,
+                "summary": summary_old,
+            }
+    elif synthesis.get("status") == "ok":
+        synthesis["last_ok_at"] = datetime.now(timezone.utc).isoformat()
 
     try:
         event_log, event_stats = update_event_stats(existing if isinstance(existing, dict) else {}, events)
