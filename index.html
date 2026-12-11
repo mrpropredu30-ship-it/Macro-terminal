@@ -617,6 +617,32 @@
       font-size: 0.74rem;
       font-variant-numeric: tabular-nums;
     }
+    .st-chart-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .st-tf-group {
+      display: flex;
+      gap: 4px;
+    }
+    .st-tf-btn {
+      background: var(--card-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .st-tf-btn.on {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+    }
     .st-layers {
       display: flex;
       flex-wrap: wrap;
@@ -1232,6 +1258,11 @@
 
     // ================= ONGLET STRUCTURE =================
     const ST_KEY = "alpha_terminal_structure_v1";
+    const ST_TFS = [
+      ["H4", "4 h"],
+      ["H1", "1 h"],
+      ["M15", "15 min"]
+    ];
     const ST_LAYERS = [
       ["zones", "S/R"],
       ["fvg", "FVG"],
@@ -1242,7 +1273,7 @@
       ["poc", "POC"],
       ["plan", "Plan"]
     ];
-    let stPrefs = { asset: "XAUUSD", mt5: true, layers: ["zones", "liq", "ote", "plan"] };
+    let stPrefs = { asset: "XAUUSD", tf: "H4", mt5: true, layers: ["zones", "liq", "ote", "plan"] };
     try {
       stPrefs = Object.assign(stPrefs, JSON.parse(localStorage.getItem(ST_KEY) || "{}"));
     } catch (_) {}
@@ -1298,8 +1329,14 @@
     }
 
     function stChart(sym, st, setup) {
-      const bars = (st.ohlc_h4 || []).filter((b) => Array.isArray(b) && b[2] != null && b[3] != null).slice(-90);
-      if (bars.length < 10) return `<div class="st-note">Pas assez de bougies pour le graphique.</div>`;
+      const tfMap = {
+        H4: st.ohlc_h4,
+        H1: st.ohlc_h1,
+        M15: st.ohlc_m15
+      };
+      const activeTf = tfMap[stPrefs.tf] ? stPrefs.tf : "H4";
+      const bars = (tfMap[activeTf] || st.ohlc_h4 || []).filter((b) => Array.isArray(b) && b[2] != null && b[3] != null).slice(-90);
+      if (bars.length < 10) return `<div class="st-note">Pas assez de bougies ${esc(activeTf)} pour le graphique (relance une MAJ si besoin).</div>`;
       const W = 360, H = 250, X1 = 296, PAD = 8;
       let lo = Math.min(...bars.map((b) => b[3])), hi = Math.max(...bars.map((b) => b[2]));
       const sp = hi - lo || 1;
@@ -1339,7 +1376,10 @@
         [...(st.zones.resistances || []), ...(st.zones.supports || []), ...(st.zones.en_cours || [])]
           .forEach((z) => band(z.low, z.high, z.type === "support" ? "#22c55e" : z.type === "resistance" ? "#ef4444" : "#f59e0b", ""));
       }
-      if (on("fvg")) (st.fvg || []).filter((z) => z.tf === "H4").forEach((z) => band(z.low, z.high, z.type.includes("haussier") ? "#38bdf8" : "#f472b6", `FVG ${z.tf}`, Math.min(X1 - 30, xOf(z.time))));
+      if (on("fvg")) {
+        const tfMatch = activeTf === "H1" ? "H1" : "H4";
+        (st.fvg || []).filter((z) => z.tf === tfMatch).forEach((z) => band(z.low, z.high, z.type.includes("haussier") ? "#38bdf8" : "#f472b6", `FVG ${z.tf}`, Math.min(X1 - 30, xOf(z.time))));
+      }
       if (on("ob")) (st.ob || []).forEach((z) => band(z.low, z.high, z.type.includes("haussier") ? "#22c55e" : "#ef4444", "OB H4", X1 * 0.55));
       if (on("liq") && st.liquidity) [...(st.liquidity.above || []).slice(0, 2), ...(st.liquidity.below || []).slice(0, 2)].forEach((l) => line(l.price, "#f59e0b", l.label, "2 3"));
       if (on("piv") && st.reperes) {
@@ -1364,7 +1404,7 @@
         out.push(`<line x1="0" x2="${X1}" y1="${y(st.price)}" y2="${y(st.price)}" stroke="#fff" stroke-dasharray="1 2"/><rect x="${X1 + 1}" y="${y(st.price) - 8}" width="${W - X1 - 1}" height="16" rx="3" fill="#22c55e"/><text x="${W - 3}" y="${y(st.price) + 4}" text-anchor="end" fill="#0b0e14" font-size="9" font-weight="700">${esc(stPx(sym, st.price))}</text>`);
       }
 
-      return `<svg class="st-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Graphique H4 avec calques">${out.join("")}</svg>`;
+      return `<svg class="st-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Graphique ${esc(activeTf)} avec calques">${out.join("")}</svg>`;
     }
 
     function stEvents(sym) {
@@ -1390,6 +1430,8 @@
       const syms = Object.keys(tech);
       if (!syms.includes(stPrefs.asset) && syms.length) stPrefs.asset = syms[0];
       const sym = stPrefs.asset;
+      const activeTf = ST_TFS.some(([k]) => k === stPrefs.tf) ? stPrefs.tf : "H4";
+      const activeTfLabel = (ST_TFS.find(([k]) => k === activeTf) || ["H4", "4 h"])[1];
       document.getElementById("st-assets").innerHTML = syms.map((s) => `<button class="st-chip ${s === sym ? "on" : ""}" data-st-asset="${esc(s)}">${esc(s)}</button>`).join("");
       document.getElementById("st-mt5").checked = !!stPrefs.mt5;
       const body = document.getElementById("st-body");
@@ -1480,10 +1522,13 @@
         </div>
 
         <div class="card">
-          <div class="st-label">Graphique 4 h · calques</div>
+          <div class="st-chart-head">
+            <div class="st-label" style="margin-bottom:0;">Graphique ${esc(activeTfLabel)} · calques</div>
+            <div class="st-tf-group">${ST_TFS.map(([k, lab]) => `<button class="st-tf-btn ${activeTf === k ? "on" : ""}" data-st-tf="${k}">${lab}</button>`).join("")}</div>
+          </div>
           <div class="st-layers">${ST_LAYERS.map(([k, lab]) => `<button class="st-layer ${stPrefs.layers.includes(k) ? "on" : ""}" data-st-layer="${k}">${lab}</button>`).join("")}</div>
           ${stChart(sym, st, setup)}
-          <div class="st-note">Plan = niveaux de l'onglet Setups. Bougies Yahoo, décalées si « prix MT5 » est coché.</div>
+          <div class="st-note">Plan = niveaux de l'onglet Setups. Bougies Yahoo (${esc(activeTfLabel)}), décalées si « prix MT5 » est coché.</div>
         </div>
 
         <div class="card">
@@ -1519,6 +1564,13 @@
       document.querySelectorAll("[data-st-asset]").forEach((b) => {
         b.onclick = () => {
           stPrefs.asset = b.getAttribute("data-st-asset");
+          stSave();
+          renderStructure();
+        };
+      });
+      document.querySelectorAll("[data-st-tf]").forEach((b) => {
+        b.onclick = () => {
+          stPrefs.tf = b.getAttribute("data-st-tf");
           stSave();
           renderStructure();
         };
