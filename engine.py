@@ -1879,7 +1879,7 @@ def send_telegram_alert(text):
         return False
 
 
-def run_engine(state_path="engine_state.json", report_path="engine_report.json", english_report_path="engine_report_en.txt"):
+def run_engine(state_path="engine_state.json", report_path="engine_report.json", english_report_path="engine_report_en.txt", data_json_path="data.json"):
     """Orchestre la collecte, l'analyse multi-actifs, le suivi des trades, les stats, les suggestions et les rapports."""
     now_utc = datetime.now(timezone.utc)
     state = {}
@@ -1994,6 +1994,37 @@ def run_engine(state_path="engine_state.json", report_path="engine_report.json",
             }, f, ensure_ascii=False, indent=2, default=str)
         with open(report_path, "w", encoding="utf-8") as f:
             json.dump(payload, f, ensure_ascii=False, indent=2, default=str)
+        existing_data = {}
+        if data_json_path and os.path.exists(data_json_path):
+            try:
+                with open(data_json_path, "r", encoding="utf-8") as df:
+                    loaded_d = json.load(df)
+                    if isinstance(loaded_d, dict):
+                        existing_data = loaded_d
+            except Exception:
+                existing_data = {}
+        existing_data.update({
+            "generated_at": payload.get("generated_at"),
+            "regime": payload.get("regime"),
+            "macro": payload.get("macro"),
+            "central_banks": payload.get("central_banks"),
+            "adaptive_deltas": payload.get("adaptive_deltas"),
+            "setups": payload.get("setups"),
+            "stats": payload.get("stats"),
+            "confluence_stats": payload.get("confluence_stats"),
+            "macro_event_stats": payload.get("macro_event_stats"),
+            "correction_notes": payload.get("correction_notes"),
+            "improvement_suggestions": payload.get("improvement_suggestions"),
+            "improvement_history": payload.get("improvement_history"),
+            "new_improvement_suggestions": payload.get("new_improvement_suggestions"),
+            "has_new_improvement_alerts": payload.get("has_new_improvement_alerts"),
+            "improvement_alert_message": payload.get("improvement_alert_message"),
+        })
+        if "ai_synthesis" in payload:
+            existing_data["ai_synthesis"] = payload["ai_synthesis"]
+        if data_json_path:
+            with open(data_json_path, "w", encoding="utf-8") as df:
+                json.dump(existing_data, df, ensure_ascii=False, indent=2, default=str)
         with open(english_report_path, "w", encoding="utf-8") as f:
             f.write(english_report + "\n")
         with open(html_report_path, "w", encoding="utf-8") as f:
