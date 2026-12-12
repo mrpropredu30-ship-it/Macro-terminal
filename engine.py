@@ -2004,6 +2004,8 @@ def run_engine(state_path="engine_state.json", report_path="engine_report.json",
             except Exception:
                 existing_data = {}
         existing_data.update({
+                        "updated_at": payload.get("generated_at"),
+
             "generated_at": payload.get("generated_at"),
             "regime": payload.get("regime"),
             "macro": payload.get("macro"),
