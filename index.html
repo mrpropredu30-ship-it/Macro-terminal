@@ -92,6 +92,12 @@
       background: rgba(239, 68, 68, 0.2);
     }
 
+    .badge.alert {
+      border-color: rgba(245, 158, 11, 0.6);
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.18);
+    }
+
     .refresh-btn {
       background: var(--card-2);
       color: var(--accent);
@@ -566,6 +572,56 @@
       margin-top: 2px;
     }
 
+    .imp-item {
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+
+    .imp-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .imp-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .imp-area {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .imp-date {
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .imp-obs {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      margin-top: 4px;
+    }
+
+    .imp-prop {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 4px;
+    }
+
     .synthesis-box {
       font-size: 0.86rem;
       white-space: pre-line;
@@ -767,6 +823,7 @@
     <button class="tab-btn" data-tab="results">Résultats</button>
     <button class="tab-btn" data-tab="struct">Structure</button>
     <button class="tab-btn" data-tab="news">News &amp; Eco</button>
+    <button class="tab-btn" data-tab="imp">Améliorations</button>
   </div>
 
   <section id="tab-ia">
@@ -804,6 +861,32 @@
         <span class="asset-sym">Calendrier économique (Impact fort)</span>
       </div>
       <div id="events-list">Chargement...</div>
+    </div>
+  </section>
+
+  <section id="tab-imp" class="hidden">
+    <div class="card">
+      <div class="card-top" style="margin-bottom:8px;">
+        <span class="asset-sym">Alerte &amp; nouvelles pistes</span>
+        <span id="imp-alert-badge" class="badge">0 nouvelle</span>
+      </div>
+      <div id="imp-alert-box" class="synthesis-box">Chargement...</div>
+    </div>
+
+    <div class="card">
+      <div class="card-top" style="margin-bottom:8px;">
+        <span class="asset-sym">Suggestions actives</span>
+        <span id="imp-active-count" class="badge">0</span>
+      </div>
+      <div id="imp-active-list">Chargement...</div>
+    </div>
+
+    <div class="card">
+      <div class="card-top" style="margin-bottom:8px;">
+        <span class="asset-sym">Historique des améliorations</span>
+        <span id="imp-history-count" class="badge">0</span>
+      </div>
+      <div id="imp-history-list">Chargement...</div>
     </div>
   </section>
 
@@ -1446,6 +1529,79 @@
       }
     }
 
+    function renderImprovementItem(item, emptyLabel) {
+      if (!item || typeof item !== "object") {
+        return `<div class="mtf-meta">${esc(emptyLabel)}</div>`;
+      }
+      const area = esc(item.area || "général");
+      const dateStr = item.noted_at ? esc(fmtTradeDate(item.noted_at) || item.noted_at) : "";
+      const obs = item.observation ? `<div class="imp-obs">Observation : ${esc(item.observation)}</div>` : "";
+      const prop = item.proposal ? `<div class="imp-prop">Piste : ${esc(item.proposal)}</div>` : "";
+      const fallbackText = !item.observation && !item.proposal ? `<div class="imp-prop">${esc(JSON.stringify(item))}</div>` : "";
+      return `
+        <div class="imp-item">
+          <div class="imp-head">
+            <span class="imp-area">${area}</span>
+            <span class="imp-date">${dateStr}</span>
+          </div>
+          ${obs}
+          ${prop}
+          ${fallbackText}
+        </div>
+      `;
+    }
+
+    function renderImprovements(data) {
+      const d = data || {};
+      const activeList = Array.isArray(d.improvement_suggestions) ? d.improvement_suggestions : [];
+      const historyList = Array.isArray(d.improvement_history) ? d.improvement_history : [];
+      const newList = Array.isArray(d.new_improvement_suggestions) ? d.new_improvement_suggestions : [];
+      const hasAlert = Boolean(d.has_new_improvement_alerts);
+      const alertMsg = d.improvement_alert_message || "";
+
+      const alertBadge = document.getElementById("imp-alert-badge");
+      const alertBox = document.getElementById("imp-alert-box");
+      const activeCount = document.getElementById("imp-active-count");
+      const activeEl = document.getElementById("imp-active-list");
+      const historyCount = document.getElementById("imp-history-count");
+      const historyEl = document.getElementById("imp-history-list");
+
+      const nNew = newList.length || (hasAlert ? 1 : 0);
+      alertBadge.textContent = nNew > 0 ? `${nNew} nouvelle(s)` : "À jour";
+      alertBadge.className = nNew > 0 ? "badge alert" : "badge";
+
+      if (alertMsg) {
+        alertBox.textContent = formatCleanAiText(alertMsg);
+      } else if (newList.length) {
+        alertBox.innerHTML = newList.map((it) => renderImprovementItem(it, "")).join("");
+      } else {
+        alertBox.textContent = "Aucune nouvelle piste détectée lors du dernier passage.";
+      }
+
+      activeCount.textContent = String(activeList.length);
+      if (!activeList.length) {
+        activeEl.innerHTML = `<div class="mtf-meta">Aucune suggestion active pour le moment.</div>`;
+      } else {
+        activeEl.innerHTML = activeList.map((it) =>
+          typeof it === "string"
+            ? `<div class="imp-item"><div class="imp-prop">${esc(it)}</div></div>`
+            : renderImprovementItem(it, "")
+        ).join("");
+      }
+
+      historyCount.textContent = String(historyList.length);
+      if (!historyList.length) {
+        historyEl.innerHTML = `<div class="mtf-meta">Aucun historique d'amélioration enregistré pour le moment.</div>`;
+      } else {
+        const reversed = [...historyList].reverse();
+        historyEl.innerHTML = reversed.map((it) =>
+          typeof it === "string"
+            ? `<div class="imp-item"><div class="imp-prop">${esc(it)}</div></div>`
+            : renderImprovementItem(it, "")
+        ).join("");
+      }
+    }
+
     function renderAll() {
       if (!stateData) return;
       updateFreshnessBadge(stateData.updated_at);
@@ -1455,6 +1611,7 @@
       renderSetups(stateData.tech, stateData.events);
       renderResults();
       renderNews(stateData.headlines, stateData.events);
+      renderImprovements(stateData);
       try {
         renderStructure();
       } catch (_) {
@@ -1855,11 +2012,12 @@
     }
 
     function activateTab(target) {
-      if (!["ia", "setups", "results", "struct", "news"].includes(target)) target = "ia";
+      const validTabs = ["ia", "setups", "results", "struct", "news", "imp"];
+      if (!validTabs.includes(target)) target = "ia";
       document.querySelectorAll(".tab-btn").forEach((b) => {
         b.classList.toggle("active", b.getAttribute("data-tab") === target);
       });
-      ["ia", "setups", "results", "struct", "news"].forEach((t) => {
+      validTabs.forEach((t) => {
         document.getElementById(`tab-${t}`).classList.toggle("hidden", target !== t);
       });
       try {
