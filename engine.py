@@ -65,7 +65,8 @@ def get_macro_context():
             prev_day = float(df["Close"].iloc[-24]) if len(df) >= 24 else float(df["Close"].iloc[0])
             chg = ((last - prev_day) / prev_day) * 100 if prev_day else 0.0
             macro[key] = {"price": round(last, 3), "change_24h": round(chg, 2)}
-        except Exception:
+        except Exception as e:
+            print(f"[WARN] Macro {key} ({ticker}) : {e}")
             macro[key] = {"price": 0, "change_24h": 0}
     return macro
 
@@ -129,8 +130,8 @@ def get_news_and_calendar():
                     "_ts": pub.timestamp(),
                     "source": "Macro/Market",
                 })
-        except Exception:
-            pass
+        except Exception as e:
+            print(f"[WARN] Flux RSS {url} : {e}")
 
     high_impact_events = []
     event_cutoff = now_utc - timedelta(hours=1)
@@ -149,8 +150,10 @@ def get_news_and_calendar():
                         "forecast": ev.get("forecast", ""),
                         "previous": ev.get("previous", ""),
                     })
-    except Exception:
-        pass
+        else:
+            print(f"[WARN] Calendrier éco HTTP {r.status_code}")
+    except Exception as e:
+        print(f"[WARN] Calendrier éco : {e}")
 
     headlines.sort(key=lambda h: h["_ts"], reverse=True)
     for h in headlines:
@@ -1017,8 +1020,8 @@ def analyze_technicals(sym, ticker, decimals, macro):
         df_m5 = dl(ticker, "5d", "5m")
         if df_m5 is not None and not df_m5.empty:
             M5_CACHE[sym] = df_m5
-    except Exception:
-        pass
+    except Exception as e:
+        print(f"[WARN] Téléchargement M5 {sym} : {e}")
 
     try:
         df_d = dl(ticker, "2y", "1d")
@@ -1090,7 +1093,7 @@ def _evaluate_trade_on_bars(trade, df_bars, now_utc):
         bl = float(row.Low)
         iso_t = bar_time.isoformat()
 
-        if status in ("closed",):
+        if status == "closed":
             break
 
         if status == "pending":
@@ -1309,7 +1312,6 @@ def update_trade_log(existing, tech):
     now_utc = datetime.now(timezone.utc)
     now_iso = now_utc.isoformat()
 
-    active_ids_by_sym = {}
     for sym, data in (tech or {}).items():
         if not isinstance(data, dict) or data.get("error"):
             continue
@@ -1326,7 +1328,6 @@ def update_trade_log(existing, tech):
             continue
 
         key = f"{sym}__{sid}"
-        active_ids_by_sym[sym] = key
 
         if key not in log:
             # Marque comme remplacé les anciens trades encore ouverts/en attente sur le même actif
@@ -1466,6 +1467,7 @@ def generate_ai_synthesis(macro, headlines, events, tech):
                 except Exception:
                     err_msg = ""
                 err_text = f"Erreur synthèse IA (HTTP {resp.status_code} sur {model_name}) : {err_msg}".strip()
+                print(f"[WARN] {err_text}")
                 if first_error is None:
                     first_error = err_text
                 last_error = err_text
@@ -1475,6 +1477,7 @@ def generate_ai_synthesis(macro, headlines, events, tech):
                     time.sleep(3)
                     continue
                 err_text = f"Erreur synthèse IA ({model_name}) : {e}"
+                print(f"[WARN] {err_text}")
                 if first_error is None:
                     first_error = err_text
                 last_error = err_text
@@ -1485,94 +1488,4 @@ def generate_ai_synthesis(macro, headlines, events, tech):
 
 def main():
     macro = {}
-    headlines = []
-    events = []
-    tech = {}
-    existing = {}
-
-    if os.path.exists("data.json"):
-        try:
-            with open("data.json", "r", encoding="utf-8") as f:
-                existing = json.load(f)
-            macro = existing.get("macro", macro)
-            headlines = existing.get("headlines", headlines)
-            events = existing.get("events", events)
-            tech = existing.get("tech", tech)
-        except Exception:
-            pass
-
-    try:
-        macro = get_macro_context()
-    except Exception:
-        pass
-
-    try:
-        headlines, events = get_news_and_calendar()
-    except Exception:
-        pass
-
-    for sym, cfg in ASSETS.items():
-        try:
-            tech[sym] = analyze_technicals(sym, cfg["ticker"], cfg["decimals"], macro)
-        except Exception as e:
-            tech[sym] = {"error": str(e)}
-
-    tech_for_ai = {s: {k: v for k, v in (d or {}).items() if k != "structure"} for s, d in tech.items()}
-    synthesis = generate_ai_synthesis(macro, headlines, events, tech_for_ai)
-
-    # Si Gemini est en panne, on garde la dernière bonne analyse au lieu de l'écraser par l'erreur
-    prev_ai = existing.get("ai_synthesis", {}) if isinstance(existing, dict) else {}
-    if synthesis.get("status") != "ok" and prev_ai.get("summary"):
-        last_ok = prev_ai.get("last_ok_at") or (existing.get("updated_at") if prev_ai.get("status") == "ok" else None)
-        if prev_ai.get("status") == "ok" or prev_ai.get("last_ok_at"):
-            stamp = ""
-            try:
-                stamp = datetime.fromisoformat(last_ok).astimezone(timezone(timedelta(hours=1))).strftime("%d/%m %H:%M")
-            except Exception:
-                pass
-            summary_old = prev_ai["summary"]
-            marker = "⚠️ IA indisponible (surcharge Google), dernière analyse"
-            if not summary_old.startswith(marker):
-                summary_old = f"{marker}{' de ' + stamp if stamp else ''} :\n\n" + summary_old
-            else:
-                summary_old = prev_ai["summary"]
-            synthesis = {
-                "status": "stale",
-                "model": "ancienne analyse",
-                "last_ok_at": last_ok,
-                "summary": summary_old,
-            }
-    elif synthesis.get("status") == "ok":
-        synthesis["last_ok_at"] = datetime.now(timezone.utc).isoformat()
-
-    try:
-        trade_log, trade_stats = update_trade_log(existing if isinstance(existing, dict) else {}, tech)
-    except Exception:
-        trade_log = existing.get("trade_log", {}) if isinstance(existing, dict) else {}
-        trade_stats = existing.get("trade_stats", {}) if isinstance(existing, dict) else {}
-
-    try:
-        event_log, event_stats = update_event_stats(existing if isinstance(existing, dict) else {}, events)
-    except Exception:
-        event_log = existing.get("event_log", []) if isinstance(existing, dict) else []
-        event_stats = existing.get("event_stats", {}) if isinstance(existing, dict) else {}
-
-    output = {
-        "updated_at": datetime.now(timezone.utc).isoformat(),
-        "macro": macro,
-        "headlines": headlines,
-        "events": events,
-        "tech": tech,
-        "ai_synthesis": synthesis,
-        "trade_log": trade_log,
-        "trade_stats": trade_stats,
-        "event_log": event_log,
-        "event_stats": event_stats,
-    }
-
-    with open("data.json", "w", encoding="utf-8") as f:
-        json.dump(output, f, ensure_ascii=False, indent=2)
-
-
-if __name__ == "__main__":
-    main()
+    
