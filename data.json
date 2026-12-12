@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T13:58:35.491507+00:00",
+  "updated_at": "2026-12-12T15:06:57.759289+00:00",
   "macro": {
     "DXY": {
       "price": 105.493,
@@ -13582,7 +13582,7 @@
     },
     "score_band": 70
   },
-  "generated_at": "2026-12-12T13:58:31.588451+00:00",
+  "generated_at": "2026-12-12T15:06:53.224912+00:00",
   "regime": "Transition / Mixte",
   "central_banks": {
     "FED": {
@@ -13590,9 +13590,7 @@
       "ccy": "USD",
       "next_meeting": "2027-01-27",
       "recent_or_upcoming_events": [],
-      "recent_headlines": [
-        "Investors Poured $769 Million Into Fidelity's Bitcoin ETF. Then the Fed Hiked"
-      ]
+      "recent_headlines": []
     },
     "ECB": {
       "name": "Banque centrale européenne",
@@ -13694,9 +13692,9 @@
     "BTCUSD": {
       "setup_id": "BULLISH_51013.0_46175.0",
       "pair": "H4/M15",
-      "price": 47804.0,
-      "rr_tp1": 0.26,
-      "distance_entry_pct": -0.42,
+      "price": 48125.0,
+      "rr_tp1": 0.46,
+      "distance_entry_pct": -1.09,
       "bias": "BULLISH",
       "confidence_score": 62,
       "raw_confidence_score": 62,
@@ -13706,22 +13704,22 @@
       ],
       "ob": {
         "type": "OB Haussier",
-        "low": 47687.0,
-        "high": 47767.0,
+        "low": 47733.0,
+        "high": 47875.0,
         "liq_above": [
-          47829.0,
-          47975.0,
-          48129.0
+          48129.0,
+          48259.0,
+          48425.0
         ],
         "liq_below": [
-          47752.0,
-          47660.0,
-          47558.0
+          48045.0,
+          47940.0,
+          47837.0
         ],
         "entry_ref": 47602.0,
         "sl_ref": 46175.0,
-        "tp1_ref": 47975.0,
-        "tp2_ref": 48425.0
+        "tp1_ref": 48259.0,
+        "tp2_ref": 48721.0
       }
     },
     "EURUSD": {
