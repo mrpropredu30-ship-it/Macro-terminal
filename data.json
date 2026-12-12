@@ -3,15 +3,15 @@
   "macro": {
     "DXY": {
       "price": 105.493,
-      "change_24h": -0.17
+      "change_24h": -0.18
     },
     "US10Y": {
       "price": 4.883,
-      "change_24h": -2.05
+      "change_24h": -0.93
     },
     "VIX": {
-      "price": 23.62,
-      "change_24h": 9.15
+      "price": 23.25,
+      "change_24h": -11.43
     }
   },
   "headlines": [
@@ -13581,5 +13581,315 @@
       }
     },
     "score_band": 70
-  }
+  },
+  "generated_at": "2026-12-12T05:20:18.728042+00:00",
+  "regime": "Transition / Mixte",
+  "central_banks": {
+    "FED": {
+      "name": "Federal Reserve",
+      "ccy": "USD",
+      "next_meeting": "2027-01-27",
+      "recent_or_upcoming_events": [],
+      "recent_headlines": []
+    },
+    "ECB": {
+      "name": "Banque centrale européenne",
+      "ccy": "EUR",
+      "next_meeting": "2026-12-17",
+      "recent_or_upcoming_events": [],
+      "recent_headlines": []
+    },
+    "BOE": {
+      "name": "Bank of England",
+      "ccy": "GBP",
+      "next_meeting": "2026-12-17",
+      "recent_or_upcoming_events": [],
+      "recent_headlines": []
+    },
+    "BOJ": {
+      "name": "Bank of Japan",
+      "ccy": "JPY",
+      "next_meeting": "2026-12-18",
+      "recent_or_upcoming_events": [],
+      "recent_headlines": []
+    }
+  },
+  "adaptive_deltas": {
+    "XAUUSD": 0,
+    "NAS100": 0,
+    "BTCUSD": 0,
+    "EURUSD": 0,
+    "GBPUSD": 0,
+    "USDJPY": 0
+  },
+  "setups": {
+    "XAUUSD": {
+      "setup_id": "BEARISH_3881.2_3662.3",
+      "pair": "H4/M15",
+      "price": 3753.4,
+      "rr_tp1": 1.12,
+      "distance_entry_pct": 1.68,
+      "bias": "BEARISH",
+      "confidence_score": 39,
+      "raw_confidence_score": 39,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE"
+      ],
+      "ob": {
+        "type": "OB Baissier",
+        "low": 3744.4,
+        "high": 3749.4,
+        "liq_above": [
+          3754.6,
+          3761.4,
+          3794.0
+        ],
+        "liq_below": [
+          3753.3,
+          3744.4,
+          3737.0
+        ],
+        "entry_ref": 3816.62,
+        "sl_ref": 3881.2,
+        "tp1_ref": 3744.4,
+        "tp2_ref": 3714.4
+      }
+    },
+    "NAS100": {
+      "setup_id": "BEARISH_27058.0_25638.2",
+      "pair": "H4/M15",
+      "price": 26348.5,
+      "rr_tp1": 0.81,
+      "distance_entry_pct": 1.1,
+      "bias": "BEARISH",
+      "confidence_score": 39,
+      "raw_confidence_score": 39,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE"
+      ],
+      "ob": {
+        "type": "OB Baissier",
+        "low": 26365.8,
+        "high": 26411.8,
+        "liq_above": [
+          26351.5,
+          26400.5,
+          26453.0
+        ],
+        "liq_below": [
+          26346.5,
+          26299.0,
+          26213.5
+        ],
+        "entry_ref": 26639.2,
+        "sl_ref": 27058.0,
+        "tp1_ref": 26299.0,
+        "tp2_ref": 26035.8
+      }
+    },
+    "BTCUSD": {
+      "setup_id": "BULLISH_51015.0_46165.0",
+      "pair": "H4/M15",
+      "price": 47515.0,
+      "rr_tp1": 0.03,
+      "distance_entry_pct": 0.13,
+      "bias": "BULLISH",
+      "confidence_score": 84,
+      "raw_confidence_score": 84,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE"
+      ],
+      "ob": {
+        "type": "OB Haussier",
+        "low": 47504.0,
+        "high": 47576.0,
+        "liq_above": [
+          47529.0,
+          47619.0,
+          47707.0
+        ],
+        "liq_below": [
+          47504.0,
+          47400.0,
+          47306.0
+        ],
+        "entry_ref": 47576.0,
+        "sl_ref": 46165.0,
+        "tp1_ref": 47619.0,
+        "tp2_ref": 47994.0
+      }
+    },
+    "EURUSD": {
+      "setup_id": "BEARISH_1.09004_1.07585",
+      "pair": "H4/M15",
+      "price": 1.0791,
+      "rr_tp1": 1.64,
+      "distance_entry_pct": 0.63,
+      "bias": "BEARISH",
+      "confidence_score": 57,
+      "raw_confidence_score": 57,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE"
+      ],
+      "ob": {
+        "type": "OB Baissier",
+        "low": 1.07863,
+        "high": 1.07898,
+        "liq_above": [
+          1.07921,
+          1.08131,
+          1.08331
+        ],
+        "liq_below": [
+          1.07898,
+          1.07689
+        ],
+        "entry_ref": 1.08585,
+        "sl_ref": 1.09004,
+        "tp1_ref": 1.07898,
+        "tp2_ref": 1.07689
+      }
+    },
+    "GBPUSD": {
+      "setup_id": "BEARISH_1.30564_1.28979",
+      "pair": "H4/M15",
+      "price": 1.29179,
+      "rr_tp1": 2.06,
+      "distance_entry_pct": 0.71,
+      "bias": "BEARISH",
+      "confidence_score": 63,
+      "raw_confidence_score": 63,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE"
+      ],
+      "ob": {
+        "type": "OB Baissier",
+        "low": 1.29149,
+        "high": 1.29176,
+        "liq_above": [
+          1.29181,
+          1.29435,
+          1.29685
+        ],
+        "liq_below": [
+          1.29174
+        ],
+        "entry_ref": 1.30096,
+        "sl_ref": 1.30564,
+        "tp1_ref": 1.29131,
+        "tp2_ref": 1.29092
+      }
+    },
+    "USDJPY": {
+      "setup_id": "BULLISH_161.743_160.73",
+      "pair": "H4/M15",
+      "price": 161.37,
+      "rr_tp1": 2.18,
+      "distance_entry_pct": -0.21,
+      "bias": "BULLISH",
+      "confidence_score": 63,
+      "raw_confidence_score": 63,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE"
+      ],
+      "ob": {
+        "type": "OB Haussier",
+        "low": 161.275,
+        "high": 161.331,
+        "liq_above": [
+          161.385,
+          161.682
+        ],
+        "liq_below": [
+          161.366,
+          161.03,
+          160.73
+        ],
+        "entry_ref": 161.029,
+        "sl_ref": 160.73,
+        "tp1_ref": 161.682,
+        "tp2_ref": 161.737
+      }
+    }
+  },
+  "stats": {
+    "total_logged": 6,
+    "closed_count": 0,
+    "wins": 0,
+    "losses": 0,
+    "winrate_pct": null,
+    "by_symbol": {
+      "XAUUSD": {
+        "wins": 0,
+        "losses": 0,
+        "done": 0,
+        "pct": null
+      },
+      "NAS100": {
+        "wins": 0,
+        "losses": 0,
+        "done": 0,
+        "pct": null
+      },
+      "BTCUSD": {
+        "wins": 0,
+        "losses": 0,
+        "done": 0,
+        "pct": null
+      },
+      "EURUSD": {
+        "wins": 0,
+        "losses": 0,
+        "done": 0,
+        "pct": null
+      },
+      "GBPUSD": {
+        "wins": 0,
+        "losses": 0,
+        "done": 0,
+        "pct": null
+      },
+      "USDJPY": {
+        "wins": 0,
+        "losses": 0,
+        "done": 0,
+        "pct": null
+      }
+    },
+    "score_gte_70": {
+      "wins": 0,
+      "losses": 0,
+      "done": 0,
+      "pct": null
+    }
+  },
+  "confluence_stats": {},
+  "macro_event_stats": {
+    "by_theme": {},
+    "by_central_bank": {},
+    "by_event_window": {
+      "PROCHE_EVENT_12H": {
+        "wins": 0,
+        "losses": 0,
+        "pct": null
+      },
+      "HORS_FENETRE_EVENT": {
+        "wins": 0,
+        "losses": 0,
+        "pct": null
+      }
+    }
+  },
+  "correction_notes": [],
+  "improvement_suggestions": [],
+  "improvement_history": [],
+  "new_improvement_suggestions": [],
+  "has_new_improvement_alerts": false,
+  "improvement_alert_message": null
 }
