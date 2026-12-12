@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <title>Alpha Terminal</title>
   <style>
     :root {
@@ -54,6 +57,12 @@
       gap: 8px;
     }
 
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
     .brand {
       font-weight: 800;
       font-size: 1rem;
@@ -81,6 +90,25 @@
       border-color: rgba(239, 68, 68, 0.7);
       color: #fca5a5;
       background: rgba(239, 68, 68, 0.2);
+    }
+
+    .refresh-btn {
+      background: var(--card-2);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .refresh-btn:active {
+      transform: scale(0.96);
+    }
+
+    .refresh-btn.spinning {
+      opacity: 0.65;
     }
 
     .macro-strip {
@@ -720,7 +748,10 @@
   <div class="topbar">
     <div class="topbar-row">
       <span class="brand">ALPHA TERMINAL</span>
-      <span id="freshness-badge" class="badge">Chargement...</span>
+      <div class="topbar-actions">
+        <span id="freshness-badge" class="badge">Chargement...</span>
+        <button id="manual-refresh-btn" class="refresh-btn" type="button" title="Actualiser maintenant">↻</button>
+      </div>
     </div>
     <div class="topbar-row">
       <span id="updated-text" class="mtf-meta" style="margin-top:0;">Dernière MAJ : —</span>
@@ -779,8 +810,9 @@
   <script>
     const STORAGE_KEY = "alpha_terminal_setup_state_v1";
     const OFFSET_STORAGE_KEY = "alpha_terminal_offsets_v1";
+    const TAB_STORAGE_KEY = "alpha_terminal_active_tab_v1";
     const STALE_MINUTES_THRESHOLD = 60;
-    const REFRESH_INTERVAL_MS = 60000;
+    const REFRESH_INTERVAL_MS = 30000;
 
     const PRIORITY_ASSETS = ["XAUUSD", "NAS100", "BTCUSD"];
 
@@ -813,6 +845,10 @@
     let stateData = null;
     let savedChecks = {};
     let savedOffsets = Object.assign({}, DEFAULT_OFFSETS);
+    let isFetching = false;
+    let lastFetchAttemptAt = 0;
+    let lastFetchOkAt = 0;
+    let lastSyncError = "";
 
     try {
       savedChecks = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
@@ -971,7 +1007,12 @@
       }
 
       const ageMinutes = Math.max(0, Math.floor((Date.now() - parsed.getTime()) / 60000));
-      updatedText.textContent = `Dernière MAJ : ${parsed.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
+      const majStr = parsed.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      const syncStr = lastFetchOkAt
+        ? ` • lu ${new Date(lastFetchOkAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`
+        : "";
+      const errStr = lastSyncError ? ` • ⚠️ ${lastSyncError}` : "";
+      updatedText.textContent = `Dernière MAJ : ${majStr}${syncStr}${errStr}`;
 
       if (ageMinutes > STALE_MINUTES_THRESHOLD) {
         badge.textContent = `Données vieilles de ${ageMinutes} min`;
@@ -1768,13 +1809,38 @@
       if (stateData) renderStructure();
     });
 
-    async function loadData() {
+    async function loadData(force = false) {
+      if (isFetching) return;
+      const now = Date.now();
+      if (!force && now - lastFetchAttemptAt < 4000) return;
+
+      isFetching = true;
+      lastFetchAttemptAt = now;
+      const refreshBtn = document.getElementById("manual-refresh-btn");
+      if (refreshBtn) refreshBtn.classList.add("spinning");
+
       try {
-        const res = await fetch(`data.json?t=${Date.now()}`, { cache: "no-store" });
+        const res = await fetch(`data.json?t=${now}&r=${Math.random().toString(36).slice(2)}`, {
+          cache: "reload",
+          headers: {
+            "Cache-Control": "no-cache, no-store, must-revalidate",
+            "Pragma": "no-cache"
+          }
+        });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        stateData = await res.json();
-        renderAll();
-      } catch (_) {
+        const freshJson = await res.json();
+        const prevUpdated = stateData && stateData.updated_at;
+        stateData = freshJson;
+        lastFetchOkAt = Date.now();
+        lastSyncError = "";
+
+        if (!prevUpdated || prevUpdated !== stateData.updated_at || force) {
+          renderAll();
+        } else {
+          updateFreshnessBadge(stateData.updated_at);
+        }
+      } catch (err) {
+        lastSyncError = "synchro en attente";
         const badge = document.getElementById("freshness-badge");
         if (!stateData) {
           badge.textContent = "Erreur chargement data.json";
@@ -1782,24 +1848,59 @@
         } else {
           updateFreshnessBadge(stateData.updated_at);
         }
+      } finally {
+        isFetching = false;
+        if (refreshBtn) refreshBtn.classList.remove("spinning");
       }
+    }
+
+    function activateTab(target) {
+      if (!["ia", "setups", "results", "struct", "news"].includes(target)) target = "ia";
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-tab") === target);
+      });
+      ["ia", "setups", "results", "struct", "news"].forEach((t) => {
+        document.getElementById(`tab-${t}`).classList.toggle("hidden", target !== t);
+      });
+      try {
+        localStorage.setItem(TAB_STORAGE_KEY, target);
+      } catch (_) {}
     }
 
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        const target = btn.getAttribute("data-tab");
-        ["ia", "setups", "results", "struct", "news"].forEach((t) => {
-          document.getElementById(`tab-${t}`).classList.toggle("hidden", target !== t);
-        });
+        activateTab(btn.getAttribute("data-tab"));
       });
     });
 
-    loadData();
+    document.getElementById("manual-refresh-btn").addEventListener("click", () => {
+      loadData(true);
+    });
+
+    // Rechargement immédiat dès que l'écran se rallume ou que Samsung Browser repasse au premier plan
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) loadData(true);
+    });
+    window.addEventListener("pageshow", () => loadData(true));
+    window.addEventListener("focus", () => loadData(true));
+    window.addEventListener("online", () => loadData(true));
+
+    // Vérification horloge réelle toutes les 5s (résiste à la mise en veille mobile)
     setInterval(() => {
-      loadData();
-    }, REFRESH_INTERVAL_MS);
+      if (stateData && stateData.updated_at) {
+        updateFreshnessBadge(stateData.updated_at);
+      }
+      if (!document.hidden && Date.now() - lastFetchAttemptAt >= REFRESH_INTERVAL_MS) {
+        loadData(false);
+      }
+    }, 5000);
+
+    try {
+      const savedTab = localStorage.getItem(TAB_STORAGE_KEY);
+      if (savedTab) activateTab(savedTab);
+    } catch (_) {}
+
+    loadData(true);
   </script>
 </body>
 </html>
