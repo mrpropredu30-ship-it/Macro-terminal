@@ -1075,7 +1075,8 @@ def _evaluate_trade_on_bars(trade, df_bars, now_utc):
         since_ts = _to_utc_ts(df_bars.index[0])
 
     idx_utc = pd.DatetimeIndex([_to_utc_ts(x) for x in df_bars.index])
-    mask = idx_utc >= since_ts
+    # Recouvrement de 10 min : la bougie en cours lors de la dernière évaluation est rejouée en entier
+    mask = idx_utc >= (since_ts - timedelta(minutes=10))
     sub = df_bars.loc[mask]
     sub_times = idx_utc[mask]
 
@@ -1488,4 +1489,97 @@ def generate_ai_synthesis(macro, headlines, events, tech):
 
 def main():
     macro = {}
-    
+    headlines = []
+    events = []
+    tech = {}
+    existing = {}
+
+    if os.path.exists("data.json"):
+        try:
+            with open("data.json", "r", encoding="utf-8") as f:
+                existing = json.load(f)
+            macro = existing.get("macro", macro)
+            headlines = existing.get("headlines", headlines)
+            events = existing.get("events", events)
+            tech = existing.get("tech", tech)
+        except Exception as e:
+            print(f"[WARN] Lecture data.json : {e}")
+            existing = {}
+
+    try:
+        macro = get_macro_context()
+    except Exception as e:
+        print(f"[WARN] Macro : {e}")
+
+    try:
+        headlines, events = get_news_and_calendar()
+    except Exception as e:
+        print(f"[WARN] News/calendrier : {e}")
+
+    for sym, cfg in ASSETS.items():
+        try:
+            tech[sym] = analyze_technicals(sym, cfg["ticker"], cfg["decimals"], macro)
+        except Exception as e:
+            print(f"[WARN] Analyse {sym} : {e}")
+            tech[sym] = {"error": str(e)}
+
+    tech_for_ai = {s: {k: v for k, v in (d or {}).items() if k != "structure"} for s, d in tech.items()}
+    synthesis = generate_ai_synthesis(macro, headlines, events, tech_for_ai)
+
+    # Si Gemini est en panne, on garde la dernière bonne analyse au lieu de l'écraser par l'erreur
+    prev_ai = existing.get("ai_synthesis", {}) if isinstance(existing, dict) else {}
+    if synthesis.get("status") != "ok" and prev_ai.get("summary"):
+        last_ok = prev_ai.get("last_ok_at") or (existing.get("updated_at") if prev_ai.get("status") == "ok" else None)
+        if prev_ai.get("status") == "ok" or prev_ai.get("last_ok_at"):
+            stamp = ""
+            try:
+                stamp = datetime.fromisoformat(last_ok).astimezone(timezone(timedelta(hours=1))).strftime("%d/%m %H:%M")
+            except Exception:
+                pass
+            summary_old = prev_ai["summary"]
+            marker = "⚠️ IA indisponible (surcharge Google), dernière analyse"
+            if not summary_old.startswith(marker):
+                summary_old = f"{marker}{' de ' + stamp if stamp else ''} :\n\n" + summary_old
+            synthesis = {
+                "status": "stale",
+                "model": "ancienne analyse",
+                "last_ok_at": last_ok,
+                "summary": summary_old,
+            }
+    elif synthesis.get("status") == "ok":
+        synthesis["last_ok_at"] = datetime.now(timezone.utc).isoformat()
+
+    try:
+        event_log, event_stats = update_event_stats(existing if isinstance(existing, dict) else {}, events)
+    except Exception as e:
+        print(f"[WARN] Stats événements : {e}")
+        event_log = existing.get("event_log", []) if isinstance(existing, dict) else []
+        event_stats = existing.get("event_stats", {}) if isinstance(existing, dict) else {}
+
+    try:
+        trade_log, trade_stats = update_trade_log(existing if isinstance(existing, dict) else {}, tech)
+    except Exception as e:
+        print(f"[WARN] Suivi des trades : {e}")
+        trade_log = existing.get("trade_log", {}) if isinstance(existing, dict) else {}
+        trade_stats = existing.get("trade_stats", {}) if isinstance(existing, dict) else {}
+
+    output = {
+        "updated_at": datetime.now(timezone.utc).isoformat(),
+        "macro": macro,
+        "headlines": headlines,
+        "events": events,
+        "tech": tech,
+        "ai_synthesis": synthesis,
+        "event_log": event_log,
+        "event_stats": event_stats,
+        "trade_log": trade_log,
+        "trade_stats": trade_stats,
+    }
+
+    with open("data.json", "w", encoding="utf-8") as f:
+        json.dump(output, f, ensure_ascii=False, indent=2)
+    print("data.json mis à jour :", output["updated_at"])
+
+
+if __name__ == "__main__":
+    main()
