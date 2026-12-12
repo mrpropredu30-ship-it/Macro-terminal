@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T02:06:33.745789+00:00",
+  "updated_at": "2026-12-12T03:11:26.380232+00:00",
   "macro": {
     "DXY": {
       "price": 105.493,
@@ -10,18 +10,43 @@
       "change_24h": -2.05
     },
     "VIX": {
-      "price": 23.25,
-      "change_24h": 9.57
+      "price": 23.62,
+      "change_24h": 9.15
     }
   },
   "headlines": [
     {
+      "title": "US Senate passes bill to avert government shutdown, sending it to Trump",
+      "published": "12/12 02:36 UTC",
+      "source": "Macro/Market"
+    },
+    {
       "title": "US judge blocks Trump rule ending housing aid for mixed immigration status families",
-      "published": "12/12 01:48 UTC",
+      "published": "12/12 02:36 UTC",
+      "source": "Macro/Market"
+    },
+    {
+      "title": "Breaking Bitcoin requires computing power that doesn’t exist yet",
+      "published": "12/12 02:13 UTC",
+      "source": "Macro/Market"
+    },
+    {
+      "title": "How Investors Are Reacting To Orezone Gold (TSX:ORE) High Grade Drill Results",
+      "published": "12/12 02:10 UTC",
+      "source": "Macro/Market"
+    },
+    {
+      "title": "US Senate passes stopgap bill to avert weekend government shutdown",
+      "published": "12/12 02:00 UTC",
       "source": "Macro/Market"
     },
     {
       "title": "IMF clears $1.2 billion for Pakistan",
+      "published": "12/12 01:30 UTC",
+      "source": "Macro/Market"
+    },
+    {
+      "title": "Bitcoin and Crypto ‘Belong’ to Their Users: Cynthia Lummis Introduces New Bill to Protect ETF Investors in Case of Blockchain Forks",
       "published": "12/12 01:30 UTC",
       "source": "Macro/Market"
     },
@@ -48,31 +73,6 @@
     {
       "title": "What Endeavour Silver (TSX:EDR) High Grade Drill Results Mean For Shareholders",
       "published": "12/12 00:18 UTC",
-      "source": "Macro/Market"
-    },
-    {
-      "title": "Trump Media’s Bitcoin Lender Can Sell Its Collateral Without A Margin Call If The Loan Reaches 87% Of The Coins’ Value. The Company Has Has Reportedly Already Been Issued Multiple Margin Calls",
-      "published": "11/12 23:58 UTC",
-      "source": "Macro/Market"
-    },
-    {
-      "title": "‘I Put $50,000 Into Gold in 2019. It Hit $173,500 in January and Fell to $118,300 This Week,’ Says a 71-Year-Old Retiree Weighing Whether to Sell",
-      "published": "11/12 23:41 UTC",
-      "source": "Macro/Market"
-    },
-    {
-      "title": "US stocks end mostly higher and bonds gain as oil drops",
-      "published": "11/12 23:36 UTC",
-      "source": "Macro/Market"
-    },
-    {
-      "title": "Elon Musk says U.S. debt crisis is \"already here.\" Bitcoin miners feel the heat",
-      "published": "11/12 23:34 UTC",
-      "source": "Macro/Market"
-    },
-    {
-      "title": "Investors seek balm in tech earnings after bruising week",
-      "published": "11/12 23:30 UTC",
       "source": "Macro/Market"
     }
   ],
@@ -4541,7 +4541,7 @@
       }
     },
     "BTCUSD": {
-      "price": 47538.0,
+      "price": 47376.0,
       "trend_h4": "BEARISH",
       "confidence_score": 58,
       "swing_high_h4": 51015.0,
@@ -4549,12 +4549,11 @@
       "ote_618": 48961.0,
       "ote_705": 49429.0,
       "ote_786": 49865.0,
-      "fvg_h1": "FVG Haussier H1 [46885.0 - 46908.0]",
-      "sl_ref": 51241.0,
+      "fvg_h1": "FVG Haussier H1 [46975.0 - 47116.0]",
+      "sl_ref": 51238.0,
       "tp1_ref": 45639.0,
       "tp2_ref": 44176.0,
       "sparkline": [
-        48237.0,
         48214.0,
         48128.0,
         47856.0,
@@ -4593,15 +4592,16 @@
         46933.0,
         47158.0,
         47439.0,
-        47538.0
+        47384.0,
+        47376.0
       ],
       "mtf_setups": {
         "H4_M15": {
           "setup_id": "BEARISH_51015.0_45639.0",
           "pair": "H4/M15",
-          "price": 47538.0,
-          "rr_tp1": 2.09,
-          "distance_entry_pct": 3.98,
+          "price": 47376.0,
+          "rr_tp1": 2.1,
+          "distance_entry_pct": 4.33,
           "bias": "BEARISH",
           "confidence_score": 58,
           "ob": {
@@ -4610,23 +4610,23 @@
             "high": 46756.0
           },
           "liq_above": [
-            47547.0,
-            47691.0,
-            47791.0
+            47411.0,
+            47536.0,
+            47691.0
           ],
           "liq_below": [
-            47485.0,
-            47320.0,
-            47184.0
+            47366.0,
+            47264.0,
+            47173.0
           ],
           "entry_ref": 49429.0,
-          "sl_ref": 51241.0,
+          "sl_ref": 51238.0,
           "tp1_ref": 45639.0,
           "tp2_ref": 44176.0
         }
       },
       "structure": {
-        "price": 47538.0,
+        "price": 47376.0,
         "trend": "BULLISH",
         "signal": {
           "kind": "CHoCH",
@@ -4634,12 +4634,12 @@
           "level": 48124.0,
           "time": "2026-12-09T04:00:00+00:00"
         },
-        "summary": "Structure haussière en 4 h. Le prix est dans la moitié basse (discount) de la jambe en cours ; résistance la plus proche 50640.0 – 51138.0 (+6.52 %), support 45516.0 – 46642.0 (-1.89 %).",
+        "summary": "Structure haussière en 4 h. Le prix est dans la moitié basse (discount) de la jambe en cours ; résistance la plus proche 50640.0 – 51138.0 (+6.89 %), support 45516.0 – 46642.0 (-1.55 %).",
         "leg": {
           "low": 46165.0,
           "high": 51015.0,
           "eq": 48590.0,
-          "pos": 28.3,
+          "pos": 25.0,
           "ote": [
             47184.0,
             48008.0
@@ -4706,9 +4706,9 @@
           {
             "type": "fvg_haussier",
             "tf": "H1",
-            "low": 47298.0,
-            "high": 47446.0,
-            "time": "2026-12-12T01:00:00+00:00"
+            "low": 46975.0,
+            "high": 47116.0,
+            "time": "2026-12-12T00:00:00+00:00"
           },
           {
             "type": "fvg_baissier",
@@ -4720,9 +4720,9 @@
           {
             "type": "fvg_haussier",
             "tf": "H1",
-            "low": 46975.0,
-            "high": 47116.0,
-            "time": "2026-12-12T00:00:00+00:00"
+            "low": 45338.0,
+            "high": 45694.0,
+            "time": "2026-12-06T12:00:00+00:00"
           }
         ],
         "ob": [
@@ -4803,7 +4803,7 @@
             "poc_prec": 52429.0,
             "val_cours": [
               46445.0,
-              49402.0
+              49268.0
             ],
             "poc_cours": 47453.0,
             "poc_nu": 52429.0,
@@ -4814,7 +4814,7 @@
           {
             "structure": "Range",
             "elan": "Baissier",
-            "rsi": 44.5,
+            "rsi": 44.4,
             "volatilite": "Normale",
             "ma200": null,
             "tf": "Mensuel"
@@ -4822,7 +4822,7 @@
           {
             "structure": "Haussière",
             "elan": "Baissier fort",
-            "rsi": 27.8,
+            "rsi": 27.6,
             "volatilite": "Normale",
             "ma200": null,
             "tf": "Hebdomadaire"
@@ -4830,7 +4830,7 @@
           {
             "structure": "Baissière",
             "elan": "Neutre",
-            "rsi": 32.0,
+            "rsi": 31.5,
             "volatilite": "Élevée",
             "ma200": "En dessous",
             "tf": "Journalier"
@@ -4838,29 +4838,29 @@
           {
             "structure": "Range",
             "elan": "Haussier fort",
-            "rsi": 49.2,
+            "rsi": 48.1,
             "volatilite": "Faible",
             "ma200": "En dessous",
             "tf": "4 h"
           },
           {
-            "structure": "Range",
+            "structure": "Haussière",
             "elan": "Haussier fort",
-            "rsi": 59.1,
+            "rsi": 56.6,
             "volatilite": "Normale",
             "ma200": "Au-dessus",
             "tf": "1 h"
           },
           {
             "structure": "Haussière",
-            "elan": "Haussier fort",
-            "rsi": 73.9,
+            "elan": "Baissier",
+            "rsi": 64.9,
             "volatilite": "Normale",
             "ma200": "Au-dessus",
             "tf": "15 min"
           }
         ],
-        "mtf_text": "Range en mensuel, 4 h, 1 h, tendance haussière en hebdomadaire, 15 min, tendance baissière en journalier.",
+        "mtf_text": "Range en mensuel, 4 h, tendance haussière en hebdomadaire, 1 h, 15 min, tendance baissière en journalier.",
         "ohlc_h4": [
           [
             "2026-11-27T04:00:00+00:00",
@@ -5490,17 +5490,10 @@
             46941.0,
             47598.0,
             46908.0,
-            47538.0
+            47376.0
           ]
         ],
         "ohlc_h1": [
-          [
-            "2026-12-08T09:00:00+00:00",
-            47769.0,
-            47994.0,
-            47507.0,
-            47508.0
-          ],
           [
             "2026-12-08T10:00:00+00:00",
             47507.0,
@@ -6120,40 +6113,19 @@
           [
             "2026-12-12T02:00:00+00:00",
             47446.0,
-            47559.0,
+            47576.0,
+            47325.0,
+            47384.0
+          ],
+          [
+            "2026-12-12T03:00:00+00:00",
+            47369.0,
             47446.0,
-            47538.0
+            47366.0,
+            47376.0
           ]
         ],
         "ohlc_m15": [
-          [
-            "2026-12-11T03:45:00+00:00",
-            46609.0,
-            46627.0,
-            46472.0,
-            46616.0
-          ],
-          [
-            "2026-12-11T04:00:00+00:00",
-            46609.0,
-            46966.0,
-            46571.0,
-            46957.0
-          ],
-          [
-            "2026-12-11T04:15:00+00:00",
-            46961.0,
-            46981.0,
-            46865.0,
-            46941.0
-          ],
-          [
-            "2026-12-11T04:30:00+00:00",
-            46939.0,
-            46961.0,
-            46766.0,
-            46766.0
-          ],
           [
             "2026-12-11T04:45:00+00:00",
             46769.0,
@@ -6752,9 +6724,37 @@
           [
             "2026-12-12T02:00:00+00:00",
             47446.0,
-            47559.0,
+            47576.0,
+            47396.0,
+            47415.0
+          ],
+          [
+            "2026-12-12T02:15:00+00:00",
+            47415.0,
+            47420.0,
+            47334.0,
+            47395.0
+          ],
+          [
+            "2026-12-12T02:30:00+00:00",
+            47395.0,
+            47468.0,
+            47325.0,
+            47463.0
+          ],
+          [
+            "2026-12-12T02:45:00+00:00",
+            47454.0,
+            47482.0,
+            47340.0,
+            47384.0
+          ],
+          [
+            "2026-12-12T03:00:00+00:00",
+            47369.0,
             47446.0,
-            47538.0
+            47366.0,
+            47376.0
           ]
         ]
       }
@@ -13357,8 +13357,8 @@
   "ai_synthesis": {
     "status": "ok",
     "model": "gemini-3.5-flash-lite",
-    "summary": "Voici une analyse macro et technique concise pour les actifs demandés, basée sur les données actuelles (DXY à 105.49, US10Y à 4.88%, VIX en hausse à 23.25).\n\n---\n\n### **Macro-économie (Contexte Global)**\n* **Indicateurs clés :** Le dollar (DXY) et les rendements obligataires (US10Y) refluent légèrement, tandis que la volatilité (VIX) bondit de près de 10% à 23.25, traduisant une aversion au risque persistante sur les marchés.\n* **Actualités :** Les marchés actions américains (Nasdaq, S&P 500) marquent une pause salutaire dans la vente de valeurs technologiques aidés par la baisse du pétrole. En parallèle, l'attention se porte sur la dette américaine (qualifiée de crise \"déjà là\" par E. Musk) et les tensions autour du secteur crypto (appels de marge pour les prêteurs Bitcoin).\n\n---\n\n### **Analyses Techniques par Actif**\n\n#### **1. XAUUSD (Or)**\n* **Tendance H4 :** Baissière (Confiance : 51%)\n* **Technique :** Le prix évolue à 3753.4, sous pression vendeuse. Un Order Block (OB) baissier est identifié entre 3744.4 et 3749.4. Une correction vers la zone OTE (Optimal Trade Entry) entre 3816.62 offrirait un meilleur point de vente.\n* **Niveaux clés :** TP1 : 3662.3 | SL : 3891.02\n\n#### **2. NAS100**\n* **Tendance H4 :** Baissière (Confiance : 52%)\n* **Technique :** L'indice navigue à 26348.5 malgré un récent répit technique des technologiques. Un OB baissier se situe entre 26365.8 et 26411.8. Le biais reste baissier tant que les sommets majeurs ne sont pas cassés.\n* **Niveaux clés :** TP1 : 25638.2 | SL : 27143.7\n\n#### **3. BTCUSD (Bitcoin)**\n* **Tendance H4 :** Baissière (Confiance : 58%)\n* **Technique :** À 47538.0, le Bitcoin subit les pressions macro et les craintes de liquidité sur le secteur. Un retour vers la zone OTE de 49429.0 est envisagé pour chercher une meilleure structure de vente.\n* **Niveaux clés :** TP1 : 45639.0 | SL : 51241.0\n\n#### **4. EURUSD**\n* **Tendance H4 :** Baissière (Confiance : 63%)\n* **Technique :** L'euro stagne à 1.0791, proche de son support. Un OB baissier est présent à 1.0786 - 1.0789. La configuration suggère une poursuite de la baisse en direction des creux récents.\n* **Niveaux clés :** TP1 : 1.07585 | SL : 1.09063\n\n#### **5. GBPUSD**\n* **Tendance H4 :** Baissière (Confiance : 63%)\n* **Technique :** La livre sterling consolide à 1.29179 sous un OB baissier (1.2914 - 1.2917). Le profil technique demeure orienté à la vente en confluence avec la force globale du dollar.\n* **Niveaux clés :** TP1 : 1.28979 | SL : 1.30687\n\n#### **6. USDJPY**\n* **Tendance H4 :** Haussière (Confiance : 63%)\n* **Technique :** Exception notable, la paire évolue à la hausse autour de 161.37. Un soutien est identifié sur l'OB haussier (161.27 - 161.33). Le biais reste acheteur à court terme vers le sommet du range.\n* **Niveaux clés :** TP1 : 161.743 | SL : 160.069",
-    "last_ok_at": "2026-12-12T02:06:33.726267+00:00"
+    "summary": "Voici une analyse macroéconomique et technique concise pour les actifs demandés.\n\n### **Contexte Macroéconomique**\n* **Indicateurs clés :** Le Dollar Index ($DXY$) recule légèrement à **105.49** (-0.17%) tout comme le rendement du Trésor à 10 ans ($US10Y$) à **4.88%** (-2.05%), reflétant une détente modérée des taux longs. À l’inverse, la volatilité ($VIX$) bondit de **9.15% à 23.62**, traduisant une aversion au risque persistante.\n* **Actualités :** L'évitement d'un shutdown gouvernemental aux États-Unis (adoption d'un projet de loi par le Sénat) retire un stress politique immédiat, tandis que les marchés actions (Nasdaq, S&P 500) se reprennent légèrement grâce à une pause dans la vente de valeurs technologiques. \n\n---\n\n### **Analyses Techniques par Actif**\n\n#### **1. XAUUSD (Or)**\n* **Macro :** Bien que les rendements obligataires baissent (facteur traditionnellement haussier pour l'or), la hausse du VIX et la force relative du dollar maintiennent la pression vendeuse.\n* **Technique (H4) :** Tendance **BEARISH** (Confiance : 51/100). \n  * Le prix (3753.4) évolue sous la zone OTE/Order Block baissier (3744 - 3816).\n  * **Stratégie :** Vente potentielle sur rebond vers la zone des 3816.62.\n  * **Cibles :** TP1 à 3662.30 | TP2 à 3602.76.\n  * **Stop Loss :** 3891.02.\n\n#### **2. NAS100 (Nasdaq 100)**\n* **Macro :** Porté par une accalmie sur le secteur technologique, l'indice cherche à stabiliser ses récents replis malgré un climat de volatilité accrue.\n* **Technique (H4) :** Tendance **BEARISH** (Confiance : 52/100).\n  * Le prix (26348.5) teste une zone de résistance intermédiaire (OB baissier 26365 - 26411).\n  * **Stratégie :** Recherche de positions vendeuses sur retour vers l'OTE 61.8% (26639.2).\n  * **Cibles :** TP1 à 25638.20 | TP2 à 25252.10.\n  * **Stop Loss :** 27143.70.\n\n#### **3. BTCUSD (Bitcoin)**\n* **Macro :** L'actualité réglementaire se structure (propositions de protection des investisseurs ETF), mais la structure de marché reste sous pression face à l'aversion au risque globale.\n* **Technique (H4) :** Tendance **BEARISH** (Confiance : 58/100).\n  * Le prix (47376.0) est sous le seuil psychologique de court terme, s'éloignant du swing high à 51015.\n  * **Stratégie :** Vente sur retracement vers la zone OTE (49429.0).\n  * **Cibles :** TP1 à 45639.00 | TP2 à 44176.00.\n  * **Stop Loss :** 51238.00.\n\n#### **4. EURUSD**\n* **Macro :** Le recul du $DXY$ offre un répit limité à l'euro, mais la dynamique générale du dollar reste soutenue.\n* **Technique (H4) :** Tendance **BEARISH** (Confiance : 63/100).\n  * Le prix stagne à 1.0791, juste sous l'Order Block baissier (1.0786 - 1.0789).\n  * **Stratégie :** Vente privilégiée sur un retour dans la zone OTE (1.0858).\n  * **Cibles :** TP1 à 1.07585 | TP2 à 1.07199.\n  * **Stop Loss :** 1.09063.\n\n#### **5. GBPUSD**\n* **Macro :** Évolution similaire à l'EURUSD, le câble subit la structure globale de fermeté du dollar.\n* **Technique (H4) :** Tendance **BEARISH** (Confiance : 63/100).\n  * Le prix (1.29179) teste le bas de sa structure récente, proche d'un Order Block baissier.\n  * **Stratégie :** Vente sur rebond vers la zone OTE (1.30138).\n  * **Cibles :** TP1 à 1.28979 | TP2 à 1.28532.\n  * **Stop Loss :** 1.30687.\n\n#### **6. USDJPY**\n* **Macro :** Divergence notable, la paire continue d'afficher une tendance haussière soutenue par les fondamentaux du dollar face au yen.\n* **Technique (H4) :** Tendance **BULLISH** (Confiance : 63/100).\n  * Le prix (161.37) évolue à proximité des plus hauts récents, soutenu par un Order Block haussier (161.27 - 161.33).\n  * **Stratégie :** Achat sur repli vers la zone OTE (160.61).\n  * **Cibles :** TP1 à 161.743 | TP2 à 162.178.\n  * **Stop Loss :** 160.069.",
+    "last_ok_at": "2026-12-12T03:11:26.361396+00:00"
   },
   "event_log": [
     {
@@ -13500,7 +13500,7 @@
       "entered_at": null,
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": "2026-12-12T02:06:33.726318+00:00"
+      "last_eval_at": "2026-12-12T03:11:26.361441+00:00"
     }
   },
   "trade_stats": {
