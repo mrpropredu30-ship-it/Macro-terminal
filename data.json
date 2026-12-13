@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T18:34:08.288497+00:00",
+  "updated_at": "2026-12-13T19:54:00.967273+00:00",
   "macro": {
     "DXY": {
       "price": 105.493,
@@ -13582,7 +13582,7 @@
     },
     "score_band": 70
   },
-  "generated_at": "2026-12-13T18:34:01.435955+00:00",
+  "generated_at": "2026-12-13T19:53:56.285073+00:00",
   "regime": "Transition / Mixte",
   "central_banks": {
     "FED": {
@@ -13594,24 +13594,23 @@
           "title": "Core PPI m/m",
           "country": "USD",
           "date": "2026-12-15T08:30:00-05:00",
-          "hours_since_event": -42.93
+          "hours_since_event": -41.6
         },
         {
           "title": "PPI m/m",
           "country": "USD",
           "date": "2026-12-15T08:30:00-05:00",
-          "hours_since_event": -42.93
+          "hours_since_event": -41.6
         },
         {
           "title": "Core Retail Sales m/m",
           "country": "USD",
           "date": "2026-12-16T08:30:00-05:00",
-          "hours_since_event": -66.93
+          "hours_since_event": -65.6
         }
       ],
       "recent_headlines": [
-        "Fed’s Kashkari says he is not seeing signs AI industry is a bubble",
-        "Bessent warns of 'policy mistake' if the Fed hikes interest rates too high — and they just hit 4.25%. Are you ready?"
+        "Fed’s Kashkari says he is not seeing signs AI industry is a bubble"
       ]
     },
     "ECB": {
@@ -13623,19 +13622,19 @@
           "title": "Main Refinancing Rate",
           "country": "EUR",
           "date": "2026-12-17T08:15:00-05:00",
-          "hours_since_event": -90.68
+          "hours_since_event": -89.35
         },
         {
           "title": "Monetary Policy Statement",
           "country": "EUR",
           "date": "2026-12-17T08:15:00-05:00",
-          "hours_since_event": -90.68
+          "hours_since_event": -89.35
         },
         {
           "title": "ECB Press Conference",
           "country": "EUR",
           "date": "2026-12-17T08:45:00-05:00",
-          "hours_since_event": -91.18
+          "hours_since_event": -89.85
         }
       ],
       "recent_headlines": []
@@ -13649,19 +13648,19 @@
           "title": "Unemployment Rate",
           "country": "GBP",
           "date": "2026-12-15T02:00:00-05:00",
-          "hours_since_event": -36.43
+          "hours_since_event": -35.1
         },
         {
           "title": "CPI y/y",
           "country": "GBP",
           "date": "2026-12-16T02:00:00-05:00",
-          "hours_since_event": -60.43
+          "hours_since_event": -59.1
         },
         {
           "title": "Monetary Policy Summary",
           "country": "GBP",
           "date": "2026-12-17T07:00:00-05:00",
-          "hours_since_event": -89.43
+          "hours_since_event": -88.1
         }
       ],
       "recent_headlines": []
@@ -13675,19 +13674,19 @@
           "title": "BOJ Policy Rate",
           "country": "JPY",
           "date": "2026-12-17T22:30:00-05:00",
-          "hours_since_event": -104.93
+          "hours_since_event": -103.6
         },
         {
           "title": "Monetary Policy Statement",
           "country": "JPY",
           "date": "2026-12-17T22:30:00-05:00",
-          "hours_since_event": -104.93
+          "hours_since_event": -103.6
         },
         {
           "title": "BOJ Press Conference",
           "country": "JPY",
           "date": "2026-12-18T01:30:00-05:00",
-          "hours_since_event": -107.93
+          "hours_since_event": -106.6
         }
       ],
       "recent_headlines": []
@@ -13769,11 +13768,11 @@
       }
     },
     "BTCUSD": {
-      "setup_id": "BULLISH_48659.0_47398.0",
+      "setup_id": "BULLISH_48665.0_47405.0",
       "pair": "H4/M15",
-      "price": 48050.0,
-      "rr_tp1": 1.0,
-      "distance_entry_pct": -0.58,
+      "price": 47937.0,
+      "rr_tp1": 0.71,
+      "distance_entry_pct": -0.33,
       "bias": "BULLISH",
       "confidence_score": 76,
       "raw_confidence_score": 76,
@@ -13783,22 +13782,22 @@
       ],
       "ob": {
         "type": "OB Haussier",
-        "low": 47844.0,
-        "high": 47976.0,
+        "low": 47842.0,
+        "high": 47982.0,
         "liq_above": [
-          48056.0,
-          48143.0,
-          48236.0
+          47945.0,
+          48042.0,
+          48143.0
         ],
         "liq_below": [
-          48033.0,
           47926.0,
-          47790.0
+          47792.0,
+          47701.0
         ],
-        "entry_ref": 47770.0,
-        "sl_ref": 47398.0,
-        "tp1_ref": 48143.0,
-        "tp2_ref": 48578.0
+        "entry_ref": 47777.0,
+        "sl_ref": 47405.0,
+        "tp1_ref": 48042.0,
+        "tp2_ref": 48430.0
       }
     },
     "EURUSD": {
