@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T11:51:28.337464+00:00",
+  "updated_at": "2026-12-13T13:24:50.354406+00:00",
   "macro": {
     "DXY": {
       "price": 105.493,
@@ -13582,7 +13582,7 @@
     },
     "score_band": 70
   },
-  "generated_at": "2026-12-13T11:51:23.491052+00:00",
+  "generated_at": "2026-12-13T13:24:46.318156+00:00",
   "regime": "Transition / Mixte",
   "central_banks": {
     "FED": {
@@ -13594,22 +13594,25 @@
           "title": "Core PPI m/m",
           "country": "USD",
           "date": "2026-12-15T08:30:00-05:00",
-          "hours_since_event": -49.64
+          "hours_since_event": -48.09
         },
         {
           "title": "PPI m/m",
           "country": "USD",
           "date": "2026-12-15T08:30:00-05:00",
-          "hours_since_event": -49.64
+          "hours_since_event": -48.09
         },
         {
           "title": "Core Retail Sales m/m",
           "country": "USD",
           "date": "2026-12-16T08:30:00-05:00",
-          "hours_since_event": -73.64
+          "hours_since_event": -72.09
         }
       ],
-      "recent_headlines": []
+      "recent_headlines": [
+        "Bessent warns of 'policy mistake' if the Fed hikes interest rates too high — and they just hit 4.25%. Are you ready?",
+        "'Why don’t we audit the Federal Reserve?': Texas buys $500M in gold to hedge against a 'debased' dollar. Are you ready?"
+      ]
     },
     "ECB": {
       "name": "Banque centrale européenne",
@@ -13620,19 +13623,19 @@
           "title": "Main Refinancing Rate",
           "country": "EUR",
           "date": "2026-12-17T08:15:00-05:00",
-          "hours_since_event": -97.39
+          "hours_since_event": -95.84
         },
         {
           "title": "Monetary Policy Statement",
           "country": "EUR",
           "date": "2026-12-17T08:15:00-05:00",
-          "hours_since_event": -97.39
+          "hours_since_event": -95.84
         },
         {
           "title": "ECB Press Conference",
           "country": "EUR",
           "date": "2026-12-17T08:45:00-05:00",
-          "hours_since_event": -97.89
+          "hours_since_event": -96.34
         }
       ],
       "recent_headlines": []
@@ -13646,19 +13649,19 @@
           "title": "Unemployment Rate",
           "country": "GBP",
           "date": "2026-12-15T02:00:00-05:00",
-          "hours_since_event": -43.14
+          "hours_since_event": -41.59
         },
         {
           "title": "CPI y/y",
           "country": "GBP",
           "date": "2026-12-16T02:00:00-05:00",
-          "hours_since_event": -67.14
+          "hours_since_event": -65.59
         },
         {
           "title": "Monetary Policy Summary",
           "country": "GBP",
           "date": "2026-12-17T07:00:00-05:00",
-          "hours_since_event": -96.14
+          "hours_since_event": -94.59
         }
       ],
       "recent_headlines": []
@@ -13672,19 +13675,19 @@
           "title": "BOJ Policy Rate",
           "country": "JPY",
           "date": "2026-12-17T22:30:00-05:00",
-          "hours_since_event": -111.64
+          "hours_since_event": -110.09
         },
         {
           "title": "Monetary Policy Statement",
           "country": "JPY",
           "date": "2026-12-17T22:30:00-05:00",
-          "hours_since_event": -111.64
+          "hours_since_event": -110.09
         },
         {
           "title": "BOJ Press Conference",
           "country": "JPY",
           "date": "2026-12-18T01:30:00-05:00",
-          "hours_since_event": -114.64
+          "hours_since_event": -113.09
         }
       ],
       "recent_headlines": []
@@ -13766,36 +13769,36 @@
       }
     },
     "BTCUSD": {
-      "setup_id": "BULLISH_48665.0_47405.0",
+      "setup_id": "BULLISH_48659.0_47398.0",
       "pair": "H4/M15",
-      "price": 47672.0,
-      "rr_tp1": 0.2,
-      "distance_entry_pct": 0.08,
+      "price": 47773.0,
+      "rr_tp1": 0.34,
+      "distance_entry_pct": -0.01,
       "bias": "BULLISH",
-      "confidence_score": 72,
-      "raw_confidence_score": 72,
+      "confidence_score": 60,
+      "raw_confidence_score": 60,
       "adaptive_delta": 0,
       "entry_confluences": [
         "OTE"
       ],
       "ob": {
         "type": "OB Haussier",
-        "low": 47624.0,
-        "high": 47753.0,
+        "low": 47636.0,
+        "high": 47754.0,
         "liq_above": [
-          47680.0,
-          47769.0,
-          47855.0
+          47788.0,
+          47895.0,
+          47985.0
         ],
         "liq_below": [
-          47661.0,
-          47574.0,
-          47485.0
+          47768.0,
+          47674.0,
+          47581.0
         ],
-        "entry_ref": 47709.0,
-        "sl_ref": 47405.0,
-        "tp1_ref": 47769.0,
-        "tp2_ref": 48236.0
+        "entry_ref": 47770.0,
+        "sl_ref": 47398.0,
+        "tp1_ref": 47895.0,
+        "tp2_ref": 48296.0
       }
     },
     "EURUSD": {
