@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T10:32:12.445174+00:00",
+  "updated_at": "2026-12-13T11:51:28.337464+00:00",
   "macro": {
     "DXY": {
       "price": 105.493,
@@ -13582,7 +13582,7 @@
     },
     "score_band": 70
   },
-  "generated_at": "2026-12-13T10:32:04.915932+00:00",
+  "generated_at": "2026-12-13T11:51:23.491052+00:00",
   "regime": "Transition / Mixte",
   "central_banks": {
     "FED": {
@@ -13594,19 +13594,19 @@
           "title": "Core PPI m/m",
           "country": "USD",
           "date": "2026-12-15T08:30:00-05:00",
-          "hours_since_event": -50.97
+          "hours_since_event": -49.64
         },
         {
           "title": "PPI m/m",
           "country": "USD",
           "date": "2026-12-15T08:30:00-05:00",
-          "hours_since_event": -50.97
+          "hours_since_event": -49.64
         },
         {
           "title": "Core Retail Sales m/m",
           "country": "USD",
           "date": "2026-12-16T08:30:00-05:00",
-          "hours_since_event": -74.97
+          "hours_since_event": -73.64
         }
       ],
       "recent_headlines": []
@@ -13620,19 +13620,19 @@
           "title": "Main Refinancing Rate",
           "country": "EUR",
           "date": "2026-12-17T08:15:00-05:00",
-          "hours_since_event": -98.72
+          "hours_since_event": -97.39
         },
         {
           "title": "Monetary Policy Statement",
           "country": "EUR",
           "date": "2026-12-17T08:15:00-05:00",
-          "hours_since_event": -98.72
+          "hours_since_event": -97.39
         },
         {
           "title": "ECB Press Conference",
           "country": "EUR",
           "date": "2026-12-17T08:45:00-05:00",
-          "hours_since_event": -99.22
+          "hours_since_event": -97.89
         }
       ],
       "recent_headlines": []
@@ -13646,19 +13646,19 @@
           "title": "Unemployment Rate",
           "country": "GBP",
           "date": "2026-12-15T02:00:00-05:00",
-          "hours_since_event": -44.47
+          "hours_since_event": -43.14
         },
         {
           "title": "CPI y/y",
           "country": "GBP",
           "date": "2026-12-16T02:00:00-05:00",
-          "hours_since_event": -68.47
+          "hours_since_event": -67.14
         },
         {
           "title": "Monetary Policy Summary",
           "country": "GBP",
           "date": "2026-12-17T07:00:00-05:00",
-          "hours_since_event": -97.47
+          "hours_since_event": -96.14
         }
       ],
       "recent_headlines": []
@@ -13672,19 +13672,19 @@
           "title": "BOJ Policy Rate",
           "country": "JPY",
           "date": "2026-12-17T22:30:00-05:00",
-          "hours_since_event": -112.97
+          "hours_since_event": -111.64
         },
         {
           "title": "Monetary Policy Statement",
           "country": "JPY",
           "date": "2026-12-17T22:30:00-05:00",
-          "hours_since_event": -112.97
+          "hours_since_event": -111.64
         },
         {
           "title": "BOJ Press Conference",
           "country": "JPY",
           "date": "2026-12-18T01:30:00-05:00",
-          "hours_since_event": -115.97
+          "hours_since_event": -114.64
         }
       ],
       "recent_headlines": []
@@ -13766,36 +13766,36 @@
       }
     },
     "BTCUSD": {
-      "setup_id": "BULLISH_48659.0_47398.0",
+      "setup_id": "BULLISH_48665.0_47405.0",
       "pair": "H4/M15",
-      "price": 47769.0,
-      "rr_tp1": 0.34,
-      "distance_entry_pct": 0.0,
+      "price": 47672.0,
+      "rr_tp1": 0.2,
+      "distance_entry_pct": 0.08,
       "bias": "BULLISH",
-      "confidence_score": 50,
-      "raw_confidence_score": 50,
+      "confidence_score": 72,
+      "raw_confidence_score": 72,
       "adaptive_delta": 0,
       "entry_confluences": [
         "OTE"
       ],
       "ob": {
         "type": "OB Haussier",
-        "low": 48125.0,
-        "high": 48257.0,
+        "low": 47624.0,
+        "high": 47753.0,
         "liq_above": [
-          47788.0,
-          47895.0,
-          47985.0
+          47680.0,
+          47769.0,
+          47855.0
         ],
         "liq_below": [
-          47768.0,
-          47662.0,
-          47547.0
+          47661.0,
+          47574.0,
+          47485.0
         ],
-        "entry_ref": 47770.0,
-        "sl_ref": 47398.0,
-        "tp1_ref": 47895.0,
-        "tp2_ref": 48296.0
+        "entry_ref": 47709.0,
+        "sl_ref": 47405.0,
+        "tp1_ref": 47769.0,
+        "tp2_ref": 48236.0
       }
     },
     "EURUSD": {
@@ -13896,7 +13896,7 @@
   },
   "stats": {
     "total_logged": 6,
-    "closed_count": 1,
+    "closed_count": 0,
     "wins": 0,
     "losses": 0,
     "winrate_pct": null,
