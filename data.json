@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-16T09:54:39.839463+00:00",
+  "updated_at": "2026-12-16T10:52:57.971410+00:00",
   "macro": {
     "DXY": {
-      "price": 106.216,
-      "change_24h": 0.26
+      "price": 106.306,
+      "change_24h": 0.32
     },
     "US10Y": {
       "price": 4.839,
       "change_24h": -0.41
     },
     "VIX": {
-      "price": 24.19,
-      "change_24h": 2.5
+      "price": 24.69,
+      "change_24h": 2.92
     }
   },
   "headlines": [
@@ -13582,7 +13582,7 @@
     },
     "score_band": 70
   },
-  "generated_at": "2026-12-16T09:54:35.654043+00:00",
+  "generated_at": "2026-12-16T10:52:48.272337+00:00",
   "regime": "Transition / Mixte",
   "central_banks": {
     "FED": {
@@ -13594,16 +13594,17 @@
           "title": "Core Retail Sales m/m",
           "country": "USD",
           "date": "2026-12-16T08:30:00-05:00",
-          "hours_since_event": -3.59
+          "hours_since_event": -2.62
         },
         {
           "title": "Retail Sales m/m",
           "country": "USD",
           "date": "2026-12-16T08:30:00-05:00",
-          "hours_since_event": -3.59
+          "hours_since_event": -2.62
         }
       ],
       "recent_headlines": [
+        "Gold Prices Decline as Stronger Dollar and Expectations of Further Fed Rate Hikes Weigh on Demand",
         "Dollar scales fresh highs on Fed rate hike bets; Swedish crown slides"
       ]
     },
@@ -13616,24 +13617,22 @@
           "title": "Main Refinancing Rate",
           "country": "EUR",
           "date": "2026-12-17T08:15:00-05:00",
-          "hours_since_event": -27.34
+          "hours_since_event": -26.37
         },
         {
           "title": "Monetary Policy Statement",
           "country": "EUR",
           "date": "2026-12-17T08:15:00-05:00",
-          "hours_since_event": -27.34
+          "hours_since_event": -26.37
         },
         {
           "title": "ECB Press Conference",
           "country": "EUR",
           "date": "2026-12-17T08:45:00-05:00",
-          "hours_since_event": -27.84
+          "hours_since_event": -26.87
         }
       ],
-      "recent_headlines": [
-        "European shares slip as defence stocks drag; eyes on ECB rate decision, key data"
-      ]
+      "recent_headlines": []
     },
     "BOE": {
       "name": "Bank of England",
@@ -13644,19 +13643,19 @@
           "title": "Monetary Policy Summary",
           "country": "GBP",
           "date": "2026-12-17T07:00:00-05:00",
-          "hours_since_event": -26.09
+          "hours_since_event": -25.12
         },
         {
           "title": "MPC Official Bank Rate Votes",
           "country": "GBP",
           "date": "2026-12-17T07:00:00-05:00",
-          "hours_since_event": -26.09
+          "hours_since_event": -25.12
         },
         {
           "title": "Official Bank Rate",
           "country": "GBP",
           "date": "2026-12-17T07:00:00-05:00",
-          "hours_since_event": -26.09
+          "hours_since_event": -25.12
         }
       ],
       "recent_headlines": [
@@ -13672,19 +13671,19 @@
           "title": "BOJ Policy Rate",
           "country": "JPY",
           "date": "2026-12-17T22:30:00-05:00",
-          "hours_since_event": -41.59
+          "hours_since_event": -40.62
         },
         {
           "title": "Monetary Policy Statement",
           "country": "JPY",
           "date": "2026-12-17T22:30:00-05:00",
-          "hours_since_event": -41.59
+          "hours_since_event": -40.62
         },
         {
           "title": "BOJ Press Conference",
           "country": "JPY",
           "date": "2026-12-18T01:30:00-05:00",
-          "hours_since_event": -44.59
+          "hours_since_event": -43.62
         }
       ],
       "recent_headlines": []
@@ -13702,9 +13701,9 @@
     "XAUUSD": {
       "setup_id": "BEARISH_3748.2_3667.7",
       "pair": "H4/M15",
-      "price": 3680.2,
-      "rr_tp1": 2.39,
-      "distance_entry_pct": 1.2,
+      "price": 3673.9,
+      "rr_tp1": 2.62,
+      "distance_entry_pct": 1.38,
       "bias": "BEARISH",
       "confidence_score": 78,
       "raw_confidence_score": 78,
@@ -13714,32 +13713,32 @@
       ],
       "ob": {
         "type": "OB Baissier",
-        "low": 3696.9,
-        "high": 3706.2,
+        "low": 3678.5,
+        "high": 3684.1,
         "liq_above": [
-          3682.0,
-          3692.7,
-          3701.3
+          3676.5,
+          3684.1,
+          3692.7
         ],
         "liq_below": [
-          3679.2,
-          3667.7
+          3673.3,
+          3662.3
         ],
         "entry_ref": 3724.45,
         "sl_ref": 3748.2,
-        "tp1_ref": 3667.7,
-        "tp2_ref": 3658.07
+        "tp1_ref": 3662.3,
+        "tp2_ref": 3652.04
       }
     },
     "NAS100": {
       "setup_id": "BEARISH_26579.0_25811.5",
       "pair": "H4/M15",
-      "price": 26303.2,
-      "rr_tp1": 0.44,
-      "distance_entry_pct": 0.19,
+      "price": 26242.0,
+      "rr_tp1": 0.71,
+      "distance_entry_pct": 0.42,
       "bias": "BEARISH",
-      "confidence_score": 50,
-      "raw_confidence_score": 50,
+      "confidence_score": 54,
+      "raw_confidence_score": 54,
       "adaptive_delta": 0,
       "entry_confluences": [
         "OTE"
@@ -13749,27 +13748,27 @@
         "low": 26262.5,
         "high": 26285.5,
         "liq_above": [
-          26303.5,
-          26363.0,
-          26410.5
+          26243.8,
+          26294.0,
+          26341.5
         ],
         "liq_below": [
-          26303.0,
-          26252.8,
-          26191.8
+          26241.0,
+          26191.8,
+          26116.2
         ],
         "entry_ref": 26352.5,
         "sl_ref": 26579.0,
-        "tp1_ref": 26252.8,
-        "tp2_ref": 26075.8
+        "tp1_ref": 26191.8,
+        "tp2_ref": 26011.5
       }
     },
     "BTCUSD": {
       "setup_id": "BEARISH_48665.0_43406.0",
       "pair": "H4/M15",
-      "price": 43850.0,
-      "rr_tp1": 2.24,
-      "distance_entry_pct": 7.44,
+      "price": 43636.0,
+      "rr_tp1": 2.39,
+      "distance_entry_pct": 7.97,
       "bias": "BEARISH",
       "confidence_score": 78,
       "raw_confidence_score": 78,
@@ -13779,30 +13778,29 @@
       ],
       "ob": {
         "type": "OB Baissier",
-        "low": 44302.0,
-        "high": 44529.0,
+        "low": 43708.0,
+        "high": 44057.0,
         "liq_above": [
+          43661.0,
           43855.0,
-          44154.0,
-          44286.0
+          44022.0
         ],
         "liq_below": [
-          43763.0,
           43633.0,
           43406.0
         ],
         "entry_ref": 47114.0,
         "sl_ref": 48665.0,
-        "tp1_ref": 43633.0,
-        "tp2_ref": 43406.0
+        "tp1_ref": 43406.0,
+        "tp2_ref": 43088.0
       }
     },
     "EURUSD": {
-      "setup_id": "BEARISH_1.07817_1.07135",
+      "setup_id": "BEARISH_1.07817_1.07124",
       "pair": "H4/M15",
-      "price": 1.07216,
-      "rr_tp1": 2.41,
-      "distance_entry_pct": 0.37,
+      "price": 1.07135,
+      "rr_tp1": 2.74,
+      "distance_entry_pct": 0.45,
       "bias": "BEARISH",
       "confidence_score": 78,
       "raw_confidence_score": 78,
@@ -13812,28 +13810,28 @@
       ],
       "ob": {
         "type": "OB Baissier",
-        "low": 1.07411,
-        "high": 1.07434,
+        "low": 1.07216,
+        "high": 1.07239,
         "liq_above": [
-          1.07227,
-          1.07423,
-          1.07631
+          1.07181,
+          1.07411,
+          1.07608
         ],
         "liq_below": [
-          1.07204
+          1.07124
         ],
-        "entry_ref": 1.07616,
+        "entry_ref": 1.07612,
         "sl_ref": 1.07817,
-        "tp1_ref": 1.07132,
-        "tp2_ref": 1.07065
+        "tp1_ref": 1.0705,
+        "tp2_ref": 1.06982
       }
     },
     "GBPUSD": {
-      "setup_id": "BEARISH_1.28637_1.27665",
+      "setup_id": "BEARISH_1.28637_1.27631",
       "pair": "H4/M15",
-      "price": 1.27823,
-      "rr_tp1": 2.29,
-      "distance_entry_pct": 0.41,
+      "price": 1.27631,
+      "rr_tp1": 2.8,
+      "distance_entry_pct": 0.56,
       "bias": "BEARISH",
       "confidence_score": 78,
       "raw_confidence_score": 78,
@@ -13843,28 +13841,26 @@
       ],
       "ob": {
         "type": "OB Baissier",
-        "low": 1.2784,
-        "high": 1.27917,
+        "low": 1.27823,
+        "high": 1.27877,
         "liq_above": [
-          1.27827,
-          1.28097,
-          1.28365
+          1.27641,
+          1.27877,
+          1.28148
         ],
-        "liq_below": [
-          1.27802
-        ],
-        "entry_ref": 1.2835,
+        "liq_below": [],
+        "entry_ref": 1.28341,
         "sl_ref": 1.28637,
-        "tp1_ref": 1.27692,
-        "tp2_ref": 1.27587
+        "tp1_ref": 1.27513,
+        "tp2_ref": 1.27418
       }
     },
     "USDJPY": {
       "setup_id": "BULLISH_162.204_160.956",
       "pair": "H4/M15",
-      "price": 162.054,
-      "rr_tp1": 2.3,
-      "distance_entry_pct": -0.45,
+      "price": 162.093,
+      "rr_tp1": 2.4,
+      "distance_entry_pct": -0.47,
       "bias": "BULLISH",
       "confidence_score": 78,
       "raw_confidence_score": 78,
@@ -13874,20 +13870,20 @@
       ],
       "ob": {
         "type": "OB Haussier",
-        "low": 162.01,
-        "high": 162.082,
+        "low": 162.016,
+        "high": 162.077,
         "liq_above": [
-          162.057
+          162.108
         ],
         "liq_below": [
-          162.052,
-          161.75,
+          162.09,
+          161.778,
           161.366
         ],
         "entry_ref": 161.324,
         "sl_ref": 160.956,
-        "tp1_ref": 162.169,
-        "tp2_ref": 162.261
+        "tp1_ref": 162.206,
+        "tp2_ref": 162.296
       }
     }
   },
