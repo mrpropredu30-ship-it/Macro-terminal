@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T18:41:32.203014+00:00",
+  "updated_at": "2026-12-19T19:37:32.352499+00:00",
   "macro": {
     "DXY": {
       "price": 106.441,
@@ -13582,7 +13582,7 @@
     },
     "score_band": 70
   },
-  "generated_at": "2026-12-19T18:41:28.394842+00:00",
+  "generated_at": "2026-12-19T19:37:28.197265+00:00",
   "regime": "Transition / Mixte",
   "central_banks": {
     "FED": {
@@ -13690,34 +13690,34 @@
     "BTCUSD": {
       "setup_id": "BULLISH_47419.0_43809.0",
       "pair": "H4/M15",
-      "price": 46786.0,
-      "rr_tp1": 1.96,
-      "distance_entry_pct": -4.09,
+      "price": 47020.0,
+      "rr_tp1": 2.12,
+      "distance_entry_pct": -4.56,
       "bias": "BULLISH",
-      "confidence_score": 45,
-      "raw_confidence_score": 45,
+      "confidence_score": 51,
+      "raw_confidence_score": 51,
       "adaptive_delta": 0,
       "entry_confluences": [
         "OTE"
       ],
       "ob": {
         "type": "OB Haussier",
-        "low": 47252.0,
-        "high": 47368.0,
+        "low": 46644.0,
+        "high": 46752.0,
         "liq_above": [
-          46794.0,
-          46965.0,
-          47051.0
+          47024.0,
+          47134.0,
+          47225.0
         ],
         "liq_below": [
-          46759.0,
-          46665.0,
-          46577.0
+          47006.0,
+          46916.0,
+          46793.0
         ],
         "entry_ref": 44874.0,
         "sl_ref": 43809.0,
-        "tp1_ref": 46965.0,
-        "tp2_ref": 47626.0
+        "tp1_ref": 47134.0,
+        "tp2_ref": 47989.0
       }
     },
     "EURUSD": {
