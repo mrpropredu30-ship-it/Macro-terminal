@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T03:42:30.709808+00:00",
+  "updated_at": "2026-12-19T04:43:01.631764+00:00",
   "macro": {
     "DXY": {
       "price": 106.441,
@@ -13582,7 +13582,7 @@
     },
     "score_band": 70
   },
-  "generated_at": "2026-12-19T03:42:23.407037+00:00",
+  "generated_at": "2026-12-19T04:42:57.822939+00:00",
   "regime": "Transition / Mixte",
   "central_banks": {
     "FED": {
@@ -13590,9 +13590,7 @@
       "ccy": "USD",
       "next_meeting": "2027-01-27",
       "recent_or_upcoming_events": [],
-      "recent_headlines": [
-        "Trump says he wants Fed’s Cook out, as Hassett prepares report"
-      ]
+      "recent_headlines": []
     },
     "ECB": {
       "name": "Banque centrale européenne",
@@ -13692,9 +13690,9 @@
     "BTCUSD": {
       "setup_id": "BULLISH_47225.0_43809.0",
       "pair": "H4/M15",
-      "price": 46836.0,
-      "rr_tp1": 2.14,
-      "distance_entry_pct": -4.31,
+      "price": 46978.0,
+      "rr_tp1": 2.26,
+      "distance_entry_pct": -4.6,
       "bias": "BULLISH",
       "confidence_score": 63,
       "raw_confidence_score": 63,
@@ -13707,19 +13705,19 @@
         "low": 46623.0,
         "high": 46789.0,
         "liq_above": [
-          46851.0,
-          46969.0,
-          47139.0
+          46990.0,
+          47093.0,
+          47225.0
         ],
         "liq_below": [
-          46828.0,
-          46723.0,
-          46616.0
+          46903.0,
+          46801.0,
+          46689.0
         ],
         "entry_ref": 44816.0,
         "sl_ref": 43809.0,
-        "tp1_ref": 46969.0,
-        "tp2_ref": 47626.0
+        "tp1_ref": 47093.0,
+        "tp2_ref": 47989.0
       }
     },
     "EURUSD": {
