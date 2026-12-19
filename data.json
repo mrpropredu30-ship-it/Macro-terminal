@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T23:10:19.745635+00:00",
+  "updated_at": "2026-12-19T00:08:49.719377+00:00",
   "macro": {
     "DXY": {
       "price": 106.441,
@@ -13582,7 +13582,7 @@
     },
     "score_band": 70
   },
-  "generated_at": "2026-12-18T23:10:14.979464+00:00",
+  "generated_at": "2026-12-19T00:08:45.030050+00:00",
   "regime": "Transition / Mixte",
   "central_banks": {
     "FED": {
@@ -13611,11 +13611,9 @@
     "BOJ": {
       "name": "Bank of Japan",
       "ccy": "JPY",
-      "next_meeting": "2026-12-18",
+      "next_meeting": "2027-01-22",
       "recent_or_upcoming_events": [],
-      "recent_headlines": [
-        "Stocks jump more than 1%; yen briefly strengthens after BOJ hike"
-      ]
+      "recent_headlines": []
     }
   },
   "adaptive_deltas": {
@@ -13692,34 +13690,34 @@
       }
     },
     "BTCUSD": {
-      "setup_id": "BEARISH_46089.0_42485.0",
+      "setup_id": "BEARISH_46093.0_42485.0",
       "pair": "H4/M15",
-      "price": 45716.0,
-      "rr_tp1": 0.2,
-      "distance_entry_pct": -0.09,
+      "price": 45826.0,
+      "rr_tp1": 0.28,
+      "distance_entry_pct": -0.03,
       "bias": "BEARISH",
-      "confidence_score": 60,
-      "raw_confidence_score": 60,
+      "confidence_score": 72,
+      "raw_confidence_score": 72,
       "adaptive_delta": 0,
       "entry_confluences": [],
       "ob": {
         "type": "OB Baissier",
-        "low": 45580.0,
-        "high": 45645.0,
+        "low": 45732.0,
+        "high": 45942.0,
         "liq_above": [
-          45717.0,
-          45804.0,
-          45903.0
+          45835.0,
+          45942.0,
+          46093.0
         ],
         "liq_below": [
-          45679.0,
-          45590.0,
-          45505.0
+          45732.0,
+          45643.0,
+          45507.0
         ],
-        "entry_ref": 45674.0,
-        "sl_ref": 46089.0,
-        "tp1_ref": 45590.0,
-        "tp2_ref": 44871.0
+        "entry_ref": 45810.0,
+        "sl_ref": 46093.0,
+        "tp1_ref": 45732.0,
+        "tp2_ref": 44872.0
       }
     },
     "EURUSD": {
@@ -13821,7 +13819,7 @@
   },
   "stats": {
     "total_logged": 6,
-    "closed_count": 0,
+    "closed_count": 1,
     "wins": 0,
     "losses": 0,
     "winrate_pct": null,
