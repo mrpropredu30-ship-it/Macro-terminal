@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-20T21:49:54.911882+00:00",
+  "updated_at": "2026-12-20T22:47:18.756348+00:00",
   "macro": {
     "DXY": {
       "price": 106.441,
-      "change_24h": 0.35
+      "change_24h": 0.0
     },
     "US10Y": {
       "price": 4.979,
@@ -13582,7 +13582,7 @@
     },
     "score_band": 70
   },
-  "generated_at": "2026-12-20T21:49:51.150628+00:00",
+  "generated_at": "2026-12-20T22:47:14.718490+00:00",
   "regime": "Transition / Mixte",
   "central_banks": {
     "FED": {
@@ -13594,13 +13594,13 @@
           "title": "Core PCE Price Index m/m",
           "country": "USD",
           "date": "2026-12-23T08:30:00-05:00",
-          "hours_since_event": -63.67
+          "hours_since_event": -62.71
         },
         {
           "title": "Final GDP q/q",
           "country": "USD",
           "date": "2026-12-23T08:30:00-05:00",
-          "hours_since_event": -63.67
+          "hours_since_event": -62.71
         }
       ],
       "recent_headlines": []
@@ -13628,7 +13628,7 @@
           "title": "BOJ Gov Ueda Speaks",
           "country": "JPY",
           "date": "2026-12-23T20:05:00-05:00",
-          "hours_since_event": -75.25
+          "hours_since_event": -74.3
         }
       ],
       "recent_headlines": []
@@ -13650,8 +13650,8 @@
       "rr_tp1": 1.26,
       "distance_entry_pct": 0.9,
       "bias": "BEARISH",
-      "confidence_score": 60,
-      "raw_confidence_score": 60,
+      "confidence_score": 50,
+      "raw_confidence_score": 50,
       "adaptive_delta": 0,
       "entry_confluences": [
         "OTE"
@@ -13683,8 +13683,8 @@
       "rr_tp1": 2.52,
       "distance_entry_pct": -1.84,
       "bias": "BULLISH",
-      "confidence_score": 63,
-      "raw_confidence_score": 63,
+      "confidence_score": 68,
+      "raw_confidence_score": 68,
       "adaptive_delta": 0,
       "entry_confluences": [
         "OTE"
@@ -13708,36 +13708,36 @@
       }
     },
     "BTCUSD": {
-      "setup_id": "BULLISH_47419.0_43809.0",
+      "setup_id": "BEARISH_47315.0_45823.0",
       "pair": "H4/M15",
-      "price": 46367.0,
-      "rr_tp1": 1.54,
-      "distance_entry_pct": -3.22,
-      "bias": "BULLISH",
-      "confidence_score": 57,
-      "raw_confidence_score": 57,
+      "price": 46025.0,
+      "rr_tp1": 2.08,
+      "distance_entry_pct": 1.85,
+      "bias": "BEARISH",
+      "confidence_score": 68,
+      "raw_confidence_score": 68,
       "adaptive_delta": 0,
       "entry_confluences": [
         "OTE"
       ],
       "ob": {
-        "type": "OB Haussier",
-        "low": 46792.0,
-        "high": 46860.0,
+        "type": "OB Baissier",
+        "low": 46313.0,
+        "high": 46453.0,
         "liq_above": [
-          46374.0,
-          46510.0,
-          46604.0
+          46089.0,
+          46180.0,
+          46313.0
         ],
         "liq_below": [
-          46362.0,
-          46271.0,
-          46184.0
+          45960.0,
+          45823.0,
+          45671.0
         ],
-        "entry_ref": 44874.0,
-        "sl_ref": 43809.0,
-        "tp1_ref": 46510.0,
-        "tp2_ref": 46890.0
+        "entry_ref": 46875.0,
+        "sl_ref": 47315.0,
+        "tp1_ref": 45960.0,
+        "tp2_ref": 45059.0
       }
     },
     "EURUSD": {
@@ -13747,8 +13747,8 @@
       "rr_tp1": 2.38,
       "distance_entry_pct": 0.71,
       "bias": "BEARISH",
-      "confidence_score": 78,
-      "raw_confidence_score": 78,
+      "confidence_score": 68,
+      "raw_confidence_score": 68,
       "adaptive_delta": 0,
       "entry_confluences": [
         "OTE"
@@ -13778,8 +13778,8 @@
       "rr_tp1": 1.81,
       "distance_entry_pct": 0.41,
       "bias": "BEARISH",
-      "confidence_score": 72,
-      "raw_confidence_score": 72,
+      "confidence_score": 62,
+      "raw_confidence_score": 62,
       "adaptive_delta": 0,
       "entry_confluences": [
         "OTE"
@@ -13811,8 +13811,8 @@
       "rr_tp1": 0.8,
       "distance_entry_pct": 0.03,
       "bias": "BEARISH",
-      "confidence_score": 49,
-      "raw_confidence_score": 49,
+      "confidence_score": 54,
+      "raw_confidence_score": 54,
       "adaptive_delta": 0,
       "entry_confluences": [
         "OTE"
