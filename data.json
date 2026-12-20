@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T05:39:04.747543+00:00",
+  "updated_at": "2026-12-20T06:53:02.908918+00:00",
   "macro": {
     "DXY": {
       "price": 106.441,
@@ -13582,14 +13582,27 @@
     },
     "score_band": 70
   },
-  "generated_at": "2026-12-20T05:38:56.708930+00:00",
+  "generated_at": "2026-12-20T06:52:59.087035+00:00",
   "regime": "Transition / Mixte",
   "central_banks": {
     "FED": {
       "name": "Federal Reserve",
       "ccy": "USD",
       "next_meeting": "2027-01-27",
-      "recent_or_upcoming_events": [],
+      "recent_or_upcoming_events": [
+        {
+          "title": "Core PCE Price Index m/m",
+          "country": "USD",
+          "date": "2026-12-23T08:30:00-05:00",
+          "hours_since_event": -78.62
+        },
+        {
+          "title": "Final GDP q/q",
+          "country": "USD",
+          "date": "2026-12-23T08:30:00-05:00",
+          "hours_since_event": -78.62
+        }
+      ],
       "recent_headlines": []
     },
     "ECB": {
@@ -13610,7 +13623,14 @@
       "name": "Bank of Japan",
       "ccy": "JPY",
       "next_meeting": "2027-01-22",
-      "recent_or_upcoming_events": [],
+      "recent_or_upcoming_events": [
+        {
+          "title": "BOJ Gov Ueda Speaks",
+          "country": "JPY",
+          "date": "2026-12-23T20:05:00-05:00",
+          "hours_since_event": -90.2
+        }
+      ],
       "recent_headlines": []
     }
   },
@@ -13690,9 +13710,9 @@
     "BTCUSD": {
       "setup_id": "BULLISH_47419.0_43809.0",
       "pair": "H4/M15",
-      "price": 46296.0,
-      "rr_tp1": 1.4,
-      "distance_entry_pct": -3.07,
+      "price": 46523.0,
+      "rr_tp1": 1.62,
+      "distance_entry_pct": -3.54,
       "bias": "BULLISH",
       "confidence_score": 45,
       "raw_confidence_score": 45,
@@ -13702,22 +13722,22 @@
       ],
       "ob": {
         "type": "OB Haussier",
-        "low": 46889.0,
-        "high": 47000.0,
+        "low": 46260.0,
+        "high": 46393.0,
         "liq_above": [
-          46365.0,
-          46476.0,
-          46631.0
+          46602.0,
+          46692.0,
+          46778.0
         ],
         "liq_below": [
-          46262.0,
-          46176.0,
-          45671.0
+          46498.0,
+          46383.0,
+          46262.0
         ],
         "entry_ref": 44874.0,
         "sl_ref": 43809.0,
-        "tp1_ref": 46365.0,
-        "tp2_ref": 46973.0
+        "tp1_ref": 46602.0,
+        "tp2_ref": 47183.0
       }
     },
     "EURUSD": {
@@ -13819,7 +13839,7 @@
   },
   "stats": {
     "total_logged": 6,
-    "closed_count": 0,
+    "closed_count": 1,
     "wins": 0,
     "losses": 0,
     "winrate_pct": null,
