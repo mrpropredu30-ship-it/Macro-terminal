@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T13:55:07.940972+00:00",
+  "updated_at": "2026-12-20T14:51:54.008149+00:00",
   "macro": {
     "DXY": {
       "price": 106.441,
@@ -13582,7 +13582,7 @@
     },
     "score_band": 70
   },
-  "generated_at": "2026-12-20T13:55:03.107041+00:00",
+  "generated_at": "2026-12-20T14:51:45.121144+00:00",
   "regime": "Transition / Mixte",
   "central_banks": {
     "FED": {
@@ -13594,13 +13594,13 @@
           "title": "Core PCE Price Index m/m",
           "country": "USD",
           "date": "2026-12-23T08:30:00-05:00",
-          "hours_since_event": -71.58
+          "hours_since_event": -70.64
         },
         {
           "title": "Final GDP q/q",
           "country": "USD",
           "date": "2026-12-23T08:30:00-05:00",
-          "hours_since_event": -71.58
+          "hours_since_event": -70.64
         }
       ],
       "recent_headlines": []
@@ -13628,7 +13628,7 @@
           "title": "BOJ Gov Ueda Speaks",
           "country": "JPY",
           "date": "2026-12-23T20:05:00-05:00",
-          "hours_since_event": -83.17
+          "hours_since_event": -82.22
         }
       ],
       "recent_headlines": []
@@ -13708,36 +13708,36 @@
       }
     },
     "BTCUSD": {
-      "setup_id": "BULLISH_47419.0_43809.0",
+      "setup_id": "BEARISH_47375.0_46079.0",
       "pair": "H4/M15",
-      "price": 47180.0,
-      "rr_tp1": 2.29,
-      "distance_entry_pct": -4.89,
-      "bias": "BULLISH",
-      "confidence_score": 63,
-      "raw_confidence_score": 63,
+      "price": 46142.0,
+      "rr_tp1": 3.46,
+      "distance_entry_pct": 1.84,
+      "bias": "BEARISH",
+      "confidence_score": 78,
+      "raw_confidence_score": 78,
       "adaptive_delta": 0,
       "entry_confluences": [
         "OTE"
       ],
       "ob": {
-        "type": "OB Haussier",
-        "low": 46440.0,
-        "high": 46518.0,
+        "type": "OB Baissier",
+        "low": 46454.0,
+        "high": 46522.0,
         "liq_above": [
-          47225.0,
-          47314.0,
-          47417.0
+          46180.0,
+          46313.0,
+          46412.0
         ],
         "liq_below": [
-          47104.0,
-          47006.0,
-          46907.0
+          46129.0,
+          45667.0,
+          45424.0
         ],
-        "entry_ref": 44874.0,
-        "sl_ref": 43809.0,
-        "tp1_ref": 47314.0,
-        "tp2_ref": 47417.0
+        "entry_ref": 46992.0,
+        "sl_ref": 47375.0,
+        "tp1_ref": 45667.0,
+        "tp2_ref": 45424.0
       }
     },
     "EURUSD": {
