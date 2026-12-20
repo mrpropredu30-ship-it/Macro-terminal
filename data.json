@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T12:51:55.173171+00:00",
+  "updated_at": "2026-12-20T13:55:07.940972+00:00",
   "macro": {
     "DXY": {
       "price": 106.441,
@@ -13582,7 +13582,7 @@
     },
     "score_band": 70
   },
-  "generated_at": "2026-12-20T12:51:50.700864+00:00",
+  "generated_at": "2026-12-20T13:55:03.107041+00:00",
   "regime": "Transition / Mixte",
   "central_banks": {
     "FED": {
@@ -13594,13 +13594,13 @@
           "title": "Core PCE Price Index m/m",
           "country": "USD",
           "date": "2026-12-23T08:30:00-05:00",
-          "hours_since_event": -72.64
+          "hours_since_event": -71.58
         },
         {
           "title": "Final GDP q/q",
           "country": "USD",
           "date": "2026-12-23T08:30:00-05:00",
-          "hours_since_event": -72.64
+          "hours_since_event": -71.58
         }
       ],
       "recent_headlines": []
@@ -13628,7 +13628,7 @@
           "title": "BOJ Gov Ueda Speaks",
           "country": "JPY",
           "date": "2026-12-23T20:05:00-05:00",
-          "hours_since_event": -84.22
+          "hours_since_event": -83.17
         }
       ],
       "recent_headlines": []
@@ -13710,34 +13710,34 @@
     "BTCUSD": {
       "setup_id": "BULLISH_47419.0_43809.0",
       "pair": "H4/M15",
-      "price": 46472.0,
-      "rr_tp1": 1.58,
-      "distance_entry_pct": -3.44,
+      "price": 47180.0,
+      "rr_tp1": 2.29,
+      "distance_entry_pct": -4.89,
       "bias": "BULLISH",
-      "confidence_score": 45,
-      "raw_confidence_score": 45,
+      "confidence_score": 63,
+      "raw_confidence_score": 63,
       "adaptive_delta": 0,
       "entry_confluences": [
         "OTE"
       ],
       "ob": {
         "type": "OB Haussier",
-        "low": 46385.0,
-        "high": 46510.0,
+        "low": 46440.0,
+        "high": 46518.0,
         "liq_above": [
-          46476.0,
-          46560.0,
-          46648.0
+          47225.0,
+          47314.0,
+          47417.0
         ],
         "liq_below": [
-          46468.0,
-          46383.0,
-          46262.0
+          47104.0,
+          47006.0,
+          46907.0
         ],
         "entry_ref": 44874.0,
         "sl_ref": 43809.0,
-        "tp1_ref": 46560.0,
-        "tp2_ref": 46988.0
+        "tp1_ref": 47314.0,
+        "tp2_ref": 47417.0
       }
     },
     "EURUSD": {
