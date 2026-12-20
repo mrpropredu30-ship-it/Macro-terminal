@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T06:53:02.908918+00:00",
+  "updated_at": "2026-12-20T07:51:42.862158+00:00",
   "macro": {
     "DXY": {
       "price": 106.441,
@@ -13582,7 +13582,7 @@
     },
     "score_band": 70
   },
-  "generated_at": "2026-12-20T06:52:59.087035+00:00",
+  "generated_at": "2026-12-20T07:51:38.200086+00:00",
   "regime": "Transition / Mixte",
   "central_banks": {
     "FED": {
@@ -13594,13 +13594,13 @@
           "title": "Core PCE Price Index m/m",
           "country": "USD",
           "date": "2026-12-23T08:30:00-05:00",
-          "hours_since_event": -78.62
+          "hours_since_event": -77.64
         },
         {
           "title": "Final GDP q/q",
           "country": "USD",
           "date": "2026-12-23T08:30:00-05:00",
-          "hours_since_event": -78.62
+          "hours_since_event": -77.64
         }
       ],
       "recent_headlines": []
@@ -13628,7 +13628,7 @@
           "title": "BOJ Gov Ueda Speaks",
           "country": "JPY",
           "date": "2026-12-23T20:05:00-05:00",
-          "hours_since_event": -90.2
+          "hours_since_event": -89.22
         }
       ],
       "recent_headlines": []
@@ -13710,9 +13710,9 @@
     "BTCUSD": {
       "setup_id": "BULLISH_47419.0_43809.0",
       "pair": "H4/M15",
-      "price": 46523.0,
-      "rr_tp1": 1.62,
-      "distance_entry_pct": -3.54,
+      "price": 46546.0,
+      "rr_tp1": 1.68,
+      "distance_entry_pct": -3.59,
       "bias": "BULLISH",
       "confidence_score": 45,
       "raw_confidence_score": 45,
@@ -13722,21 +13722,21 @@
       ],
       "ob": {
         "type": "OB Haussier",
-        "low": 46260.0,
-        "high": 46393.0,
+        "low": 46403.0,
+        "high": 46452.0,
         "liq_above": [
-          46602.0,
-          46692.0,
+          46580.0,
+          46664.0,
           46778.0
         ],
         "liq_below": [
-          46498.0,
-          46383.0,
-          46262.0
+          46512.0,
+          46425.0,
+          46341.0
         ],
         "entry_ref": 44874.0,
         "sl_ref": 43809.0,
-        "tp1_ref": 46602.0,
+        "tp1_ref": 46664.0,
         "tp2_ref": 47183.0
       }
     },
@@ -13839,7 +13839,7 @@
   },
   "stats": {
     "total_logged": 6,
-    "closed_count": 1,
+    "closed_count": 0,
     "wins": 0,
     "losses": 0,
     "winrate_pct": null,
