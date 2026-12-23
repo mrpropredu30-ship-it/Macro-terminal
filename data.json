@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-23T12:16:45.242554+00:00",
+  "updated_at": "2026-12-23T13:38:52.884908+00:00",
   "macro": {
     "DXY": {
-      "price": 106.302,
-      "change_24h": 0.09
+      "price": 106.341,
+      "change_24h": 0.19
     },
     "US10Y": {
-      "price": 5.011,
-      "change_24h": 0.02
+      "price": 5.022,
+      "change_24h": -0.04
     },
     "VIX": {
-      "price": 17.24,
-      "change_24h": -3.47
+      "price": 17.17,
+      "change_24h": -3.38
     }
   },
   "headlines": [
@@ -13582,7 +13582,7 @@
     },
     "score_band": 70
   },
-  "generated_at": "2026-12-23T12:16:36.734627+00:00",
+  "generated_at": "2026-12-23T13:38:45.770960+00:00",
   "regime": "Transition / Mixte",
   "central_banks": {
     "FED": {
@@ -13594,13 +13594,13 @@
           "title": "Core PCE Price Index m/m",
           "country": "USD",
           "date": "2026-12-23T08:30:00-05:00",
-          "hours_since_event": -1.22
+          "hours_since_event": 0.15
         },
         {
           "title": "Final GDP q/q",
           "country": "USD",
           "date": "2026-12-23T08:30:00-05:00",
-          "hours_since_event": -1.22
+          "hours_since_event": 0.15
         }
       ],
       "recent_headlines": []
@@ -13628,7 +13628,7 @@
           "title": "BOJ Gov Ueda Speaks",
           "country": "JPY",
           "date": "2026-12-23T20:05:00-05:00",
-          "hours_since_event": -12.81
+          "hours_since_event": -11.44
         }
       ],
       "recent_headlines": []
@@ -13646,9 +13646,9 @@
     "XAUUSD": {
       "setup_id": "BEARISH_3708.0_3583.9",
       "pair": "H4/M15",
-      "price": 3617.9,
-      "rr_tp1": 1.67,
-      "distance_entry_pct": 1.48,
+      "price": 3616.3,
+      "rr_tp1": 1.73,
+      "distance_entry_pct": 1.52,
       "bias": "BEARISH",
       "confidence_score": 60,
       "raw_confidence_score": 60,
@@ -13658,30 +13658,30 @@
       ],
       "ob": {
         "type": "OB Baissier",
-        "low": 3621.0,
-        "high": 3624.9,
+        "low": 3616.3,
+        "high": 3618.5,
         "liq_above": [
-          3618.5,
-          3625.5,
+          3616.4,
+          3623.0,
           3638.4
         ],
         "liq_below": [
-          3617.5,
-          3610.3,
-          3603.2
+          3614.6,
+          3608.0,
+          3600.5
         ],
         "entry_ref": 3671.39,
         "sl_ref": 3708.0,
-        "tp1_ref": 3610.3,
-        "tp2_ref": 3598.5
+        "tp1_ref": 3608.0,
+        "tp2_ref": 3596.9
       }
     },
     "NAS100": {
       "setup_id": "BEARISH_28332.5_27577.8",
       "pair": "H4/M15",
-      "price": 27810.2,
-      "rr_tp1": 1.62,
-      "distance_entry_pct": 1.08,
+      "price": 27851.0,
+      "rr_tp1": 1.42,
+      "distance_entry_pct": 0.93,
       "bias": "BEARISH",
       "confidence_score": 60,
       "raw_confidence_score": 60,
@@ -13694,30 +13694,30 @@
         "low": 27804.0,
         "high": 27835.5,
         "liq_above": [
-          27814.0,
-          27870.0,
-          27936.2
+          27852.5,
+          27936.2,
+          28060.0
         ],
         "liq_below": [
-          27809.5,
-          27748.5,
-          27687.5
+          27845.0,
+          27793.8,
+          27735.0
         ],
         "entry_ref": 28109.8,
         "sl_ref": 28332.5,
-        "tp1_ref": 27748.5,
-        "tp2_ref": 27665.0
+        "tp1_ref": 27793.8,
+        "tp2_ref": 27687.5
       }
     },
     "BTCUSD": {
-      "setup_id": "BULLISH_49473.0_44594.0",
+      "setup_id": "BULLISH_49483.0_44603.0",
       "pair": "H4/M15",
-      "price": 47286.0,
-      "rr_tp1": 0.95,
-      "distance_entry_pct": -2.65,
+      "price": 46886.0,
+      "rr_tp1": 0.67,
+      "distance_entry_pct": -1.8,
       "bias": "BULLISH",
-      "confidence_score": 51,
-      "raw_confidence_score": 51,
+      "confidence_score": 35,
+      "raw_confidence_score": 35,
       "adaptive_delta": 0,
       "entry_confluences": [
         "OTE"
@@ -13725,29 +13725,29 @@
       "ob": {
         "type": "OB Haussier",
         "low": 47083.0,
-        "high": 47147.0,
+        "high": 47145.0,
         "liq_above": [
-          47293.0,
-          47403.0,
-          47534.0
+          46916.0,
+          47008.0,
+          47098.0
         ],
         "liq_below": [
-          47282.0,
-          47185.0,
-          47092.0
+          46882.0,
+          46759.0,
+          46644.0
         ],
-        "entry_ref": 46034.0,
-        "sl_ref": 44594.0,
-        "tp1_ref": 47403.0,
-        "tp2_ref": 47842.0
+        "entry_ref": 46042.0,
+        "sl_ref": 44603.0,
+        "tp1_ref": 47008.0,
+        "tp2_ref": 48073.0
       }
     },
     "EURUSD": {
-      "setup_id": "BEARISH_1.07817_1.06655",
+      "setup_id": "BEARISH_1.07216_1.06746",
       "pair": "H4/M15",
-      "price": 1.06826,
-      "rr_tp1": 2.09,
-      "distance_entry_pct": 0.61,
+      "price": 1.06769,
+      "rr_tp1": 2.38,
+      "distance_entry_pct": 0.29,
       "bias": "BEARISH",
       "confidence_score": 66,
       "raw_confidence_score": 66,
@@ -13757,90 +13757,90 @@
       ],
       "ob": {
         "type": "OB Baissier",
-        "low": 1.0686,
-        "high": 1.06883,
+        "low": 1.06803,
+        "high": 1.06838,
         "liq_above": [
-          1.06838,
-          1.07032,
-          1.07227
+          1.06792,
+          1.06986,
+          1.07181
         ],
         "liq_below": [
-          1.06815
+          1.06746
         ],
-        "entry_ref": 1.07474,
-        "sl_ref": 1.07817,
-        "tp1_ref": 1.06756,
+        "entry_ref": 1.07077,
+        "sl_ref": 1.07216,
+        "tp1_ref": 1.06746,
         "tp2_ref": 1.067
       }
     },
     "GBPUSD": {
       "setup_id": "BEARISH_1.28026_1.27439",
       "pair": "H4/M15",
-      "price": 1.27592,
-      "rr_tp1": 3.27,
-      "distance_entry_pct": 0.2,
+      "price": 1.27515,
+      "rr_tp1": 2.15,
+      "distance_entry_pct": 0.26,
       "bias": "BEARISH",
-      "confidence_score": 88,
-      "raw_confidence_score": 88,
+      "confidence_score": 78,
+      "raw_confidence_score": 78,
       "adaptive_delta": 0,
       "entry_confluences": [
         "OTE"
       ],
       "ob": {
         "type": "OB Baissier",
-        "low": 1.2767,
-        "high": 1.2772,
+        "low": 1.2758,
+        "high": 1.27629,
         "liq_above": [
-          1.27615,
-          1.27849,
-          1.28084
+          1.27569,
+          1.278,
+          1.28041
         ],
         "liq_below": [
-          1.2759,
-          1.27288
+          1.27481,
+          1.2722
         ],
         "entry_ref": 1.27853,
         "sl_ref": 1.28026,
-        "tp1_ref": 1.27288,
-        "tp2_ref": 1.27216
+        "tp1_ref": 1.27481,
+        "tp2_ref": 1.2722
       }
     },
     "USDJPY": {
-      "setup_id": "BEARISH_162.264_160.774",
+      "setup_id": "BULLISH_161.825_161.358",
       "pair": "H4/M15",
-      "price": 161.775,
-      "rr_tp1": 0.82,
-      "distance_entry_pct": 0.03,
-      "bias": "BEARISH",
-      "confidence_score": 49,
-      "raw_confidence_score": 49,
+      "price": 161.821,
+      "rr_tp1": 4.59,
+      "distance_entry_pct": -0.2,
+      "bias": "BULLISH",
+      "confidence_score": 78,
+      "raw_confidence_score": 78,
       "adaptive_delta": 0,
       "entry_confluences": [
         "OTE"
       ],
       "ob": {
-        "type": "OB Baissier",
-        "low": 161.726,
-        "high": 161.757,
+        "type": "OB Haussier",
+        "low": 161.75,
+        "high": 161.784,
         "liq_above": [
-          161.777,
+          161.825,
           162.124
         ],
         "liq_below": [
-          161.771,
-          161.467,
+          161.818,
+          161.518,
           161.121
         ],
-        "entry_ref": 161.825,
-        "sl_ref": 162.264,
-        "tp1_ref": 161.467,
-        "tp2_ref": 161.121
+        "entry_ref": 161.495,
+        "sl_ref": 161.358,
+        "tp1_ref": 162.124,
+        "tp2_ref": 162.178
       }
     }
   },
   "stats": {
     "total_logged": 6,
-    "closed_count": 0,
+    "closed_count": 1,
     "wins": 0,
     "losses": 0,
     "winrate_pct": null,
