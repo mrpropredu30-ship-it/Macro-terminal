@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T20:43:23.742303+00:00",
+  "updated_at": "2026-12-24T21:39:53.663974+00:00",
   "macro": {
     "DXY": {
       "price": 106.064,
@@ -13582,7 +13582,7 @@
     },
     "score_band": 70
   },
-  "generated_at": "2026-12-24T20:43:19.530413+00:00",
+  "generated_at": "2026-12-24T21:39:47.603084+00:00",
   "regime": "Transition / Mixte",
   "central_banks": {
     "FED": {
@@ -13692,9 +13692,9 @@
     "BTCUSD": {
       "setup_id": "BULLISH_49919.0_44594.0",
       "pair": "H4/M15",
-      "price": 48402.0,
+      "price": 48411.0,
       "rr_tp1": 1.49,
-      "distance_entry_pct": -4.62,
+      "distance_entry_pct": -4.64,
       "bias": "BULLISH",
       "confidence_score": 72,
       "raw_confidence_score": 72,
@@ -13707,14 +13707,14 @@
         "low": 49234.0,
         "high": 49546.0,
         "liq_above": [
-          48410.0,
+          48413.0,
           48509.0,
-          48606.0
+          48603.0
         ],
         "liq_below": [
-          48376.0,
-          48284.0,
-          48191.0
+          48407.0,
+          48316.0,
+          48222.0
         ],
         "entry_ref": 46166.0,
         "sl_ref": 44594.0,
@@ -13725,12 +13725,12 @@
     "EURUSD": {
       "setup_id": "BULLISH_1.07193_1.06769",
       "pair": "H4/M15",
-      "price": 1.07055,
-      "rr_tp1": 1.38,
-      "distance_entry_pct": -0.15,
+      "price": 1.07078,
+      "rr_tp1": 1.56,
+      "distance_entry_pct": -0.17,
       "bias": "BULLISH",
-      "confidence_score": 72,
-      "raw_confidence_score": 72,
+      "confidence_score": 60,
+      "raw_confidence_score": 60,
       "adaptive_delta": 0,
       "entry_confluences": [
         "OTE"
@@ -13740,25 +13740,26 @@
         "low": 1.07078,
         "high": 1.07135,
         "liq_above": [
-          1.07066,
+          1.07089,
           1.07296
         ],
         "liq_below": [
-          1.07043,
-          1.06849
+          1.07066,
+          1.06872,
+          1.06667
         ],
         "entry_ref": 1.06894,
         "sl_ref": 1.06769,
-        "tp1_ref": 1.07066,
+        "tp1_ref": 1.07089,
         "tp2_ref": 1.07296
       }
     },
     "GBPUSD": {
       "setup_id": "BEARISH_1.28125_1.27303",
       "pair": "H4/M15",
-      "price": 1.2789,
-      "rr_tp1": 0.98,
-      "distance_entry_pct": -0.01,
+      "price": 1.27917,
+      "rr_tp1": 0.87,
+      "distance_entry_pct": -0.03,
       "bias": "BEARISH",
       "confidence_score": 49,
       "raw_confidence_score": 49,
@@ -13768,29 +13769,29 @@
       ],
       "ob": {
         "type": "OB Baissier",
-        "low": 1.27941,
-        "high": 1.27957,
+        "low": 1.27903,
+        "high": 1.27975,
         "liq_above": [
-          1.2793,
-          1.28174
+          1.27918,
+          1.28149
         ],
         "liq_below": [
-          1.27881,
-          1.27644,
-          1.27369
+          1.27908,
+          1.2767,
+          1.27439
         ],
         "entry_ref": 1.27882,
         "sl_ref": 1.28125,
-        "tp1_ref": 1.27644,
-        "tp2_ref": 1.27369
+        "tp1_ref": 1.2767,
+        "tp2_ref": 1.27439
       }
     },
     "USDJPY": {
       "setup_id": "BULLISH_162.034_161.567",
       "pair": "H4/M15",
-      "price": 161.922,
-      "rr_tp1": 2.0,
-      "distance_entry_pct": -0.13,
+      "price": 161.929,
+      "rr_tp1": 2.04,
+      "distance_entry_pct": -0.14,
       "bias": "BULLISH",
       "confidence_score": 61,
       "raw_confidence_score": 61,
@@ -13803,23 +13804,23 @@
         "low": 161.864,
         "high": 161.918,
         "liq_above": [
-          161.924
+          161.931
         ],
         "liq_below": [
-          161.921,
-          161.61,
+          161.926,
+          161.633,
           161.121
         ],
         "entry_ref": 161.704,
         "sl_ref": 161.567,
-        "tp1_ref": 161.978,
-        "tp2_ref": 162.023
+        "tp1_ref": 161.984,
+        "tp2_ref": 162.028
       }
     }
   },
   "stats": {
     "total_logged": 6,
-    "closed_count": 1,
+    "closed_count": 0,
     "wins": 0,
     "losses": 0,
     "winrate_pct": null,
