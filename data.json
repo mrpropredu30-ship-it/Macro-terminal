@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-25T14:22:48.693642+00:00",
+  "updated_at": "2026-12-25T15:19:59.172809+00:00",
   "macro": {
     "DXY": {
       "price": 106.064,
       "change_24h": -0.24
     },
     "US10Y": {
-      "price": 5.028,
-      "change_24h": -0.08
+      "price": 5.032,
+      "change_24h": 0.08
     },
     "VIX": {
       "price": 14.82,
@@ -13582,7 +13582,7 @@
     },
     "score_band": 70
   },
-  "generated_at": "2026-12-25T14:22:40.578516+00:00",
+  "generated_at": "2026-12-25T15:19:52.214854+00:00",
   "regime": "Transition / Mixte",
   "central_banks": {
     "FED": {
@@ -13690,36 +13690,36 @@
       }
     },
     "BTCUSD": {
-      "setup_id": "BULLISH_50654.0_48174.0",
+      "setup_id": "BULLISH_50648.0_48174.0",
       "pair": "H4/M15",
-      "price": 49563.0,
-      "rr_tp1": 1.11,
-      "distance_entry_pct": -1.33,
+      "price": 49261.0,
+      "rr_tp1": 0.65,
+      "distance_entry_pct": -0.72,
       "bias": "BULLISH",
-      "confidence_score": 66,
-      "raw_confidence_score": 66,
+      "confidence_score": 50,
+      "raw_confidence_score": 50,
       "adaptive_delta": 0,
       "entry_confluences": [
         "OTE"
       ],
       "ob": {
         "type": "OB Haussier",
-        "low": 49390.0,
-        "high": 49621.0,
+        "low": 49392.0,
+        "high": 49616.0,
         "liq_above": [
-          49570.0,
-          49718.0,
-          49809.0
+          49279.0,
+          49381.0,
+          49483.0
         ],
         "liq_below": [
-          49518.0,
-          49409.0,
-          49281.0
+          49245.0,
+          49135.0,
+          48282.0
         ],
-        "entry_ref": 48906.0,
+        "entry_ref": 48904.0,
         "sl_ref": 48174.0,
-        "tp1_ref": 49718.0,
-        "tp2_ref": 50247.0
+        "tp1_ref": 49381.0,
+        "tp2_ref": 49949.0
       }
     },
     "EURUSD": {
@@ -13820,7 +13820,7 @@
   },
   "stats": {
     "total_logged": 6,
-    "closed_count": 1,
+    "closed_count": 0,
     "wins": 0,
     "losses": 0,
     "winrate_pct": null,
