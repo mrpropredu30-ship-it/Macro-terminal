@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T08:14:44.042601+00:00",
+  "updated_at": "2026-12-25T09:20:55.061586+00:00",
   "macro": {
     "DXY": {
       "price": 106.064,
@@ -13582,7 +13582,7 @@
     },
     "score_band": 70
   },
-  "generated_at": "2026-12-25T08:14:40.023784+00:00",
+  "generated_at": "2026-12-25T09:20:50.813470+00:00",
   "regime": "Transition / Mixte",
   "central_banks": {
     "FED": {
@@ -13613,9 +13613,7 @@
       "ccy": "JPY",
       "next_meeting": "2027-01-22",
       "recent_or_upcoming_events": [],
-      "recent_headlines": [
-        "Core inflation in Japan’s capital hits 1-1/2 year high, cements case for more BOJ hikes"
-      ]
+      "recent_headlines": []
     }
   },
   "adaptive_deltas": {
@@ -13694,11 +13692,11 @@
       }
     },
     "BTCUSD": {
-      "setup_id": "BULLISH_50182.0_44603.0",
+      "setup_id": "BULLISH_50133.0_48174.0",
       "pair": "H4/M15",
-      "price": 49711.0,
-      "rr_tp1": 2.19,
-      "distance_entry_pct": -6.96,
+      "price": 50005.0,
+      "rr_tp1": 2.39,
+      "distance_entry_pct": -2.5,
       "bias": "BULLISH",
       "confidence_score": 78,
       "raw_confidence_score": 78,
@@ -13708,22 +13706,21 @@
       ],
       "ob": {
         "type": "OB Haussier",
-        "low": 49380.0,
-        "high": 49791.0,
+        "low": 49390.0,
+        "high": 49796.0,
         "liq_above": [
-          49745.0,
-          49848.0,
-          49949.0
+          50035.0,
+          50133.0
         ],
         "liq_below": [
-          49669.0,
-          49527.0,
-          49417.0
+          49961.0,
+          49812.0,
+          49672.0
         ],
-        "entry_ref": 46249.0,
-        "sl_ref": 44603.0,
-        "tp1_ref": 49848.0,
-        "tp2_ref": 50182.0
+        "entry_ref": 48752.0,
+        "sl_ref": 48174.0,
+        "tp1_ref": 50133.0,
+        "tp2_ref": 50390.0
       }
     },
     "EURUSD": {
@@ -13793,9 +13790,9 @@
     "USDJPY": {
       "setup_id": "BEARISH_162.034_161.717",
       "pair": "H4/M15",
-      "price": 161.75,
-      "rr_tp1": 5.22,
-      "distance_entry_pct": 0.12,
+      "price": 161.8,
+      "rr_tp1": 4.66,
+      "distance_entry_pct": 0.09,
       "bias": "BEARISH",
       "confidence_score": 88,
       "raw_confidence_score": 88,
@@ -13808,23 +13805,23 @@
         "low": 161.745,
         "high": 161.837,
         "liq_above": [
-          161.752
+          161.803
         ],
         "liq_below": [
-          161.745,
-          161.449,
+          161.797,
+          161.502,
           161.121
         ],
         "entry_ref": 161.94,
         "sl_ref": 162.034,
-        "tp1_ref": 161.449,
+        "tp1_ref": 161.502,
         "tp2_ref": 161.121
       }
     }
   },
   "stats": {
     "total_logged": 6,
-    "closed_count": 1,
+    "closed_count": 0,
     "wins": 0,
     "losses": 0,
     "winrate_pct": null,
