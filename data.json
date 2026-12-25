@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T13:30:36.508900+00:00",
+  "updated_at": "2026-12-25T14:22:48.693642+00:00",
   "macro": {
     "DXY": {
       "price": 106.064,
@@ -13582,7 +13582,7 @@
     },
     "score_band": 70
   },
-  "generated_at": "2026-12-25T13:30:32.032265+00:00",
+  "generated_at": "2026-12-25T14:22:40.578516+00:00",
   "regime": "Transition / Mixte",
   "central_banks": {
     "FED": {
@@ -13692,7 +13692,7 @@
     "BTCUSD": {
       "setup_id": "BULLISH_50654.0_48174.0",
       "pair": "H4/M15",
-      "price": 49567.0,
+      "price": 49563.0,
       "rr_tp1": 1.11,
       "distance_entry_pct": -1.33,
       "bias": "BULLISH",
@@ -13704,8 +13704,8 @@
       ],
       "ob": {
         "type": "OB Haussier",
-        "low": 49919.0,
-        "high": 50035.0,
+        "low": 49390.0,
+        "high": 49621.0,
         "liq_above": [
           49570.0,
           49718.0,
@@ -13713,8 +13713,8 @@
         ],
         "liq_below": [
           49518.0,
-          49417.0,
-          49324.0
+          49409.0,
+          49281.0
         ],
         "entry_ref": 48906.0,
         "sl_ref": 48174.0,
@@ -13820,7 +13820,7 @@
   },
   "stats": {
     "total_logged": 6,
-    "closed_count": 0,
+    "closed_count": 1,
     "wins": 0,
     "losses": 0,
     "winrate_pct": null,
