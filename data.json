@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T22:12:35.610971+00:00",
+  "updated_at": "2026-12-25T23:10:17.754370+00:00",
   "macro": {
     "DXY": {
       "price": 106.064,
@@ -13582,7 +13582,7 @@
     },
     "score_band": 70
   },
-  "generated_at": "2026-12-25T22:12:30.765607+00:00",
+  "generated_at": "2026-12-25T23:10:12.849662+00:00",
   "regime": "Transition / Mixte",
   "central_banks": {
     "FED": {
@@ -13692,9 +13692,9 @@
     "BTCUSD": {
       "setup_id": "BULLISH_50654.0_48174.0",
       "pair": "H4/M15",
-      "price": 50036.0,
-      "rr_tp1": 1.68,
-      "distance_entry_pct": -2.26,
+      "price": 49987.0,
+      "rr_tp1": 1.72,
+      "distance_entry_pct": -2.16,
       "bias": "BULLISH",
       "confidence_score": 72,
       "raw_confidence_score": 72,
@@ -13707,19 +13707,19 @@
         "low": 49317.0,
         "high": 49406.0,
         "liq_above": [
-          50133.0,
-          50247.0,
-          50358.0
+          50059.0,
+          50168.0,
+          50300.0
         ],
         "liq_below": [
+          49864.0,
           49752.0,
-          49625.0,
-          49482.0
+          49625.0
         ],
         "entry_ref": 48906.0,
         "sl_ref": 48174.0,
-        "tp1_ref": 50133.0,
-        "tp2_ref": 50247.0
+        "tp1_ref": 50168.0,
+        "tp2_ref": 50300.0
       }
     },
     "EURUSD": {
@@ -13750,7 +13750,7 @@
         "entry_ref": 1.06894,
         "sl_ref": 1.06769,
         "tp1_ref": 1.07296,
-        "tp2_ref": 1.07341
+        "tp2_ref": 1.07339
       }
     },
     "GBPUSD": {
@@ -13779,7 +13779,7 @@
           1.27689,
           1.27457
         ],
-        "entry_ref": 1.27961,
+        "entry_ref": 1.2796,
         "sl_ref": 1.28125,
         "tp1_ref": 1.27941,
         "tp2_ref": 1.27689
@@ -13819,7 +13819,7 @@
   },
   "stats": {
     "total_logged": 6,
-    "closed_count": 1,
+    "closed_count": 0,
     "wins": 0,
     "losses": 0,
     "winrate_pct": null,
