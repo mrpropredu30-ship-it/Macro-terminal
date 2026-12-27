@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-27T21:36:26.845048+00:00",
+  "updated_at": "2026-12-27T22:11:55.369571+00:00",
   "macro": {
     "DXY": {
       "price": 106.064,
       "change_24h": -0.24
     },
     "US10Y": {
-      "price": 5.028,
-      "change_24h": -0.08
+      "price": 5.032,
+      "change_24h": 0.08
     },
     "VIX": {
       "price": 14.82,
@@ -13582,7 +13582,7 @@
     },
     "score_band": 70
   },
-  "generated_at": "2026-12-27T21:36:22.329425+00:00",
+  "generated_at": "2026-12-27T22:11:48.163933+00:00",
   "regime": "Transition / Mixte",
   "central_banks": {
     "FED": {
@@ -13594,7 +13594,7 @@
           "title": "FOMC Meeting Minutes",
           "country": "USD",
           "date": "2026-12-30T14:00:00-05:00",
-          "hours_since_event": -69.39
+          "hours_since_event": -68.8
         }
       ],
       "recent_headlines": []
@@ -13697,36 +13697,36 @@
       }
     },
     "BTCUSD": {
-      "setup_id": "BULLISH_50302.0_48984.0",
+      "setup_id": "BULLISH_50296.0_48986.0",
       "pair": "H4/M15",
-      "price": 49580.0,
-      "rr_tp1": 0.85,
-      "distance_entry_pct": -0.42,
+      "price": 49802.0,
+      "rr_tp1": 1.37,
+      "distance_entry_pct": -0.86,
       "bias": "BULLISH",
-      "confidence_score": 54,
-      "raw_confidence_score": 54,
+      "confidence_score": 70,
+      "raw_confidence_score": 70,
       "adaptive_delta": 0,
       "entry_confluences": [
         "OTE"
       ],
       "ob": {
         "type": "OB Haussier",
-        "low": 50019.0,
-        "high": 50166.0,
+        "low": 49456.0,
+        "high": 49681.0,
         "liq_above": [
-          49606.0,
-          49703.0,
-          49796.0
+          49806.0,
+          49902.0,
+          50000.0
         ],
         "liq_below": [
-          49570.0,
-          49438.0,
-          49303.0
+          49798.0,
+          49703.0,
+          49605.0
         ],
-        "entry_ref": 49373.0,
-        "sl_ref": 48984.0,
-        "tp1_ref": 49703.0,
-        "tp2_ref": 50070.0
+        "entry_ref": 49372.0,
+        "sl_ref": 48986.0,
+        "tp1_ref": 49902.0,
+        "tp2_ref": 50296.0
       }
     },
     "EURUSD": {
