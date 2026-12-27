@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-27T22:11:55.369571+00:00",
+  "updated_at": "2026-12-27T23:07:05.601203+00:00",
   "macro": {
     "DXY": {
       "price": 106.064,
       "change_24h": -0.24
     },
     "US10Y": {
-      "price": 5.032,
-      "change_24h": 0.08
+      "price": 5.028,
+      "change_24h": -0.08
     },
     "VIX": {
       "price": 14.82,
@@ -13582,7 +13582,7 @@
     },
     "score_band": 70
   },
-  "generated_at": "2026-12-27T22:11:48.163933+00:00",
+  "generated_at": "2026-12-27T23:06:55.803812+00:00",
   "regime": "Transition / Mixte",
   "central_banks": {
     "FED": {
@@ -13594,7 +13594,7 @@
           "title": "FOMC Meeting Minutes",
           "country": "USD",
           "date": "2026-12-30T14:00:00-05:00",
-          "hours_since_event": -68.8
+          "hours_since_event": -67.88
         }
       ],
       "recent_headlines": []
@@ -13697,14 +13697,14 @@
       }
     },
     "BTCUSD": {
-      "setup_id": "BULLISH_50296.0_48986.0",
+      "setup_id": "BULLISH_50302.0_48984.0",
       "pair": "H4/M15",
-      "price": 49802.0,
-      "rr_tp1": 1.37,
-      "distance_entry_pct": -0.86,
+      "price": 49370.0,
+      "rr_tp1": 0.31,
+      "distance_entry_pct": 0.01,
       "bias": "BULLISH",
-      "confidence_score": 70,
-      "raw_confidence_score": 70,
+      "confidence_score": 60,
+      "raw_confidence_score": 60,
       "adaptive_delta": 0,
       "entry_confluences": [
         "OTE"
@@ -13714,19 +13714,19 @@
         "low": 49456.0,
         "high": 49681.0,
         "liq_above": [
-          49806.0,
-          49902.0,
-          50000.0
+          49397.0,
+          49495.0,
+          49604.0
         ],
         "liq_below": [
-          49798.0,
-          49703.0,
-          49605.0
+          49360.0,
+          49261.0,
+          49153.0
         ],
-        "entry_ref": 49372.0,
-        "sl_ref": 48986.0,
-        "tp1_ref": 49902.0,
-        "tp2_ref": 50296.0
+        "entry_ref": 49373.0,
+        "sl_ref": 48984.0,
+        "tp1_ref": 49495.0,
+        "tp2_ref": 49852.0
       }
     },
     "EURUSD": {
@@ -13826,7 +13826,7 @@
   },
   "stats": {
     "total_logged": 6,
-    "closed_count": 0,
+    "closed_count": 1,
     "wins": 0,
     "losses": 0,
     "winrate_pct": null,
