@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T18:46:32.486492+00:00",
+  "updated_at": "2026-12-27T19:40:07.475764+00:00",
   "macro": {
     "DXY": {
       "price": 106.064,
@@ -13582,7 +13582,7 @@
     },
     "score_band": 70
   },
-  "generated_at": "2026-12-27T18:46:28.399251+00:00",
+  "generated_at": "2026-12-27T19:40:03.670112+00:00",
   "regime": "Transition / Mixte",
   "central_banks": {
     "FED": {
@@ -13594,7 +13594,7 @@
           "title": "FOMC Meeting Minutes",
           "country": "USD",
           "date": "2026-12-30T14:00:00-05:00",
-          "hours_since_event": -72.23
+          "hours_since_event": -71.33
         }
       ],
       "recent_headlines": []
@@ -13699,8 +13699,8 @@
     "BTCUSD": {
       "setup_id": "BULLISH_50296.0_48986.0",
       "pair": "H4/M15",
-      "price": 50140.0,
-      "rr_tp1": 2.39,
+      "price": 50139.0,
+      "rr_tp1": 2.33,
       "distance_entry_pct": -1.53,
       "bias": "BULLISH",
       "confidence_score": 78,
@@ -13711,21 +13711,21 @@
       ],
       "ob": {
         "type": "OB Haussier",
-        "low": 49863.0,
-        "high": 49927.0,
+        "low": 50099.0,
+        "high": 50174.0,
         "liq_above": [
-          50144.0,
-          50296.0,
+          50174.0,
+          50272.0,
           50397.0
         ],
         "liq_below": [
-          50119.0,
+          50116.0,
           49926.0,
           49820.0
         ],
         "entry_ref": 49372.0,
         "sl_ref": 48986.0,
-        "tp1_ref": 50296.0,
+        "tp1_ref": 50272.0,
         "tp2_ref": 50648.0
       }
     },
