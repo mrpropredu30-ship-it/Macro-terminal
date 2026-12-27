@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-27T23:07:05.601203+00:00",
+  "updated_at": "2026-12-27T23:38:40.167792+00:00",
   "macro": {
     "DXY": {
-      "price": 106.064,
-      "change_24h": -0.24
+      "price": 106.167,
+      "change_24h": 0.0
     },
     "US10Y": {
       "price": 5.028,
@@ -13582,7 +13582,7 @@
     },
     "score_band": 70
   },
-  "generated_at": "2026-12-27T23:06:55.803812+00:00",
+  "generated_at": "2026-12-27T23:38:35.352133+00:00",
   "regime": "Transition / Mixte",
   "central_banks": {
     "FED": {
@@ -13594,7 +13594,7 @@
           "title": "FOMC Meeting Minutes",
           "country": "USD",
           "date": "2026-12-30T14:00:00-05:00",
-          "hours_since_event": -67.88
+          "hours_since_event": -67.36
         }
       ],
       "recent_headlines": []
@@ -13633,12 +13633,12 @@
     "XAUUSD": {
       "setup_id": "BULLISH_3663.4_3581.6",
       "pair": "H4/M15",
-      "price": 3644.8,
-      "rr_tp1": 1.92,
-      "distance_entry_pct": -1.07,
+      "price": 3643.4,
+      "rr_tp1": 1.87,
+      "distance_entry_pct": -1.03,
       "bias": "BULLISH",
-      "confidence_score": 72,
-      "raw_confidence_score": 72,
+      "confidence_score": 62,
+      "raw_confidence_score": 62,
       "adaptive_delta": 0,
       "entry_confluences": [
         "OTE"
@@ -13648,30 +13648,30 @@
         "low": 3645.3,
         "high": 3653.4,
         "liq_above": [
-          3645.3,
-          3652.0,
-          3658.6
+          3644.2,
+          3650.8,
+          3657.4
         ],
         "liq_below": [
-          3644.2,
-          3637.1,
-          3630.5
+          3643.1,
+          3636.4,
+          3629.7
         ],
         "entry_ref": 3605.73,
         "sl_ref": 3581.6,
-        "tp1_ref": 3652.0,
-        "tp2_ref": 3668.7
+        "tp1_ref": 3650.8,
+        "tp2_ref": 3665.5
       }
     },
     "NAS100": {
       "setup_id": "BULLISH_28389.5_27585.0",
       "pair": "H4/M15",
-      "price": 28277.0,
-      "rr_tp1": 2.15,
-      "distance_entry_pct": -1.61,
+      "price": 28152.2,
+      "rr_tp1": 1.61,
+      "distance_entry_pct": -1.17,
       "bias": "BULLISH",
-      "confidence_score": 78,
-      "raw_confidence_score": 78,
+      "confidence_score": 62,
+      "raw_confidence_score": 62,
       "adaptive_delta": 0,
       "entry_confluences": [
         "OTE"
@@ -13681,30 +13681,30 @@
         "low": 28333.5,
         "high": 28364.5,
         "liq_above": [
-          28278.0,
-          28332.5,
-          28383.5
+          28153.2,
+          28204.5,
+          28257.2
         ],
         "liq_below": [
-          28242.0,
-          28185.2,
-          28133.5
+          28147.2,
+          28094.0,
+          28036.2
         ],
         "entry_ref": 27822.3,
         "sl_ref": 27585.0,
-        "tp1_ref": 28332.5,
-        "tp2_ref": 28383.5
+        "tp1_ref": 28204.5,
+        "tp2_ref": 28326.2
       }
     },
     "BTCUSD": {
       "setup_id": "BULLISH_50302.0_48984.0",
       "pair": "H4/M15",
-      "price": 49370.0,
+      "price": 49170.0,
       "rr_tp1": 0.31,
-      "distance_entry_pct": 0.01,
+      "distance_entry_pct": 0.26,
       "bias": "BULLISH",
-      "confidence_score": 60,
-      "raw_confidence_score": 60,
+      "confidence_score": 50,
+      "raw_confidence_score": 50,
       "adaptive_delta": 0,
       "entry_confluences": [
         "OTE"
@@ -13714,19 +13714,19 @@
         "low": 49456.0,
         "high": 49681.0,
         "liq_above": [
+          49199.0,
           49397.0,
-          49495.0,
-          49604.0
+          49495.0
         ],
         "liq_below": [
-          49360.0,
-          49261.0,
-          49153.0
+          49153.0,
+          48997.0,
+          48840.0
         ],
-        "entry_ref": 49373.0,
+        "entry_ref": 49300.0,
         "sl_ref": 48984.0,
-        "tp1_ref": 49495.0,
-        "tp2_ref": 49852.0
+        "tp1_ref": 49397.0,
+        "tp2_ref": 49691.0
       }
     },
     "EURUSD": {
@@ -13736,8 +13736,8 @@
       "rr_tp1": 3.22,
       "distance_entry_pct": -0.14,
       "bias": "BULLISH",
-      "confidence_score": 88,
-      "raw_confidence_score": 88,
+      "confidence_score": 78,
+      "raw_confidence_score": 78,
       "adaptive_delta": 0,
       "entry_confluences": [
         "OTE"
@@ -13767,8 +13767,8 @@
       "rr_tp1": 0.12,
       "distance_entry_pct": -0.0,
       "bias": "BEARISH",
-      "confidence_score": 69,
-      "raw_confidence_score": 69,
+      "confidence_score": 74,
+      "raw_confidence_score": 74,
       "adaptive_delta": 0,
       "entry_confluences": [
         "OTE"
@@ -13799,8 +13799,8 @@
       "rr_tp1": 4.66,
       "distance_entry_pct": 0.09,
       "bias": "BEARISH",
-      "confidence_score": 88,
-      "raw_confidence_score": 88,
+      "confidence_score": 78,
+      "raw_confidence_score": 78,
       "adaptive_delta": 0,
       "entry_confluences": [
         "OTE"
@@ -13826,7 +13826,7 @@
   },
   "stats": {
     "total_logged": 6,
-    "closed_count": 1,
+    "closed_count": 0,
     "wins": 0,
     "losses": 0,
     "winrate_pct": null,
