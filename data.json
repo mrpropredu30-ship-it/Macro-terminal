@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-27T15:37:16.534649+00:00",
+  "updated_at": "2026-12-27T16:13:44.115733+00:00",
   "macro": {
     "DXY": {
       "price": 106.064,
       "change_24h": -0.24
     },
     "US10Y": {
-      "price": 5.032,
-      "change_24h": 0.08
+      "price": 5.028,
+      "change_24h": -0.08
     },
     "VIX": {
       "price": 14.82,
@@ -13582,7 +13582,7 @@
     },
     "score_band": 70
   },
-  "generated_at": "2026-12-27T15:37:12.232634+00:00",
+  "generated_at": "2026-12-27T16:13:35.204728+00:00",
   "regime": "Transition / Mixte",
   "central_banks": {
     "FED": {
@@ -13594,7 +13594,7 @@
           "title": "FOMC Meeting Minutes",
           "country": "USD",
           "date": "2026-12-30T14:00:00-05:00",
-          "hours_since_event": -75.38
+          "hours_since_event": -74.77
         }
       ],
       "recent_headlines": []
@@ -13697,11 +13697,11 @@
       }
     },
     "BTCUSD": {
-      "setup_id": "BULLISH_50090.0_48986.0",
+      "setup_id": "BULLISH_50098.0_48984.0",
       "pair": "H4/M15",
-      "price": 49885.0,
-      "rr_tp1": 2.34,
-      "distance_entry_pct": -1.15,
+      "price": 49980.0,
+      "rr_tp1": 2.36,
+      "distance_entry_pct": -1.34,
       "bias": "BULLISH",
       "confidence_score": 78,
       "raw_confidence_score": 78,
@@ -13711,22 +13711,22 @@
       ],
       "ob": {
         "type": "OB Haussier",
-        "low": 49703.0,
-        "high": 49808.0,
+        "low": 49851.0,
+        "high": 49952.0,
         "liq_above": [
-          49902.0,
-          50074.0,
-          50182.0
+          49987.0,
+          50087.0,
+          50220.0
         ],
         "liq_below": [
-          49874.0,
-          49781.0,
-          49690.0
+          49891.0,
+          49798.0,
+          49703.0
         ],
         "entry_ref": 49312.0,
-        "sl_ref": 48986.0,
-        "tp1_ref": 50074.0,
-        "tp2_ref": 50648.0
+        "sl_ref": 48984.0,
+        "tp1_ref": 50087.0,
+        "tp2_ref": 50654.0
       }
     },
     "EURUSD": {
