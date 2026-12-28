@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-28T18:16:49.760882+00:00",
+  "updated_at": "2026-12-28T19:27:28.053969+00:00",
   "macro": {
     "DXY": {
-      "price": 106.461,
-      "change_24h": 0.29
+      "price": 106.396,
+      "change_24h": 0.23
     },
     "US10Y": {
-      "price": 5.04,
-      "change_24h": 0.42
+      "price": 5.03,
+      "change_24h": 0.22
     },
     "VIX": {
       "price": 15.83,
@@ -13582,7 +13582,7 @@
     },
     "score_band": 70
   },
-  "generated_at": "2026-12-28T18:16:44.997551+00:00",
+  "generated_at": "2026-12-28T19:27:23.972905+00:00",
   "regime": "Transition / Mixte",
   "central_banks": {
     "FED": {
@@ -13594,7 +13594,7 @@
           "title": "FOMC Meeting Minutes",
           "country": "USD",
           "date": "2026-12-30T14:00:00-05:00",
-          "hours_since_event": -48.72
+          "hours_since_event": -47.54
         }
       ],
       "recent_headlines": []
@@ -13633,9 +13633,9 @@
     "XAUUSD": {
       "setup_id": "BULLISH_3663.4_3581.6",
       "pair": "H4/M15",
-      "price": 3599.9,
-      "rr_tp1": 0.11,
-      "distance_entry_pct": 0.16,
+      "price": 3603.1,
+      "rr_tp1": 0.17,
+      "distance_entry_pct": 0.07,
       "bias": "BULLISH",
       "confidence_score": 45,
       "raw_confidence_score": 45,
@@ -13648,26 +13648,27 @@
         "low": 3597.1,
         "high": 3602.7,
         "liq_above": [
-          3601.7,
-          3608.4,
-          3615.1
+          3603.4,
+          3609.9,
+          3616.6
         ],
         "liq_below": [
-          3598.8,
+          3602.9,
+          3596.2,
           3587.3
         ],
         "entry_ref": 3605.73,
         "sl_ref": 3581.6,
-        "tp1_ref": 3608.4,
-        "tp2_ref": 3622.6
+        "tp1_ref": 3609.9,
+        "tp2_ref": 3625.9
       }
     },
     "NAS100": {
       "setup_id": "BULLISH_28389.5_27585.0",
       "pair": "H4/M15",
-      "price": 28055.8,
-      "rr_tp1": 1.22,
-      "distance_entry_pct": -0.83,
+      "price": 28150.2,
+      "rr_tp1": 1.61,
+      "distance_entry_pct": -1.16,
       "bias": "BULLISH",
       "confidence_score": 57,
       "raw_confidence_score": 57,
@@ -13677,30 +13678,30 @@
       ],
       "ob": {
         "type": "OB Haussier",
-        "low": 27992.0,
-        "high": 28030.0,
+        "low": 28046.2,
+        "high": 28069.0,
         "liq_above": [
-          28059.0,
-          28112.2,
-          28165.8
+          28153.2,
+          28204.5,
+          28257.2
         ],
         "liq_below": [
-          28053.5,
-          28002.8,
-          27952.0
+          28132.0,
+          28080.2,
+          28024.5
         ],
         "entry_ref": 27822.3,
         "sl_ref": 27585.0,
-        "tp1_ref": 28112.2,
-        "tp2_ref": 28204.5
+        "tp1_ref": 28204.5,
+        "tp2_ref": 28257.2
       }
     },
     "BTCUSD": {
-      "setup_id": "BEARISH_50302.0_47683.0",
+      "setup_id": "BEARISH_50296.0_47684.0",
       "pair": "H4/M15",
-      "price": 48501.0,
-      "rr_tp1": 1.45,
-      "distance_entry_pct": 2.12,
+      "price": 48483.0,
+      "rr_tp1": 1.49,
+      "distance_entry_pct": 2.15,
       "bias": "BEARISH",
       "confidence_score": 60,
       "raw_confidence_score": 60,
@@ -13710,30 +13711,30 @@
       ],
       "ob": {
         "type": "OB Baissier",
-        "low": 48529.0,
-        "high": 48610.0,
+        "low": 48483.0,
+        "high": 48586.0,
         "liq_above": [
-          48502.0,
-          48598.0,
+          48494.0,
+          48583.0,
           48694.0
         ],
         "liq_below": [
-          48498.0,
-          48407.0,
-          48318.0
+          48476.0,
+          48376.0,
+          48282.0
         ],
-        "entry_ref": 49530.0,
-        "sl_ref": 50302.0,
-        "tp1_ref": 48407.0,
+        "entry_ref": 49526.0,
+        "sl_ref": 50296.0,
+        "tp1_ref": 48376.0,
         "tp2_ref": 47921.0
       }
     },
     "EURUSD": {
       "setup_id": "BEARISH_1.07158_1.06689",
       "pair": "H4/M15",
-      "price": 1.06689,
-      "rr_tp1": 2.56,
-      "distance_entry_pct": 0.31,
+      "price": 1.06735,
+      "rr_tp1": 2.14,
+      "distance_entry_pct": 0.27,
       "bias": "BEARISH",
       "confidence_score": 78,
       "raw_confidence_score": 78,
@@ -13746,25 +13747,25 @@
         "low": 1.06758,
         "high": 1.06781,
         "liq_above": [
-          1.06701,
-          1.06895,
-          1.07101
+          1.06746,
+          1.0694,
+          1.07135
         ],
         "liq_below": [
-          1.06667
+          1.06724
         ],
         "entry_ref": 1.0702,
         "sl_ref": 1.07158,
-        "tp1_ref": 1.06667,
-        "tp2_ref": 1.06629
+        "tp1_ref": 1.06724,
+        "tp2_ref": 1.0669
       }
     },
     "GBPUSD": {
       "setup_id": "BEARISH_1.27982_1.27525",
       "pair": "H4/M15",
-      "price": 1.27593,
-      "rr_tp1": 4.03,
-      "distance_entry_pct": 0.2,
+      "price": 1.27725,
+      "rr_tp1": 2.66,
+      "distance_entry_pct": 0.1,
       "bias": "BEARISH",
       "confidence_score": 88,
       "raw_confidence_score": 88,
@@ -13777,26 +13778,26 @@
         "low": 1.27685,
         "high": 1.27727,
         "liq_above": [
-          1.27598,
-          1.27828,
-          1.28061
+          1.27727,
+          1.27964,
+          1.28227
         ],
         "liq_below": [
-          1.2759,
-          1.27303
+          1.27722,
+          1.27488
         ],
         "entry_ref": 1.27847,
         "sl_ref": 1.27982,
-        "tp1_ref": 1.27303,
-        "tp2_ref": 1.27242
+        "tp1_ref": 1.27488,
+        "tp2_ref": 1.27434
       }
     },
     "USDJPY": {
       "setup_id": "BULLISH_162.912_161.717",
       "pair": "H4/M15",
-      "price": 162.722,
-      "rr_tp1": 2.11,
-      "distance_entry_pct": -0.4,
+      "price": 162.612,
+      "rr_tp1": 2.39,
+      "distance_entry_pct": -0.33,
       "bias": "BULLISH",
       "confidence_score": 66,
       "raw_confidence_score": 66,
@@ -13809,17 +13810,18 @@
         "low": 162.656,
         "high": 162.69,
         "liq_above": [
-          162.723
+          162.616,
+          162.912
         ],
         "liq_below": [
-          162.716,
-          162.412,
+          162.598,
+          162.19,
           161.888
         ],
         "entry_ref": 162.07,
         "sl_ref": 161.717,
-        "tp1_ref": 162.814,
-        "tp2_ref": 162.887
+        "tp1_ref": 162.912,
+        "tp2_ref": 162.981
       }
     }
   },
