@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-30T15:24:34.063678+00:00",
+  "updated_at": "2026-12-30T16:25:02.460956+00:00",
   "macro": {
     "DXY": {
-      "price": 106.859,
-      "change_24h": 0.33
+      "price": 106.888,
+      "change_24h": 0.17
     },
     "US10Y": {
-      "price": 5.064,
-      "change_24h": 0.12
+      "price": 5.06,
+      "change_24h": 0.0
     },
     "VIX": {
-      "price": 15.47,
-      "change_24h": -2.15
+      "price": 16.18,
+      "change_24h": 3.32
     }
   },
   "headlines": [
@@ -13582,7 +13582,7 @@
     },
     "score_band": 70
   },
-  "generated_at": "2026-12-30T15:24:29.331403+00:00",
+  "generated_at": "2026-12-30T16:24:53.898581+00:00",
   "regime": "Transition / Mixte",
   "central_banks": {
     "FED": {
@@ -13594,13 +13594,13 @@
           "title": "FOMC Meeting Minutes",
           "country": "USD",
           "date": "2026-12-30T14:00:00-05:00",
-          "hours_since_event": -3.59
+          "hours_since_event": -2.59
         }
       ],
       "recent_headlines": [
-        "Gold price today, Wednesday, December 30, 2026: Gold prices dip below $3,600 on strong dollar, Fed expectations",
-        "Exchange-Traded Funds Higher, Equity Futures Mixed Pre-Bell Wednesday Ahead of FOMC Meeting Minutes",
-        "Wall St set for higher open as AI sector recovers ahead of Fed minutes"
+        "Wall St muted as megacaps, chips seesaw ahead of Fed minutes",
+        "Emerging market investor mood at 2-year low as Fed, AI fears mount, HSBC survey shows",
+        "Dollar gains before Fed meeting minutes"
       ]
     },
     "ECB": {
@@ -13637,12 +13637,12 @@
     "XAUUSD": {
       "setup_id": "BEARISH_3637.7_3531.7",
       "pair": "H4/M15",
-      "price": 3561.7,
-      "rr_tp1": 1.7,
-      "distance_entry_pct": 1.26,
+      "price": 3543.7,
+      "rr_tp1": 2.24,
+      "distance_entry_pct": 1.77,
       "bias": "BEARISH",
-      "confidence_score": 72,
-      "raw_confidence_score": 72,
+      "confidence_score": 66,
+      "raw_confidence_score": 66,
       "adaptive_delta": 0,
       "entry_confluences": [
         "OTE"
@@ -13652,60 +13652,59 @@
         "low": 3537.1,
         "high": 3542.4,
         "liq_above": [
-          3561.8,
-          3568.6,
-          3575.5
+          3546.9,
+          3553.8,
+          3560.7
         ],
         "liq_below": [
-          3560.2,
-          3553.2,
-          3543.0
+          3543.0,
+          3536.5
         ],
         "entry_ref": 3606.43,
         "sl_ref": 3637.7,
-        "tp1_ref": 3553.2,
-        "tp2_ref": 3541.3
+        "tp1_ref": 3536.5,
+        "tp2_ref": 3526.24
       }
     },
     "NAS100": {
-      "setup_id": "BULLISH_28389.5_27585.0",
+      "setup_id": "BEARISH_28196.0_27890.8",
       "pair": "H4/M15",
-      "price": 28068.5,
-      "rr_tp1": 1.25,
-      "distance_entry_pct": -0.88,
-      "bias": "BULLISH",
-      "confidence_score": 45,
-      "raw_confidence_score": 45,
+      "price": 27931.8,
+      "rr_tp1": 2.72,
+      "distance_entry_pct": 0.62,
+      "bias": "BEARISH",
+      "confidence_score": 100,
+      "raw_confidence_score": 100,
       "adaptive_delta": 0,
       "entry_confluences": [
         "OTE"
       ],
       "ob": {
-        "type": "OB Haussier",
-        "low": 28108.0,
-        "high": 28119.8,
+        "type": "OB Baissier",
+        "low": 28074.8,
+        "high": 28150.2,
         "liq_above": [
-          28069.2,
-          28119.8,
-          28172.2
+          27936.2,
+          27989.0,
+          28043.8
         ],
         "liq_below": [
-          28064.5,
-          28006.5,
-          27942.0
+          27921.8,
+          27861.0,
+          27807.8
         ],
-        "entry_ref": 27822.3,
-        "sl_ref": 27585.0,
-        "tp1_ref": 28119.8,
-        "tp2_ref": 28172.2
+        "entry_ref": 28106.0,
+        "sl_ref": 28196.0,
+        "tp1_ref": 27861.0,
+        "tp2_ref": 27807.8
       }
     },
     "BTCUSD": {
       "setup_id": "BEARISH_50302.0_47650.0",
       "pair": "H4/M15",
-      "price": 48899.0,
-      "rr_tp1": 0.95,
-      "distance_entry_pct": 1.27,
+      "price": 48705.0,
+      "rr_tp1": 1.17,
+      "distance_entry_pct": 1.67,
       "bias": "BEARISH",
       "confidence_score": 54,
       "raw_confidence_score": 54,
@@ -13718,58 +13717,58 @@
         "low": 48587.0,
         "high": 48688.0,
         "liq_above": [
-          48912.0,
-          49024.0,
-          49120.0
+          48720.0,
+          48813.0,
+          48902.0
         ],
         "liq_below": [
-          48884.0,
-          48780.0,
-          48684.0
+          48694.0,
+          48606.0,
+          48517.0
         ],
         "entry_ref": 49520.0,
         "sl_ref": 50302.0,
-        "tp1_ref": 48780.0,
-        "tp2_ref": 48407.0
+        "tp1_ref": 48606.0,
+        "tp2_ref": 48198.0
       }
     },
     "EURUSD": {
       "setup_id": "BEARISH_1.0636_1.06",
       "pair": "H4/M15",
-      "price": 1.06146,
-      "rr_tp1": 1.72,
-      "distance_entry_pct": 0.1,
+      "price": 1.06112,
+      "rr_tp1": 2.23,
+      "distance_entry_pct": 0.13,
       "bias": "BEARISH",
-      "confidence_score": 72,
-      "raw_confidence_score": 72,
+      "confidence_score": 76,
+      "raw_confidence_score": 76,
       "adaptive_delta": 0,
       "entry_confluences": [
         "OTE"
       ],
       "ob": {
         "type": "OB Baissier",
-        "low": 1.0609,
-        "high": 1.06112,
+        "low": 1.06168,
+        "high": 1.06236,
         "liq_above": [
-          1.06168,
+          1.06135,
           1.0636,
           1.06621
         ],
         "liq_below": [
-          1.06135
+          1.06101
         ],
         "entry_ref": 1.06254,
         "sl_ref": 1.0636,
-        "tp1_ref": 1.06072,
-        "tp2_ref": 1.06013
+        "tp1_ref": 1.06018,
+        "tp2_ref": 1.05943
       }
     },
     "GBPUSD": {
       "setup_id": "BEARISH_1.28059_1.26986",
       "pair": "H4/M15",
-      "price": 1.27168,
-      "rr_tp1": 2.16,
-      "distance_entry_pct": 0.45,
+      "price": 1.27155,
+      "rr_tp1": 2.28,
+      "distance_entry_pct": 0.46,
       "bias": "BEARISH",
       "confidence_score": 66,
       "raw_confidence_score": 66,
@@ -13779,39 +13778,39 @@
       ],
       "ob": {
         "type": "OB Baissier",
-        "low": 1.27159,
-        "high": 1.27282,
+        "low": 1.27286,
+        "high": 1.2738,
         "liq_above": [
-          1.27173,
+          1.27159,
           1.27439,
           1.2773
         ],
         "liq_below": [
-          1.27159
+          1.27154
         ],
         "entry_ref": 1.27743,
         "sl_ref": 1.28059,
-        "tp1_ref": 1.2706,
-        "tp2_ref": 1.26974
+        "tp1_ref": 1.27024,
+        "tp2_ref": 1.26919
       }
     },
     "USDJPY": {
       "setup_id": "BULLISH_162.912_161.717",
       "pair": "H4/M15",
-      "price": 162.343,
-      "rr_tp1": 0.9,
-      "distance_entry_pct": -0.17,
+      "price": 162.372,
+      "rr_tp1": 1.83,
+      "distance_entry_pct": -0.19,
       "bias": "BULLISH",
-      "confidence_score": 54,
-      "raw_confidence_score": 54,
+      "confidence_score": 60,
+      "raw_confidence_score": 60,
       "adaptive_delta": 0,
       "entry_confluences": [
         "OTE"
       ],
       "ob": {
         "type": "OB Haussier",
-        "low": 162.488,
-        "high": 162.524,
+        "low": 162.257,
+        "high": 162.345,
         "liq_above": [
           162.386,
           162.717
@@ -13823,14 +13822,14 @@
         ],
         "entry_ref": 162.07,
         "sl_ref": 161.717,
-        "tp1_ref": 162.386,
-        "tp2_ref": 162.717
+        "tp1_ref": 162.717,
+        "tp2_ref": 162.831
       }
     }
   },
   "stats": {
     "total_logged": 6,
-    "closed_count": 2,
+    "closed_count": 0,
     "wins": 0,
     "losses": 0,
     "winrate_pct": null,
