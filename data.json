@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T12:54:25.563105+00:00",
+  "updated_at": "2027-01-01T13:57:38.590238+00:00",
   "macro": {
     "DXY": {
       "price": 107.447,
@@ -13582,7 +13582,7 @@
     },
     "score_band": 70
   },
-  "generated_at": "2027-01-01T12:54:21.004046+00:00",
+  "generated_at": "2027-01-01T13:57:32.406862+00:00",
   "regime": "Transition / Mixte",
   "central_banks": {
     "FED": {
@@ -13692,33 +13692,33 @@
     "BTCUSD": {
       "setup_id": "BULLISH_51641.0_47650.0",
       "pair": "H4/M15",
-      "price": 49262.0,
-      "rr_tp1": 0.46,
-      "distance_entry_pct": -0.88,
+      "price": 49463.0,
+      "rr_tp1": 0.65,
+      "distance_entry_pct": -1.29,
       "bias": "BULLISH",
-      "confidence_score": 47,
-      "raw_confidence_score": 47,
+      "confidence_score": 35,
+      "raw_confidence_score": 35,
       "adaptive_delta": 0,
       "entry_confluences": [
         "OTE"
       ],
       "ob": {
         "type": "OB Haussier",
-        "low": 49385.0,
-        "high": 49509.0,
+        "low": 49435.0,
+        "high": 49488.0,
         "liq_above": [
-          49274.0,
-          49366.0,
-          49463.0
+          49466.0,
+          49588.0,
+          49708.0
         ],
         "liq_below": [
-          49250.0,
-          49151.0,
-          49059.0
+          49451.0,
+          49358.0,
+          49250.0
         ],
         "entry_ref": 48827.0,
         "sl_ref": 47650.0,
-        "tp1_ref": 49366.0,
+        "tp1_ref": 49588.0,
         "tp2_ref": 50087.0
       }
     },
@@ -13803,7 +13803,7 @@
         "high": 162.957,
         "liq_above": [
           162.574,
-          162.869
+          162.912
         ],
         "liq_below": [
           162.546,
@@ -13813,13 +13813,13 @@
         "entry_ref": 162.318,
         "sl_ref": 162.037,
         "tp1_ref": 162.574,
-        "tp2_ref": 162.869
+        "tp2_ref": 162.912
       }
     }
   },
   "stats": {
     "total_logged": 6,
-    "closed_count": 1,
+    "closed_count": 0,
     "wins": 0,
     "losses": 0,
     "winrate_pct": null,
