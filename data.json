@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T05:33:33.595348+00:00",
+  "updated_at": "2027-01-01T06:28:51.028001+00:00",
   "macro": {
     "DXY": {
       "price": 107.447,
@@ -13582,7 +13582,7 @@
     },
     "score_band": 70
   },
-  "generated_at": "2027-01-01T05:33:29.774341+00:00",
+  "generated_at": "2027-01-01T06:28:46.973247+00:00",
   "regime": "Transition / Mixte",
   "central_banks": {
     "FED": {
@@ -13690,11 +13690,11 @@
       }
     },
     "BTCUSD": {
-      "setup_id": "BULLISH_51641.0_47650.0",
+      "setup_id": "BULLISH_51643.0_47649.0",
       "pair": "H4/M15",
-      "price": 49084.0,
-      "rr_tp1": 0.32,
-      "distance_entry_pct": -0.52,
+      "price": 49233.0,
+      "rr_tp1": 0.43,
+      "distance_entry_pct": -0.82,
       "bias": "BULLISH",
       "confidence_score": 35,
       "raw_confidence_score": 35,
@@ -13704,22 +13704,22 @@
       ],
       "ob": {
         "type": "OB Haussier",
-        "low": 49040.0,
-        "high": 49106.0,
+        "low": 49062.0,
+        "high": 49118.0,
         "liq_above": [
-          49106.0,
-          49199.0,
-          49292.0
+          49238.0,
+          49334.0,
+          49425.0
         ],
         "liq_below": [
-          49084.0,
-          48985.0,
-          48834.0
+          49227.0,
+          49138.0,
+          49049.0
         ],
-        "entry_ref": 48827.0,
-        "sl_ref": 47650.0,
-        "tp1_ref": 49199.0,
-        "tp2_ref": 49708.0
+        "entry_ref": 48828.0,
+        "sl_ref": 47649.0,
+        "tp1_ref": 49334.0,
+        "tp2_ref": 50087.0
       }
     },
     "EURUSD": {
@@ -13788,7 +13788,7 @@
       "setup_id": "BULLISH_162.989_162.037",
       "pair": "H4/M15",
       "price": 162.55,
-      "rr_tp1": 1.89,
+      "rr_tp1": 1.94,
       "distance_entry_pct": -0.14,
       "bias": "BULLISH",
       "confidence_score": 60,
@@ -13802,8 +13802,8 @@
         "low": 162.928,
         "high": 162.957,
         "liq_above": [
-          162.554,
-          162.849
+          162.566,
+          162.864
         ],
         "liq_below": [
           162.546,
@@ -13812,8 +13812,8 @@
         ],
         "entry_ref": 162.318,
         "sl_ref": 162.037,
-        "tp1_ref": 162.849,
-        "tp2_ref": 162.936
+        "tp1_ref": 162.864,
+        "tp2_ref": 162.943
       }
     }
   },
