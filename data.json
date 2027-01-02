@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T02:49:39.932599+00:00",
+  "updated_at": "2027-01-02T03:47:45.795870+00:00",
   "macro": {
     "DXY": {
       "price": 107.447,
@@ -13582,7 +13582,7 @@
     },
     "score_band": 70
   },
-  "generated_at": "2027-01-02T02:49:35.736153+00:00",
+  "generated_at": "2027-01-02T03:47:41.907339+00:00",
   "regime": "Transition / Mixte",
   "central_banks": {
     "FED": {
@@ -13690,11 +13690,11 @@
       }
     },
     "BTCUSD": {
-      "setup_id": "BEARISH_49708.0_46382.0",
+      "setup_id": "BEARISH_49711.0_46370.0",
       "pair": "H4/M15",
-      "price": 47266.0,
-      "rr_tp1": 1.62,
-      "distance_entry_pct": 3.09,
+      "price": 47281.0,
+      "rr_tp1": 1.57,
+      "distance_entry_pct": 3.06,
       "bias": "BEARISH",
       "confidence_score": 72,
       "raw_confidence_score": 72,
@@ -13704,22 +13704,22 @@
       ],
       "ob": {
         "type": "OB Baissier",
-        "low": 47200.0,
-        "high": 47376.0,
+        "low": 47176.0,
+        "high": 47288.0,
         "liq_above": [
-          47268.0,
-          47376.0,
+          47281.0,
+          47443.0,
           47539.0
         ],
         "liq_below": [
-          47236.0,
-          47131.0,
-          47033.0
+          47276.0,
+          47176.0,
+          47076.0
         ],
         "entry_ref": 48726.0,
-        "sl_ref": 49708.0,
-        "tp1_ref": 47131.0,
-        "tp2_ref": 46382.0
+        "sl_ref": 49711.0,
+        "tp1_ref": 47176.0,
+        "tp2_ref": 46370.0
       }
     },
     "EURUSD": {
